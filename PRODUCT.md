@@ -42,7 +42,7 @@ Kết nối ca làm ngắn hạn an toàn giữa cơ sở dịch vụ nhỏ và 
 - **Chưa quyết**: có chạy với người thật sau buổi demo hay không.
 
 ## Brand Commitments
-Hướng giao diện hiện tại là "Biển & Nắng" (chỉ thị chủ dự án 19/11/2026, thay "Phố cửa chớp"): xanh biển cho khung và nút chính, vàng nắng làm điểm nhấn, nền vôi sáng, logo mặt trời nhô trên hai làn sóng, giao diện có chuyển động CSS ngắn (tôn trọng giảm chuyển động). Chi tiết: `DESIGN.md`.
+Hướng giao diện hiện tại là "Thời khóa biểu" (chỉ thị chủ dự án 09/12/2026, thay "Biển & Nắng" và "Phố cửa chớp"): đồ dùng học trò. Giấy trắng xanh lạnh, mực tím cho khung và nút chính, bút dạ quang làm điểm nhấn (chỉ làm nền sau chữ mực), lề đỏ cho việc gấp, bút bi xanh cho thông tin. Mỗi ca có thước giờ 24 tiếng tô sẵn khung 06:00–22:00, để rào an toàn cho người dưới 18 thấy được trên giao diện; trang chủ mở bằng một tuần thời khóa biểu mẫu, ca nằm vào giờ trống sau giờ học. Logo là dấu tick trên nét tô dạ quang. Chuyển động CSS ngắn, tôn trọng giảm chuyển động. Chi tiết: `DESIGN.md`.
 
 Tên SafeShift. Cam kết "Không bao giờ thu phí người làm." (`NO_FEE`) và dòng miễn trừ (`DISCLAIMER`) là nguyên văn bất biến. Chủ dự án đã cho phép đổi một số quy tắc giao diện hiện tại (nền sáng được giữ; thêm `lucide-react`, font `next/font`, bố cục desktop rộng, thanh điều hướng dưới trên điện thoại); các quy tắc đó sẽ được cập nhật trong `AGENTS.md` khi build.
 

@@ -219,6 +219,9 @@ Chỉ thị: "khỏi giới hạn, cứ làm hết mình"; chủ dự án đã d
 | I6 | SĐT: cột `private_contacts.phone` nới chung (`0` + 9–10 số, hoặc `1800`/`1900` + 4–6 số); người làm và phụ huynh vẫn 10 số | Quán thật nhập hotline; mọi SĐT cũ vẫn hợp lệ |
 | I7 | Mã công khai của quán ngẫu nhiên 12 ký tự hex, đổi không có RPC (chủ quán chưa tự đổi/thu hồi mã được) | Lộ mã thì chỉ lộ thông tin đã công khai, nhưng chưa có cách thu hồi |
 
+### Quyết định của chủ dự án ngày 09/12/2026: hướng giao diện "Thời khóa biểu" [CHỦ DỰ ÁN]
+Chủ dự án yêu cầu làm lại toàn bộ giao diện theo hướng mới hẳn, bỏ "Biển & Nắng" (19/11) và các luật hình ảnh đi kèm. Hướng mới lấy từ đồ dùng học trò: giấy trắng xanh lạnh, mực tím (`brand`), bút dạ quang (`accent`, chỉ làm nền sau chữ mực), lề đỏ (`danger`), bút bi xanh (`info`); font Lexend (chữ đọc) và Bricolage Grotesque (tiêu đề, giờ ca); bo `rounded-ui` 10px, huy hiệu tròn. Hình đặc trưng: thước giờ 24 tiếng (`DayRuler`) trên mọi thẻ ca, tô sẵn khung 06:00–22:00; ô ly có dấu tick (`SlotStrip`); trang chủ mở bằng tuần thời khóa biểu mẫu. Bỏ nền WebGL của hero (`hero-fx.tsx`, `public/fx/`). Tên token giữ nguyên nên mọi trang đổi theo. Chi tiết: `DESIGN.md`; quy tắc: `AGENTS.md` mục 19–22.
+
 ### Giả định chưa được kiểm chứng [CHƯA KIỂM]
 - Migration chạy được trên **Supabase thật**. Mới chỉ chạy trên Postgres 18 nhúng với schema `auth` giả lập. Điểm rủi ro cụ thể:
   - `delete from auth.users` trong `delete_my_account()` — giả định role `postgres` của Supabase có quyền này.
