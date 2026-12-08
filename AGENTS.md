@@ -111,7 +111,7 @@ Repo là một package Next.js ở thư mục gốc, không phải npm workspace
 - Next.js 15.5.29 (App Router), React 19;
 - TypeScript 5.9.3, Tailwind CSS 3.4.19;
 - `@supabase/ssr` 0.12.7, `@supabase/supabase-js` 2.119.0;
-- `lucide-react` 1.74.0 (icon, giấy phép ISC); `maplibre-gl` 6.19.0 (bản đồ, giấy phép BSD-3-Clause; nền bản đồ từ OpenFreeMap, xem mục 16); font Be Vietnam Pro (chữ) và Barlow Condensed (số giờ ca) qua `next/font/google`, tự host lúc build;
+- `lucide-react` 1.74.0 (icon, giấy phép ISC); `maplibre-gl` 6.19.0 (bản đồ, giấy phép BSD-3-Clause; nền bản đồ từ OpenFreeMap, xem mục 16); font Lexend (chữ đọc) và Bricolage Grotesque (tiêu đề, giờ ca) qua `next/font/google`, tự host lúc build;
 - `tailwind.config.ts` giữ bảng màu và font của giao diện (mục 19);
 - `db-test/`: `embedded-postgres` và `pg`.
 
@@ -672,14 +672,14 @@ Tốc độ (theo chỉ thị chủ dự án 19/11/2026):
 Quy ước Next 15 của repo:
 
 - `params` và `searchParams` là `Promise`: khai kiểu `Promise<...>` và `await` (xem `src/app/confirm/[token]/page.tsx`, `src/app/shifts/page.tsx`).
-- `'use client'` chỉ khi cần trạng thái, hiệu ứng hoặc API trình duyệt. Hiện có năm file: `src/components/client.tsx` (có `AppShell`, dùng `usePathname`), `src/components/map.tsx` (maplibre-gl cần `window`, WebGL và DOM; chỉ nhận dữ liệu JSON thuần từ trang Server Component), `src/components/hero-fx.tsx` (nền ánh nước WebGL của hero trang chủ; cần `window`/canvas, tải lười sau khi trang đã load, không nhận prop), `src/app/confirm/[token]/confirm-form.tsx` và `src/app/error.tsx` (Next bắt buộc error boundary là Client Component). `src/app/not-found.tsx` là Server Component. Trang `/login` là Server Component, ba nút demo là form gọi server action `demoLogin`. Client Component nhỏ, đặt ở lá cây; trang bao ngoài vẫn là Server Component. Không dùng `createClient()` từ `@/lib/supabase/client` để đọc hay ghi dữ liệu nghiệp vụ.
+- `'use client'` chỉ khi cần trạng thái, hiệu ứng hoặc API trình duyệt. Hiện có bốn file: `src/components/client.tsx` (có `AppShell`, dùng `usePathname`), `src/components/map.tsx` (maplibre-gl cần `window`, WebGL và DOM; chỉ nhận dữ liệu JSON thuần từ trang Server Component), `src/app/confirm/[token]/confirm-form.tsx` và `src/app/error.tsx` (Next bắt buộc error boundary là Client Component). `src/app/not-found.tsx` là Server Component. Trang `/login` là Server Component, ba nút demo là form gọi server action `demoLogin`. Client Component nhỏ, đặt ở lá cây; trang bao ngoài vẫn là Server Component. Không dùng `createClient()` từ `@/lib/supabase/client` để đọc hay ghi dữ liệu nghiệp vụ.
 - Trang chứa token hoặc dữ liệu riêng (`/confirm`, `/consent`, `/p`, `/admin`) đặt `robots: { index: false, follow: false }`. Trang mới cùng loại làm tương tự.
 - Server chạy UTC. Mọi giờ và ngày hiển thị qua `src/lib/format.ts` (`fmtDate`, `fmtDateRel` ("Hôm nay"/"Ngày mai" cho thẻ ca), `fmtTime`, `fmtRange`, `fmtDateTime`, `fmtPlainDate`, `vnDateInput`, `fmtMoney`, `hoursBetween`, `shiftState`). Không gọi `toLocaleString`, `Date#getHours` hay tự ghép giờ trong component. Giá trị điền vào `<input type="time">` cũng lấy từ đó (có chủ đích dùng `hourCycle: 'h23'`).
 - Không chạy `next dev` và `next build` cùng lúc (chung thư mục `.next`).
 
 Dùng lại trước khi tạo mới:
 
-- `src/components/ui.tsx` (Server Component dùng được): `btn(variant, full)`, `inputCls`, `PageTitle`, `Card` (prop `tab`), `Badge` (prop `icon`), `StateBadge`, `Alert`, `Field`, `Check`, `Empty`, `Tel`, `Disclosure` (khối thu gọn bằng `<details>`, tóm tắt cao tối thiểu `3rem`), `Stars`, `SlotStrip`, `ShiftCard`, `Doc`/`DocSection`/`DocList` (tờ đọc điều khoản và chính sách), kiểu `BtnVariant` và `Tone`.
+- `src/components/ui.tsx` (Server Component dùng được): `btn(variant, full)`, `inputCls`, `PageTitle`, `Card` (prop `tab`), `Badge` (prop `icon`), `StateBadge`, `Alert`, `Field`, `Check`, `Empty`, `Tel`, `Disclosure` (khối thu gọn bằng `<details>`, tóm tắt cao tối thiểu `3rem`), `Stars`, `Slot`/`SlotStrip`, `DayRuler` (thước giờ 24 tiếng của một ca), `ShiftCard`, `Doc`/`DocSection`/`DocList` (tờ đọc điều khoản và chính sách), kiểu `BtnVariant` và `Tone`.
 - `src/components/client.tsx`: `AppShell` (khung trang, mục 19), `ActionForm`, `SubmitButton`, `Flash`, `CopyButton`, `PrintButton`.
 - Nhãn hiển thị nằm ở `src/lib/constants.ts` (`JOB_LABEL`, `AREA_LABEL`, ...) và `src/lib/format.ts` (`SHIFT_STATE_LABEL`, `SHIFT_STATE_TONE`); icon của từng trạng thái ca nằm trong `StateBadge` (`ui.tsx`). Thêm giá trị enum mới thì thêm nhãn (và icon) ở đó, không viết chuỗi rời trong trang.
 - Chỉ tạo thành phần mới khi mẫu đó đã lặp thật sự (từ hai chỗ trở lên) hoặc thành phần chung không đáp ứng được. Không thêm prop, biến thể hay lớp bọc "để dành" cho nhu cầu chưa có. Thành phần chỉ dùng một trang thì để ngay trong trang đó.
@@ -691,7 +691,7 @@ Dùng lại trước khi tạo mới:
 
 Bề mặt chính là điện thoại 360 đến 414px, thường mở từ Zalo hoặc Facebook. Chủ quán là nhóm có nhiều người lớn tuổi. Thiết kế cho họ trước. Desktop cũng phải đẹp, không chỉ "không vỡ": buổi demo 26/11 trình bày cho ban giám khảo trên laptop hoặc máy chiếu.
 
-Hướng giao diện (nội bộ gọi là "Biển & Nắng": xanh biển, vàng nắng, nền vôi sáng; theo chỉ thị chủ dự án 19/11/2026, thay hướng "Phố cửa chớp" cũ) ghi ở `PRODUCT.md`; bảng màu và token ở `tailwind.config.ts`. `DESIGN.md` (gốc repo) mô tả hệ hình ảnh đang chạy (màu, chữ, thành phần, quy tắc dùng); nó là bản mô tả, còn quy tắc bắt buộc nằm ở file này.
+Hướng giao diện (nội bộ gọi là "Thời khóa biểu": đồ dùng học trò, giấy trắng xanh lạnh, mực tím, bút dạ quang, lề đỏ; theo chỉ thị chủ dự án 09/12/2026, thay hướng "Biển & Nắng" (19/11) và "Phố cửa chớp" cũ) ghi ở `PRODUCT.md`; bảng màu và token ở `tailwind.config.ts`. `DESIGN.md` (gốc repo) mô tả hệ hình ảnh đang chạy (màu, chữ, thành phần, quy tắc dùng); nó là bản mô tả, còn quy tắc bắt buộc nằm ở file này.
 
 ### Khung trang
 
@@ -708,7 +708,7 @@ Khung do `AppShell` (`src/components/client.tsx`) dựng, `layout.tsx` chỉ tru
 ### Chữ, vùng chạm, khoảng cách
 
 - Chữ gốc là 18px (`html { font-size: 18px }` trong `src/app/globals.css`), nên mọi đơn vị `rem` của Tailwind lớn hơn mặc định 12,5%: `text-base` = 18px, `text-lg` ≈ 20px, `text-sm` ≈ 15,8px. Không hạ cỡ chữ gốc. Không dùng `text-xs` hay `text-[...]`. Nội dung người dùng cần đọc không dưới `text-base`; `text-sm` chỉ cho gợi ý phụ, nhãn Badge, nhãn thanh điều hướng dưới và chân trang.
-- Font chữ là Be Vietnam Pro (`font-sans`, đặt ở `<body>`). Số giờ ca dùng `font-num tabular` (Barlow Condensed, có chữ số bảng cố định để các giờ thẳng cột; Be Vietnam Pro không có).
+- Font chữ đọc là Lexend (`font-sans`, đặt ở `<body>`): nét rộng, thoáng, dễ đọc ngoài nắng. Tiêu đề trang và tiêu đề mục dùng `font-display` (Bricolage Grotesque). Số giờ ca và số liệu dùng `font-num tabular` (cũng là Bricolage, nén hẹp bằng trục `wdth` 75 trong `globals.css`; có chữ số bảng cố định để các giờ thẳng cột, Lexend thì không).
 - Dùng `rem` hoặc lớp Tailwind, không dùng px cứng cho cỡ chữ và kích thước chạm.
 - Nút và ô nhập cao tối thiểu `3rem` (= 54px ở cỡ gốc, vượt mức 48px); lấy từ `btn()` và `inputCls`, không tự viết lại. Việc quan trọng nhất của trang có thể to hơn (ví dụ `!min-h-[3.75rem] !text-xl` ở nút "Xác nhận ngay" trong `src/app/employer/shifts/[id]/page.tsx`). Ô tick dùng `Check` (ô 1.5rem, cả hàng bấm được). Khoảng cách giữa hai vùng chạm đủ để không bấm nhầm.
 - Mọi khoảng cách (padding, margin, gap) là bội của `0.5rem` (lớp Tailwind `1`, `2`, `4`, `6`, `8`...). Không dùng giá trị lẻ.
@@ -719,21 +719,24 @@ Khung do `AppShell` (`src/components/client.tsx`) dựng, `layout.tsx` chỉ tru
 ### Hệ hình ảnh
 
 - Một bảng màu, khai ở `tailwind.config.ts`; chỉ dùng tên token, không viết mã hex trong trang (ngoại lệ hiện có: các mã trong `globals.css` cho `::selection`, `caret-color`, thanh cuộn, vòng focus, và `themeColor` ở `layout.tsx`):
-  - `chalk` `#F6F3EA`: nền vôi của cả app.
-  - `ink` `#0F2230` (chữ chính) và `ink-soft` `#42525E` (chữ phụ).
-  - `brand` `#0B5C8A`, `brand-deep` `#083F5F`, `brand-tint` `#DCEBF5`: xanh biển, dùng cho khung (thanh trên, rail, chân trang), nút chính, liên kết.
-  - `accent` `#FFC247`, `accent-tint` `#FFF1CE`: vàng nắng. `accent` đặc chỉ cho điểm nhấn thật (mục nav đang chọn, nút "Đăng nhập" trên thanh trên, gạch nắng ngắn dưới `PageTitle`, pin đang chọn); `accent-tint` cho dải đầu mô-đun, cảnh báo nhẹ. `PageTitle` không có khối nền (chữ trên `chalk` kèm gạch nắng ngắn).
-  - `ok` `#146B45`, `ok-tint` `#DAF0E4`: thành công.
-  - `danger` `#B8321F`, `danger-tint` `#FBDFD8`: lỗi và hành động nguy hiểm.
-  - `info` `#0F6F7E`, `info-tint` `#D4EDEF`: thông tin.
-  - `rule` `#D6D1BE` (viền hairline) và `rule-strong` `#6F7C86` (viền ô nhập, ô tick).
-  - Trạng thái qua `Tone`: `green` = ok, `amber` = nền trắng viền `accent`, `red` = danger, `blue` = info, `gray` = chalk có viền `rule`.
-- Bo góc duy nhất là `rounded-ui` (6px). Không đổ bóng, không gradient, không kính mờ (glass), không viền trái màu; ngoại lệ duy nhất là bóng mềm của pin trên bản đồ (`src/components/map.tsx`), để pin nổi lên khỏi nền bản đồ; không dùng bóng ở chỗ khác. Không đưa vào bảng màu, font, bo góc hay đổ bóng thứ hai. Cần sắc độ mới thì thêm vào `tailwind.config.ts`.
+  - `chalk` `#F4F5FA`: giấy, nền của cả app (trắng ngả xanh lạnh, không ngả kem).
+  - `ink` `#1C1631` (chữ chính) và `ink-soft` `#4F4A63` (chữ phụ).
+  - `brand` `#5530B8`, `brand-deep` `#2B1766`, `brand-tint` `#EAE5FA`: mực tím, dùng cho khung (thanh trên, rail, chân trang), nút chính, liên kết, khối ca trên thước giờ, dải đầu mô-đun (`brand-tint`).
+  - `accent` `#F5E35A`, `accent-tint` `#FBF6CF`: bút dạ quang. `accent` chỉ dùng **làm nền sau chữ `ink`** (Badge tông `amber`, mục nav đang chọn trên rail, nút "Đăng nhập", dải cuối trang chủ) hoặc làm chữ/nét **trên `brand-deep`** (mục nav dưới đang chọn, chữ "Shift" của logo, `NO_FEE` ở chân trang). Không dùng `accent` làm chữ, viền mảnh hay icon trên nền sáng (1,3:1). `accent-tint` cho cảnh báo nhẹ và thứ cần chú ý.
+  - `ok` `#12704A`, `ok-tint` `#DBF1E5`: thành công.
+  - `danger` `#C2283A`, `danger-tint` `#FBE2E5`: lề đỏ, cho "GẤP", lỗi và hành động nguy hiểm.
+  - `info` `#1B5EA6`, `info-tint` `#E0EAF7`: bút bi xanh, cho thông tin.
+  - `rule` `#D9D6E7` (dòng kẻ ô ly, viền hairline, đoạn đêm của thước giờ) và `rule-strong` `#6B6683` (viền ô nhập, ô tick, viền thước giờ).
+  - Trạng thái qua `Tone`: `green` = ok, `amber` = nền `accent` chữ `ink`, `red` = danger, `blue` = info, `gray` = chalk có viền `rule`.
+- Hai mức bo góc: `rounded-ui` (10px) cho nút, ô nhập, mô-đun; `rounded-full` cho huy hiệu (`Badge`, số thông báo) và thanh thước giờ, như nhãn dán. Không đổ bóng, không gradient, không kính mờ (glass), không viền trái màu; ngoại lệ duy nhất là bóng mềm của pin trên bản đồ (`src/components/map.tsx`), để pin nổi lên khỏi nền bản đồ; không dùng bóng ở chỗ khác. Không đưa vào bảng màu, font hay đổ bóng thứ hai. Cần sắc độ mới thì thêm vào `tailwind.config.ts`.
 - Bố cục nội dung là các mô-đun chữ nhật viền hairline (`Card`, `ShiftCard`). Dải đầu của mô-đun (`Card tab`, đầu `ShiftCard`) chứa dữ liệu thật (loại việc, trạng thái, nhãn "GẤP"), không phải nhãn trang trí. Không dùng nhãn kicker hoặc eyebrow (dòng chữ nhỏ viết hoa phía trên tiêu đề). Không bọc từng dòng trong thẻ, không lồng thẻ trong thẻ.
-- Dãy ô cửa (`SlotStrip`) là hình minh họa đặc trưng của ca làm; logo là mặt trời nhô trên hai làn sóng (`Mark` ở `client.tsx`, favicon `src/app/icon.svg`). `SlotStrip`: mỗi người chính là một ô cửa (đóng = đã có người, trống = còn chỗ), có một ô dự phòng nét đứt tách bằng một trụ. Hình chỉ là minh họa (`aria-hidden`); luôn kèm câu chữ đọc được ("2/3 người chính · chưa có dự phòng") và chữ "Dự phòng" đầy đủ, không rút gọn, không chỉ dựa vào hình và màu.
+- Hai hình đặc trưng của ca làm, đều là SVG/khối thuần và chỉ để minh họa (`aria-hidden`), luôn kèm chữ đọc được:
+  - `DayRuler` (thước giờ): thanh 24 tiếng, hai đoạn đêm 00–06 và 22–24 tô `rule`, khung 06:00–22:00 để trắng (khung giờ người dưới 18 được làm), ca là khối `brand`; ca qua nửa đêm vẽ thành hai khối. Vị trí tính bằng `vnHours()` trong `format.ts` (giờ Việt Nam), không dùng `Date#getHours`. Có ở `ShiftCard`, `/shifts/[id]`, `/employer/shifts/[id]` và thẻ ca công khai. Giờ ca bằng chữ luôn nằm ngay trên thước.
+  - `SlotStrip` (dãy ô ly): mỗi người chính một ô (tick mực tím = đã có người, ô trống = còn chỗ), một ô dự phòng nét đứt tách bằng một vạch. Luôn kèm câu chữ ("2/3 người chính · chưa có dự phòng") và chữ "Dự phòng" đầy đủ, không rút gọn, không chỉ dựa vào hình và màu.
+  - Logo là dấu tick mực tím trên nét tô dạ quang trong ô vuông bo góc (`Mark` ở `client.tsx`, favicon `src/app/icon.svg`, icon PWA `public/icon-*.png`).
 - Từ điển trạng thái ca đóng (`StateBadge`): mỗi trạng thái đúng một icon, một nhãn, một tông. Không tự ghép Badge trạng thái ca ở trang khác.
-- App chỉ có giao diện sáng: không có `dark:` hay `prefers-color-scheme` nào. Không thêm chế độ tối nếu không được giao. Vùng nền xanh biển đậm (thanh trên, rail, nav dưới, chân trang) mang lớp `surface-dark` để vòng focus đổi sang vàng (mục 22); đó là bề mặt của khung, không phải chế độ tối.
-- Không dùng trang trí không có chức năng (gradient, ảnh minh họa lớn, hiệu ứng). Ảnh hưởng đến tải trang trên 4G yếu.
+- App chỉ có giao diện sáng: không có `dark:` hay `prefers-color-scheme` nào. Không thêm chế độ tối nếu không được giao. Vùng nền mực tím đậm (thanh trên, rail, nav dưới, chân trang, dải đầu trang công khai) mang lớp `surface-dark` để vòng focus đổi sang dạ quang (mục 22); đó là bề mặt của khung, không phải chế độ tối.
+- Không dùng trang trí không có chức năng (gradient, ảnh minh họa lớn, hiệu ứng WebGL). Ảnh hưởng đến tải trang trên 4G yếu.
 
 ---
 
@@ -745,9 +748,9 @@ Icon dùng `lucide-react` (ghim `1.74.0`, giấy phép ISC): khung điều hư�
 - Icon trang trí phải ẩn khỏi trình đọc màn hình (`aria-hidden="true"`). Nút chỉ có icon phải có tên truy cập được (`aria-label` hoặc chữ ẩn bằng `sr-only`). Nút to tối thiểu `3rem` vẫn áp dụng cho nút chỉ có icon. Hiện các icon đều đi kèm chữ.
 - Trạng thái quan trọng phải có chữ (ví dụ "Đã sao chép", "Đã làm"), không chỉ dựa vào icon hay màu.
 - Không dùng ký tự Unicode hay emoji làm icon, và không thêm ký tự mới kiểu đó.
-- `Stars` (`src/components/ui.tsx`) vẽ năm icon `Star` của Lucide: sao đầy tô `accent` viền `brand-deep`, sao rỗng chỉ có viền `rule-strong`; bao ngoài là `<span role="img" aria-label="… trên 5 sao">`, các icon bên trong `aria-hidden`. Nút chấm sao trong `confirm-form.tsx` là `<button>` có `aria-label="{n} sao"`, nên ký tự bên trong không bị đọc thừa.
+- `Stars` (`src/components/ui.tsx`) vẽ năm icon `Star` của Lucide: sao đầy tô `accent` viền `brand-deep` (viền mang tương phản, nền dạ quang chỉ là tô), sao rỗng chỉ có viền `rule-strong`; bao ngoài là `<span role="img" aria-label="… trên 5 sao">`, các icon bên trong `aria-hidden`. Nút chấm sao trong `confirm-form.tsx` là `<button>` có `aria-label="{n} sao"`, nên ký tự bên trong không bị đọc thừa.
 - Thêm thư viện icon thứ hai là thay đổi dependency, cần nêu trong PR (mục 21).
-- Custom SVG chỉ dành cho logo hay hình minh họa riêng của SafeShift, không dùng để tự vẽ lại bộ icon. Ô cửa chớp trong `SlotStrip` là hình minh họa riêng của sản phẩm nên được vẽ bằng SVG; biểu tượng trình duyệt `src/app/icon.svg` (mặt trời `accent` trên sóng, nền `brand-deep`) là logo, được phép viết mã hex vì file SVG không dùng được token Tailwind.
+- Custom SVG chỉ dành cho logo hay hình minh họa riêng của SafeShift, không dùng để tự vẽ lại bộ icon. Ô ly trong `SlotStrip` là hình minh họa riêng của sản phẩm nên được vẽ bằng SVG; biểu tượng trình duyệt `src/app/icon.svg` (dấu tick trắng trên nét dạ quang, nền `brand-deep`) là logo, được phép viết mã hex vì file SVG không dùng được token Tailwind.
 
 ---
 
@@ -759,7 +762,7 @@ Dependency hiện tại nhỏ: `next`, `react`, `react-dom`, `@supabase/ssr`, `@
 - Không nâng Tailwind 3 lên 4 như việc phụ. Bảng màu, font và `rounded-ui` khai trong `tailwind.config.ts`; thêm màu hoặc cỡ mới ở đó. Đổi cách cấu hình (`tailwind.config.ts`, `@tailwind` trong `globals.css`) là việc riêng, cần issue và kiểm lại toàn bộ giao diện.
 - Không thêm thư viện để tránh viết vài dòng rõ ràng. Với ngày giờ, tiền, số điện thoại: dùng `Intl` và `src/lib/format.ts`, không thêm `date-fns`, `dayjs`, `moment`.
 - Mỗi dependency mới phải trả lời được: giải quyết vấn đề thật nào, dung lượng gửi xuống trình duyệt (chủ quán dùng điện thoại và mạng di động), tree shaking, còn duy trì không, giấy phép, có trùng với thứ đã có không. Có kèm lockfile (`package-lock.json`).
-- Không thêm font từ CDN hay web font nặng. Font duy nhất là Be Vietnam Pro (400–700, chữ) và Barlow Condensed (600–700, chỉ cho số giờ ca), nạp bằng `next/font/google` trong `layout.tsx` với `subsets: ['latin', 'vietnamese']`. `next/font` tải file lúc build rồi tự host cùng domain, nên người dùng không gọi Google Fonts khi mở trang; đổi lại `next build` cần có mạng để tải font. Đổi font hay thêm độ đậm là quyết định thiết kế, không phải việc phụ.
+- Không thêm font từ CDN hay web font nặng. Font duy nhất là Lexend (biến thiên `wght`, chữ đọc) và Bricolage Grotesque (biến thiên `wght`/`wdth`, tiêu đề và giờ ca; không nạp `opsz` cho nhẹ), nạp bằng `next/font/google` trong `layout.tsx` với `subsets: ['latin', 'vietnamese']`. `next/font` tải file lúc build rồi tự host cùng domain, nên người dùng không gọi Google Fonts khi mở trang; đổi lại `next build` cần có mạng để tải font. Đổi font hay thêm trục là quyết định thiết kế, không phải việc phụ.
 - Không đưa khóa bí mật vào biến `NEXT_PUBLIC_*`. Web chỉ dùng anon key.
 
 ---
@@ -767,7 +770,7 @@ Dependency hiện tại nhỏ: `next`, `react`, `react-dom`, `@supabase/ssr`, `@
 ## 22. Tương tác và khả năng truy cập
 
 - HTML ngữ nghĩa trước, ARIA bổ sung sau. Dùng `button` cho hành động, `a` / `Link` cho điều hướng, `label` gắn với ô nhập (`Field`, `Check`), `fieldset` + `legend` cho nhóm lựa chọn. Không dùng `div` hay `span` có `onClick`; hiện không có chỗ nào như vậy.
-- Giữ viền focus. `globals.css` có `:focus-visible { outline: 3px solid #083F5F; outline-offset: 2px }` (`brand-deep` trên nền sáng) và `.surface-dark :focus-visible { outline-color: #FFC247 }` (`accent`, vàng nắng trên nền xanh biển đậm: thanh trên, rail, nav dưới, chân trang). Không xóa chúng, không thêm `outline-none` hay `focus:outline-none` vào thành phần nào. `inputCls` đã bỏ `focus:outline-none`, ô nhập hiện cả vòng 3px lẫn viền `brand`. Khung nền xanh biển đậm mới thì thêm lớp `surface-dark`. `Choice` ở `confirm-form.tsx` dùng `focus-within:ring-4`, là cách làm đúng cho radio ẩn bằng `sr-only`.
+- Giữ viền focus. `globals.css` có `:focus-visible { outline: 3px solid #2B1766; outline-offset: 2px }` (`brand-deep` trên nền sáng) và `.surface-dark :focus-visible { outline-color: #F5E35A }` (`accent`, dạ quang trên nền mực tím đậm: thanh trên, rail, nav dưới, chân trang). Không xóa chúng, không thêm `outline-none` hay `focus:outline-none` vào thành phần nào. `inputCls` đã bỏ `focus:outline-none`, ô nhập hiện cả vòng 3px lẫn viền `brand`. Khung nền mực tím đậm mới thì thêm lớp `surface-dark`. `Choice` ở `confirm-form.tsx` dùng `focus-within:ring-4`, là cách làm đúng cho radio ẩn bằng `sr-only`.
 - Không có thao tác chỉ-hover. `hover:` chỉ là phụ (màu nền); mọi việc phải làm được bằng chạm và bàn phím.
 - Trạng thái đủ bộ: bình thường, hover, active, focus, disabled. `btn()` đã có `disabled:cursor-not-allowed disabled:opacity-50`. Nút gửi form dùng `SubmitButton`: nó đọc `useFormStatus()`, tự khóa và đổi nhãn khi đang gửi để chống bấm hai lần. Không tự viết nút gửi khác trong form dùng `ActionForm`. Nút bấm ngoài form (hiện chưa có) phải tự khóa khi `busy`.
 - Thông báo: lỗi dùng `role="alert"`, thành công dùng `role="status"`. `Alert` tự chọn: tông đỏ là `alert`, các tông còn lại là `status` (truyền `role` để đổi); `ActionForm` truyền rõ theo lỗi hay thành công. Mỗi tông có icon riêng kèm chữ, không chỉ dựa vào màu.
@@ -779,6 +782,7 @@ Dependency hiện tại nhỏ: `next`, `react`, `react-dom`, `@supabase/ssr`, `@
   - easing `cubic-bezier(0.23, 1, 0.32, 1)` (`--ease-out` trong `globals.css`, cũng là `transition` mặc định của Tailwind); phản hồi giao diện <= 250ms; nhấn nút `scale(0.97)` 120ms trong `btn()`;
   - vào trang: mờ dần + trượt lên 4px, <= 200ms, lớp `.page-enter` ở `<main>` do `AppShell` gắn (key theo đường dẫn), **không** gắn ở trang token và trang công khai (`/confirm`, `/consent`, `/p`, `/f`, `/s`: mở từ trình duyệt nhúng của Zalo/Facebook, không thêm hiệu ứng, theo duyệt của chủ dự án 25/11/2026);
   - danh sách tải một lần: lớp `.stagger` ở phần tử cha, mục thứ 2 đến 6 trễ thêm 40ms mỗi mục, từ mục thứ 7 hiện luôn; không gắn cho thứ đổi qua lại (tab, bộ lọc, tự làm mới);
+  - trang chủ `/` có đúng một khoảnh khắc chạy một lần: các khối ca trong thời khóa biểu tuần mẫu được "tô" vào lần lượt như nét bút dạ quang (`clip-path` mở từ trái sang, 420ms, cách nhau 160ms; giảm chuyển động thì chỉ mờ dần). Không thêm hiệu ứng nền hay WebGL;
   - chỉ trong `.page-enter` (nên không bao giờ ở trang token và công khai): khối thu gọn `<details>` mở ra thì phần dưới `<summary>` vào bằng `rise` 160ms (bộ chọn `.page-enter details[open] > :not(summary)`, đóng thì tức thì); thông báo của `ActionForm`/`Flash` (lớp `flash-in`) vào bằng `rise` 200ms. Ngoại lệ có phạm vi riêng: popover của menu "Thêm" (nhóm vận hành, nằm trong khung chrome, lớp `more-pop`) mở bằng mờ dần + `scale(0.97)` 150ms, gốc ở góc dưới phải nút "Thêm"; không animate nav dưới;
   - không animate nav dưới và hành động lặp nhiều lần; không `transition: all` (liệt kê `color`, `background-color`, `border-color`, `opacity`, `transform`); `hover:` chỉ trên thiết bị có con trỏ (`future.hoverOnlyWhenSupported` trong `tailwind.config.ts`; CSS build sinh `@media (hover: hover) and (pointer: fine)`);
   - `prefers-reduced-motion: reduce`: giữ mờ dần và đổi màu, bỏ trượt và co giãn (`globals.css`); animation mới phải theo cách này hoặc bọc `motion-safe:`/`motion-reduce:`. Không dùng animation che việc thiếu trạng thái đang tải hay lỗi; khung chờ nhấp nháy bằng `motion-safe:animate-pulse`;

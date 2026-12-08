@@ -29,6 +29,8 @@ export const fmtDateRel = (iso: string, now: number) => {
 };
 /** "08:00" */
 export const fmtTime = (iso: string) => { const p = vn(iso); return `${p.hour}:${p.minute}`; };
+/** Giờ trong ngày theo giờ Việt Nam, dạng số thập phân (08:30 -> 8.5). Dùng để vẽ thước giờ, không để hiển thị chữ. */
+export const vnHours = (iso: string) => { const p = vn(iso); return Number(p.hour) + Number(p.minute) / 60; };
 /** "Thứ 7, 21/11 · 08:00–12:00" */
 export const fmtRange = (start: string, end: string) => `${fmtDate(start)} · ${fmtTime(start)}–${fmtTime(end)}`;
 /** "08:00 21/11/2026" */

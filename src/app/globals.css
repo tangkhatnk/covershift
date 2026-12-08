@@ -7,6 +7,7 @@
   --chrome-top: 3.5rem; /* thanh trên (điện thoại) */
   --chrome-bottom: calc(4.5rem + env(safe-area-inset-bottom)); /* thanh điều hướng dưới + vùng an toàn */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* cùng đường cong với `transition` mặc định của Tailwind (tailwind.config.ts) */
+  --font-num: var(--font-display); /* giờ ca: Bricolage Grotesque có chữ số bảng, Lexend thì không */
 }
 
 /* Chữ gốc 18px: dễ đọc cho chủ quán lớn tuổi trên điện thoại 360–414px. */
@@ -27,27 +28,31 @@ input, select, textarea {
 
 /* Phần trình duyệt tự vẽ cũng mang bảng màu của giao diện. */
 ::selection {
-  background: #FFC247; /* accent */
-  color: #0F2230; /* ink */
+  background: #F5E35A; /* accent: tô dạ quang */
+  color: #1C1631; /* ink */
 }
 input, textarea {
-  caret-color: #0B5C8A; /* brand */
+  caret-color: #5530B8; /* brand */
 }
 * {
-  scrollbar-color: #6F7C86 #F6F3EA; /* rule-strong, chalk */
+  scrollbar-color: #6B6683 #F4F5FA; /* rule-strong, chalk */
 }
 a {
   text-underline-offset: 4px;
 }
 
-/* Vòng focus xanh biển đậm trên nền sáng, vàng nắng trên nền xanh đậm (thanh điều hướng, rail, chân trang). */
+/* Vòng focus mực tím đậm trên nền sáng, dạ quang trên nền mực tím đậm (thanh trên, rail, nav dưới, chân trang). */
 :focus-visible {
-  outline: 3px solid #083F5F; /* brand-deep */
+  outline: 3px solid #2B1766; /* brand-deep */
   outline-offset: 2px;
 }
 .surface-dark :focus-visible {
-  outline-color: #FFC247; /* accent */
+  outline-color: #F5E35A; /* accent */
 }
+
+/* Tiêu đề và giờ ca: Bricolage Grotesque. Giờ ca nén hẹp (trục wdth) để "08:00–12:00" vẫn to mà không xuống dòng ở 360px. */
+.font-display { letter-spacing: -0.01em; }
+.font-num { font-variation-settings: 'wdth' 75; }
 
 /* Giờ ca và số liệu: chữ số bảng cố định để các giờ thẳng cột. */
 .tabular {

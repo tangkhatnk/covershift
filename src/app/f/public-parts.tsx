@@ -10,8 +10,7 @@ export function PublicBand({ title, sub, children }: { title: ReactNode; sub?: R
   return (
     <div className="surface-dark bg-brand-deep text-white">
       <div className="mx-auto max-w-3xl px-4 pb-6 lg:px-8">
-        <h1 className="break-words text-3xl font-bold leading-tight text-white">{title}</h1>
-        <div className="mt-2 h-1 w-12 rounded-sm bg-accent" aria-hidden="true" />
+        <h1 className="break-words font-display text-4xl font-bold leading-tight text-white">{title}</h1>
         {sub ? <p className="mt-2 break-words text-lg text-brand-tint">{sub}</p> : null}
         {children}
       </div>

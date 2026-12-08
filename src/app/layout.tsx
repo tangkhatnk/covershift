@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
-import { Barlow_Condensed, Be_Vietnam_Pro } from 'next/font/google';
+import { Bricolage_Grotesque, Lexend } from 'next/font/google';
 import './globals.css';
 import { AppShell } from '@/components/client';
 import { APP_NAME, DISCLAIMER, NO_FEE } from '@/lib/constants';
@@ -9,15 +9,17 @@ import { createClient } from '@/lib/supabase/server';
 import type { MyNotifications } from '@/lib/types';
 
 // Font tự host qua next/font (tải lúc build, không gọi CDN khi người dùng mở trang).
-const sans = Be_Vietnam_Pro({ subsets: ['latin', 'vietnamese'], weight: ['400', '500', '600', '700'], variable: '--font-sans', display: 'swap' });
-// Be Vietnam Pro không có chữ số tabular; giờ ca dùng Barlow Condensed (có tnum) để các giờ thẳng cột.
-const num = Barlow_Condensed({ subsets: ['latin', 'vietnamese'], weight: ['600', '700'], variable: '--font-num', display: 'swap' });
+// Lexend: chữ đọc, nét rộng và thoáng, dễ đọc cho người lớn tuổi ngoài nắng và cho học sinh. Không có chữ số bảng (tnum),
+// nên giờ ca và số liệu dùng `font-num` (= Bricolage, xem --font-num trong globals.css).
+const sans = Lexend({ subsets: ['latin', 'vietnamese'], variable: '--font-sans', display: 'swap' });
+// Bricolage Grotesque: tiêu đề và giờ ca; có chữ số bảng, trục độ rộng (wdth) để giờ ca nén hẹp mà vẫn to.
+const display = Bricolage_Grotesque({ subsets: ['latin', 'vietnamese'], axes: ['wdth'], variable: '--font-display', display: 'swap' });
 
 export const metadata: Metadata = {
   title: { default: `${APP_NAME} – Ca làm ngắn hạn an toàn ở Vũng Tàu`, template: `%s · ${APP_NAME}` },
   description: 'Kết nối ca làm ngắn hạn giữa quán cà phê, nhà hàng, homestay, khách sạn nhỏ ở Vũng Tàu và học sinh, sinh viên.',
 };
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#083F5F' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#2B1766' };
 
 /**
  * Số thông báo chưa đọc cho chuông. Tự đọc danh tính cục bộ (getClaims kiểm JWT bằng JWKS đã cache, không gọi mạng) rồi
@@ -39,7 +41,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const [{ user, profile }, unread] = await Promise.all([getContext(), getUnread()]);
   const role = profile && profile.status === 'active' ? profile.role : null;
   return (
-    <html lang="vi" className={`${sans.variable} ${num.variable}`}>
+    <html lang="vi" className={`${sans.variable} ${display.variable}`}>
       <body className="font-sans">
         <AppShell
           role={role}

@@ -46,7 +46,7 @@ function StarChoice({ name, n, rating, onPick }: { name: string; n: number; rati
   return (
     <label
       className={`flex min-h-[3.5rem] cursor-pointer flex-col items-center justify-center rounded-ui border-2 transition-colors ${focusCls} ${
-        lit ? 'border-accent bg-accent-tint' : 'border-rule-strong bg-white hover:bg-chalk'
+        lit ? 'border-brand bg-accent-tint' : 'border-rule-strong bg-white hover:bg-chalk'
       }`}
     >
       <input type="radio" name={name} value={n} checked={rating === n} onChange={() => onPick(n)} className="sr-only" />
@@ -147,7 +147,7 @@ export function ConfirmForm({ token, workers }: { token: string; workers: Worker
       })}
 
       {missing > 0 ? (
-        <p className="rounded-ui border border-accent bg-accent-tint px-4 py-2 text-base font-medium text-ink">
+        <p className="rounded-ui border border-rule-strong bg-accent-tint px-4 py-2 text-base font-medium text-ink">
           {workers.length > 1
             ? `Còn ${missing} người chưa chọn xong (đã làm / không đến, đúng giờ, số sao).`
             : 'Anh/chị chọn xong các mục ở trên (đã làm / không đến, đúng giờ, số sao) rồi bấm gửi.'}

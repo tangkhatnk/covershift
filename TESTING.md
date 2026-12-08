@@ -181,7 +181,7 @@ Chỉ xem và mở; không bấm Ứng tuyển, Đánh dấu đã đọc hay g�
 
 1. N vào `/jobs`: ✔ tiêu đề "Việc làm lâu dài", các tin của quán đã xác minh, lọc theo việc và hình thức ra đúng; mở một tin → `/jobs/[id]` mở được, ✔ không có SĐT của quán trước khi đơn được chọn. Bấm "Đơn ứng tuyển của tôi" → `/my-applications` (✔ danh sách hoặc ô trống rõ ràng). ✔ Mục "Việc làm" của nav sáng ở cả `/jobs`, `/jobs/[id]` và `/my-applications`.
 2. Thông báo: N rồi Q mở `/notifications`. ✔ Chuông có huy hiệu vàng khớp số chưa đọc (quá 9 hiện "9+"; ở điện thoại chuông nằm trên thanh trên, ở desktop là hàng "Thông báo" trong rail; trình đọc màn hình đọc "Thông báo, N chưa đọc"). Mở `/notifications` → ✔ tiêu đề phụ "N thông báo chưa đọc", thông báo chưa đọc có nhãn "Mới" trên nền vàng nhạt, mỗi thông báo có link tới trang liên quan. Bấm "Đánh dấu đã đọc" (chỉ khi chấp nhận ghi dữ liệu) → tải lại trang bất kỳ ✔ huy hiệu biến mất.
-3. Trang quán công khai `/f/<slug>` (slug dạng `demo-quan-1` đến `demo-quan-9`; lấy từ link "Xem trang quán" ở `/s/[id]`), mở ở trình duyệt ẩn danh: ✔ dải đầu xanh biển đậm nối liền thanh trên, tên quán, số ca đã hoàn thành, điểm đánh giá, địa chỉ, bản đồ, mục "Ca đang mở"; ✔ không có SĐT, không có nav chính; bấm một ca → `/s/[id]`. Quán chưa xác minh (số 5, KATINAT) → ✔ trang "Không tìm thấy". Slug bậy → ✔ "Không tìm thấy".
+3. Trang quán công khai `/f/<slug>` (slug dạng `demo-quan-1` đến `demo-quan-9`; lấy từ link "Xem trang quán" ở `/s/[id]`), mở ở trình duyệt ẩn danh: ✔ dải đầu mực tím đậm nối liền thanh trên, tên quán, số ca đã hoàn thành, điểm đánh giá, địa chỉ, bản đồ, mục "Ca đang mở"; ✔ không có SĐT, không có nav chính; bấm một ca → `/s/[id]`. Quán chưa xác minh (số 5, KATINAT) → ✔ trang "Không tìm thấy". Slug bậy → ✔ "Không tìm thấy".
 4. Chia sẻ ca `/s/<id ca còn chỗ>` (lấy link từ nút "Sao chép link ca" ở `/shifts/[id]`): ẩn danh → ✔ nút "Đăng nhập để nhận ca"; đăng nhập N rồi mở lại ✔ nút "Mở ca trong ứng dụng" và **vẫn không có nav chính** (trang công khai chỉ có thanh trên); id lạ → ✔ "Không tìm thấy". Ở 360–414px không cuộn ngang.
 5. Mở link `/f/…` hoặc `/s/…` trong Zalo (nếu có điều kiện) ✔ hiện đủ, không chờ hiệu ứng.
 
@@ -189,7 +189,8 @@ Chỉ xem và mở; không bấm Ứng tuyển, Đánh dấu đã đọc hay g�
 
 - Bề rộng 360px: không có thanh cuộn ngang ở mọi trang; nút cao ≥ 48px; chữ ≥ 18px. Lặp lại ở 390px, 414px, 1024px (đổi giữa thanh dưới và rail trái), 1280px và 1440px.
 - Link nằm trong đoạn văn (vd. "Xem trước" ở `/profile`) là chữ gạch chân liền dòng, không làm dòng cao bất thường; link đứng riêng và nút vẫn cao ≥ 48px.
-- Tab trình duyệt hiện biểu tượng mặt trời trên sóng (`src/app/icon.svg`), đọc được ở 16px.
+- Tab trình duyệt hiện biểu tượng dấu tick trên nét dạ quang, nền mực tím (`src/app/icon.svg`), đọc được ở 16px.
+- Thẻ ca (`/my-shifts`, `/employer`, `/shifts/[id]`): dưới giờ ca có thước giờ 0h–24h; đoạn 00–06 và 22–24 tô xám, ca là khối mực tím đúng vị trí giờ Việt Nam (ca 18:00–23:00 lấn vào đoạn đêm).
 - Đưa điện thoại cho một người lớn tuổi thử: đăng ca (mở form → điền → gửi) và xác nhận sau ca (mở link → chọn → gửi) đều ≤ 3 bước.
 - Chân mọi trang có "Không bao giờ thu phí người làm."; `/terms` có câu "SafeShift chỉ kết nối người làm và nơi thuê…".
 - Gửi link trang web cho chính mình qua Zalo, bấm mở **trong Zalo** → `/login` ✔ ba nút demo hiện đủ và bấm được trong Zalo (không cần Google, không mở cửa sổ ngoài). Bấm "chủ quán" → ✔ vào `/employer`.

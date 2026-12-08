@@ -4,7 +4,7 @@ import { ChevronLeft, Flag } from 'lucide-react';
 import { cancelClaim, claimShift, createReport, submitPayment } from '@/app/actions';
 import { ActionForm, ShareButton, SubmitButton } from '@/components/client';
 import { ShiftMap } from '@/components/map';
-import { Alert, Badge, Card, DemoPhoneNote, PageTitle, SlotStrip, StateBadge, Stars, Tel, inputCls } from '@/components/ui';
+import { Alert, Badge, Card, DayRuler, DemoPhoneNote, PageTitle, SlotStrip, StateBadge, Stars, Tel, inputCls } from '@/components/ui';
 import { requireRole } from '@/lib/auth';
 import { AREA_LABEL, FACILITY_TYPE_LABEL, JOB_LABEL, PAYMENT_LABEL, type PaymentAnswer } from '@/lib/constants';
 import { friendlyError } from '@/lib/errors';
@@ -152,6 +152,7 @@ export default async function ShiftDetailPage({ params }: { params: Promise<{ id
           <p className="tabular font-num text-5xl font-bold leading-tight text-ink">
             {fmtTime(s.starts_at)}–{fmtTime(s.ends_at)}
           </p>
+          <div className="my-2"><DayRuler starts={s.starts_at} ends={s.ends_at} /></div>
           <p className="text-lg font-semibold text-brand">{fmtMoney(s.hourly_wage)}/giờ</p>
         </Card>
 

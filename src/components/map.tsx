@@ -25,12 +25,13 @@ const MAX_BOUNDS: [[number, number], [number, number]] = [[106.9, 10.2], [107.7,
 // Khung hợp lệ phía database (migration 0002); phía client chỉ để cảnh báo sớm.
 const VT_BOX = { lat: [10.3, 10.8], lng: [107.0, 107.6] } as const;
 
-// Chỗ duy nhất được viết mã màu hex: bảng paint ghi đè lên nền positron cho hợp bảng màu "Biển & Nắng".
-// Tương phản đã tính (DESIGN.md): nhãn bản đồ >= 5,9:1 trên nền của chúng; viền pin >= 3:1 với land, water, park, road, major.
+// Chỗ duy nhất được viết mã màu hex: bảng paint ghi đè lên nền positron cho hợp bảng màu "Thời khóa biểu"
+// (giấy xám lạnh, nước xanh bút bi nhạt, đường lớn tô dạ quang nhạt).
+// Tương phản đã tính (DESIGN.md): nhãn bản đồ >= 6:1 trên nền của chúng; viền pin >= 3:1 với land, water, park, road, major.
 const MAP_COLOR = {
-  land: '#F1EEE3', park: '#D6E4CE', water: '#BDDCEA', building: '#E6E1D0',
-  road: '#FFFFFF', roadEdge: '#D9D4C1', major: '#FFD97A', majorEdge: '#D9A532',
-  label: '#24343F', waterLabel: '#16526F',
+  land: '#EEEFF5', park: '#DCEADF', water: '#CFE0F2', building: '#E2E1EC',
+  road: '#FFFFFF', roadEdge: '#D3D0E0', major: '#FAF1A8', majorEdge: '#C8B743',
+  label: '#2A2440', waterLabel: '#1B4F86',
 } as const;
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
