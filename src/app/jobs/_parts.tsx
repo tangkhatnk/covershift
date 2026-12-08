@@ -19,7 +19,7 @@ export function jobClosedBadge(j: Pick<JobPost, 'status' | 'expired'>) {
 export function JobCard({ job, href, extra, tab }: { job: JobPost; href?: string; extra?: React.ReactNode; tab?: React.ReactNode }) {
   const body = (
     <article className={`overflow-hidden rounded-ui border border-rule bg-white transition-colors ${href ? 'hover:border-brand' : ''}`}>
-      <div className="flex flex-wrap items-center gap-2 border-b border-rule bg-accent-tint px-4 py-2">
+      <div className="flex flex-wrap items-center gap-2 border-b border-rule bg-brand-tint px-4 py-2">
         <span className="text-base font-bold text-ink">{JOB_LABEL[job.job_type]}</span>
         <Badge tone="blue">{EMPLOYMENT_LABEL[job.employment]}</Badge>
         {jobClosedBadge(job)}

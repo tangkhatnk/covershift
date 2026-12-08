@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, CirclePlus, Hourglass } from 'lucide-react';
 import { ActionForm, SubmitButton } from '@/components/client';
-import { Alert, Badge, Card, DemoPhoneNote, Empty, PageTitle, SlotStrip, StateBadge, Stars, Tel, btn } from '@/components/ui';
+import { Alert, Badge, Card, DayRuler, DemoPhoneNote, Empty, PageTitle, SlotStrip, StateBadge, Stars, Tel, btn } from '@/components/ui';
 import { cancelShift, hideComment, swapRoles } from '@/app/actions';
 import { requireRole } from '@/lib/auth';
 import { AREA_LABEL, JOB_LABEL } from '@/lib/constants';
@@ -118,6 +118,7 @@ export default async function EmployerShiftPage({
             <p className="tabular font-num text-4xl font-bold leading-tight text-ink">
               {fmtTime(shift.starts_at)}–{fmtTime(shift.ends_at)}
             </p>
+            <div className="mt-2"><DayRuler starts={shift.starts_at} ends={shift.ends_at} /></div>
           </div>
           <p className="text-lg font-semibold text-brand">
             {fmtMoney(shift.hourly_wage)}/giờ{' '}

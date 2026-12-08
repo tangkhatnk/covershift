@@ -194,19 +194,18 @@ export function PrintButton({ children = 'In / Lưu PDF' }: { children?: ReactNo
 // ---------------------------------------------------------------------------------------------
 
 /**
- * Logo "Biển & Nắng": mặt trời nhô trên hai làn sóng, trong ô vuông bo góc. Chỉ dùng trên khung xanh đậm (`surface-dark`),
- * nên ô nền là trắng; favicon (src/app/icon.svg) là bản nền xanh đậm của cùng hình. Chữ dùng font của app, không vẽ path.
+ * Logo "Thời khóa biểu": dấu tick mực tím trên nét tô dạ quang, trong ô vuông bo góc. Chỉ dùng trên khung mực tím đậm
+ * (`surface-dark`), nên ô nền là trắng; favicon (src/app/icon.svg) là bản nền mực tím đậm của cùng hình. Chữ dùng font tiêu đề, không vẽ path.
  */
 function Mark() {
   return (
     <>
       <svg viewBox="0 0 64 64" className="h-8 w-8 shrink-0" aria-hidden="true">
         <rect width="64" height="64" rx="14" className="fill-white" />
-        <path d="M19 35a13 13 0 0 1 26 0z" className="fill-accent" />
-        <path d="M9 43q5.75-6 11.5 0t11.5 0t11.5 0t11.5 0" transform="translate(1.5 0)" className="stroke-brand" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-        <path d="M9 54q5.75-6 11.5 0t11.5 0t11.5 0t11.5 0" transform="translate(1.5 0)" className="stroke-brand opacity-50" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        <rect x="10" y="34" width="44" height="16" rx="4" className="fill-accent" />
+        <path d="M16 31l11 11 22-24" className="stroke-brand" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
       </svg>
-      <span>Safe<span className="text-accent">Shift</span></span>
+      <span className="font-display">Safe<span className="text-accent">Shift</span></span>
     </>
   );
 }
@@ -278,7 +277,7 @@ const badgeText = (n: number) => (n > 9 ? '9+' : String(n));
 function BellLink({ unread, pathname, row = false }: { unread: number; pathname: string; row?: boolean }) {
   const here = pathname === '/notifications';
   const badge = unread > 0 ? (
-    <span aria-hidden="true" className={`tabular inline-flex h-6 min-w-[1.5rem] items-center justify-center rounded-ui bg-accent px-1 text-sm font-bold leading-none text-ink ${row ? 'ml-auto' : 'absolute right-0 top-0'}`}>
+    <span aria-hidden="true" className={`tabular inline-flex h-6 min-w-[1.5rem] items-center justify-center rounded-full bg-accent px-1 text-sm font-bold leading-none text-ink ${row ? 'ml-auto' : 'absolute right-0 top-0'}`}>
       {badgeText(unread)}
     </span>
   ) : null;

@@ -6,12 +6,12 @@ import {
 } from 'lucide-react';
 import { AREA_LABEL, DEMO_PHONE_NOTE, JOB_LABEL } from '@/lib/constants';
 import {
-  fmtDate, fmtDateRel, fmtMoney, fmtTime, hoursBetween, shiftState, SHIFT_STATE_LABEL, SHIFT_STATE_TONE, type ShiftState,
+  fmtDate, fmtDateRel, fmtMoney, fmtTime, hoursBetween, shiftState, SHIFT_STATE_LABEL, SHIFT_STATE_TONE, vnHours, type ShiftState,
 } from '@/lib/format';
 import type { Shift } from '@/lib/types';
 
-// Thành phần giao diện dùng chung ("Biển & Nắng"). Chữ to, nút cao tối thiểu 3rem cho người lớn tuổi.
-// Khoảng cách luôn là bội của 0.5rem. Không đổ bóng, không viền trái màu.
+// Thành phần giao diện dùng chung ("Thời khóa biểu"). Chữ to, nút cao tối thiểu 3rem cho người lớn tuổi.
+// Khoảng cách luôn là bội của 0.5rem. Không đổ bóng, không viền trái màu. Hình đặc trưng: thước giờ (`DayRuler`) và ô ly (`SlotStrip`).
 
 export type BtnVariant = 'primary' | 'secondary' | 'danger' | 'ghost';
 const BTN: Record<BtnVariant, string> = {
@@ -33,14 +33,13 @@ export const inputCls =
   'block w-full min-h-[3rem] rounded-ui border-2 border-rule-strong bg-white px-4 py-2 text-lg text-ink placeholder:text-ink-soft/80 focus:border-brand';
 
 /**
- * Tiêu đề trang: chữ trên nền vôi, không có khối nền; một gạch nắng ngắn (3rem x 4,5px) dưới tiêu đề làm điểm nhấn.
+ * Tiêu đề trang: chữ Bricolage đậm trên nền giấy, không khối nền, không gạch trang trí.
  * Chiều cao ổn định theo số dòng chữ phụ; `SKELETON_TITLE` bên dưới khớp với nó (CLS 0).
  */
 export function PageTitle({ children, sub }: { children: ReactNode; sub?: ReactNode }) {
   return (
     <div className="mb-6">
-      <h1 className="text-2xl font-bold leading-tight text-ink">{children}</h1>
-      <div className="mt-2 h-1 w-12 rounded-sm bg-accent" aria-hidden="true" />
+      <h1 className="font-display text-2xl font-bold leading-tight text-ink sm:text-3xl">{children}</h1>
       {sub ? <p className="mt-2 text-base text-ink-soft">{sub}</p> : null}
     </div>
   );
@@ -54,7 +53,7 @@ export function Card({ children, className = '', tab }: { children: ReactNode; c
   if (tab) {
     return (
       <section className={`overflow-hidden rounded-ui border border-rule bg-white ${className}`}>
-        <div className="flex flex-wrap items-center gap-2 border-b border-rule bg-accent-tint px-4 py-2">{tab}</div>
+        <div className="flex flex-wrap items-center gap-2 border-b border-rule bg-brand-tint px-4 py-2">{tab}</div>
         <div className="p-4">{children}</div>
       </section>
     );
@@ -62,8 +61,9 @@ export function Card({ children, className = '', tab }: { children: ReactNode; c
   return <section className={`rounded-ui border border-rule bg-white p-4 ${className}`}>{children}</section>;
 }
 
-// 0, 1, 2, 3 dòng chữ phụ (khớp `PageTitle`, đo ở 360–1440px: 47,25 / 83,25 / 110,25 / 137,25px; 2 và 3 dòng chỉ ở điện thoại)
-const SKELETON_TITLE = ['h-[2.625rem]', 'h-[4.625rem]', 'h-[6.125rem] lg:h-[4.625rem]', 'h-[7.625rem] lg:h-[4.625rem]'] as const;
+// 0, 1, 2, 3 dòng chữ phụ (khớp `PageTitle`: h1 33,75px ở điện thoại, 42,19px từ `sm`; mỗi dòng phụ 27px + mt-2 9px;
+// đo ở 360px: 1 dòng phụ xuống 2 dòng = 96,75px). 2 và 3 dòng chỉ ở điện thoại; từ `sm` coi như 1 dòng.
+const SKELETON_TITLE = ['h-[1.875rem] sm:h-[2.34375rem]', 'h-[3.875rem] sm:h-[4.34375rem]', 'h-[5.375rem] sm:h-[4.34375rem]', 'h-[6.875rem] sm:h-[4.34375rem]'] as const;
 
 /**
  * Khung chờ cho `loading.tsx`. Mỗi khối có chiều cao xấp xỉ khối thật cùng vị trí (đo theo `PageTitle`, bộ lọc,
@@ -92,8 +92,7 @@ export function PageSkeleton({ gap = 4, lead, sub = 1, action = false, form = fa
       <div aria-hidden="true" className={`${gap === 6 ? 'space-y-6' : 'space-y-4'} motion-safe:animate-pulse`}>
         {lead === 'back' ? <div className="h-12 w-40 rounded-ui bg-white" /> : null}
         <div className={`mb-6 space-y-2 ${SKELETON_TITLE[sub]}`}>
-          <div className="h-7 w-2/3 rounded-ui bg-white" />
-          <div className="h-1 w-12 rounded-sm bg-accent-tint" />
+          <div className="h-9 w-2/3 rounded-ui bg-white" />
         </div>
         {lead === 'refresh' ? <div className="h-12 rounded-ui bg-white" /> : null}
         {action ? <div className="h-[3.75rem] w-full rounded-ui bg-brand-tint sm:w-56" /> : null}
@@ -120,14 +119,14 @@ export function PageSkeleton({ gap = 4, lead, sub = 1, action = false, form = fa
 export type Tone = 'green' | 'amber' | 'red' | 'gray' | 'blue';
 const TONE: Record<Tone, string> = {
   green: 'bg-ok-tint text-ok',
-  amber: 'border border-accent bg-white text-ink', // nền trắng + viền nắng: vẫn rõ khi nằm trên dải đầu thẻ `accent-tint`
+  amber: 'bg-accent text-ink', // tô dạ quang: chữ mực trên nền dạ quang (13:1)
   red: 'bg-danger-tint text-danger',
   gray: 'border border-rule bg-chalk text-ink-soft',
   blue: 'bg-info-tint text-info',
 };
 export function Badge({ tone = 'gray', icon, children }: { tone?: Tone; icon?: ReactNode; children: ReactNode }) {
   return (
-    <span className={`inline-flex min-h-[2rem] items-center gap-2 whitespace-nowrap rounded-ui px-2 text-sm font-semibold ${TONE[tone]}`}>
+    <span className={`inline-flex min-h-[2rem] items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold ${TONE[tone]}`}>
       {icon}
       {children}
     </span>
@@ -156,7 +155,7 @@ export function StateBadge({ state }: { state: ShiftState }) {
 
 const ALERT: Record<Tone, { box: string; icon: string; Icon: LucideIcon }> = {
   green: { box: 'border-ok bg-ok-tint', icon: 'text-ok', Icon: CircleCheck },
-  amber: { box: 'border-accent bg-accent-tint', icon: 'text-ink', Icon: TriangleAlert },
+  amber: { box: 'border-rule-strong bg-accent-tint', icon: 'text-ink', Icon: TriangleAlert },
   red: { box: 'border-danger bg-danger-tint', icon: 'text-danger', Icon: OctagonAlert },
   gray: { box: 'border-rule-strong bg-white', icon: 'text-ink-soft', Icon: Info },
   blue: { box: 'border-info bg-info-tint', icon: 'text-info', Icon: Info },
@@ -250,24 +249,22 @@ export function Stars({ value }: { value: number | null | undefined }) {
   );
 }
 
-// Một ô cửa chớp. Đã có người: cánh đóng (các thanh chớp). Còn chỗ: khung trống.
+// Một ô ly. Đã có người: ô tô mực tím có dấu tick. Còn chỗ: ô trống. Dự phòng: ô nét đứt.
 // Chỉ là hình minh họa (aria-hidden); chữ mô tả luôn hiện bên cạnh trong SlotStrip.
-function Slot({ taken, backup }: { taken: boolean; backup?: boolean }) {
+export function Slot({ taken, backup, className = '' }: { taken: boolean; backup?: boolean; className?: string }) {
   return (
-    <svg viewBox="0 0 24 32" className="h-10 w-8 shrink-0" aria-hidden="true">
-      <rect x="1" y="1" width="22" height="30" rx="2"
-        className={taken ? 'fill-brand stroke-brand-deep' : 'fill-white stroke-rule-strong'}
-        strokeWidth="2" strokeDasharray={backup && !taken ? '4 3' : undefined} />
-      {taken
-        ? [8, 14, 20, 26].map((y) => <line key={y} x1="4" x2="20" y1={y} y2={y} className="stroke-white" strokeWidth="2" />)
-        : null}
+    <svg viewBox="0 0 32 32" className={`h-8 w-8 shrink-0 ${className}`} aria-hidden="true">
+      <rect x="1.5" y="1.5" width="29" height="29" rx="5"
+        className={taken ? 'fill-brand stroke-brand' : 'fill-white stroke-rule-strong'}
+        strokeWidth="2" strokeDasharray={backup && !taken ? '5 4' : undefined} />
+      {taken ? <path d="M9 16.5l4.5 4.5L23 11.5" className="stroke-white" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" /> : null}
     </svg>
   );
 }
 
 /**
- * Dãy cửa chớp: mỗi ca là một dãy ô cửa. Ô người chính đóng = đã có người, mở = còn chỗ;
- * một ô dự phòng tách bằng một trụ. Luôn kèm câu chữ đọc được, không chỉ dựa vào hình và màu.
+ * Dãy ô ly: mỗi người chính một ô (tick = đã có người, trống = còn chỗ); một ô dự phòng nét đứt tách bằng một vạch.
+ * Luôn kèm câu chữ đọc được, không chỉ dựa vào hình và màu.
  */
 export function SlotStrip({ headcount, primary, backup }: { headcount: number; primary: number; backup: number }) {
   const hasBackup = backup >= 1;
@@ -277,13 +274,44 @@ export function SlotStrip({ headcount, primary, backup }: { headcount: number; p
         <div className="flex items-center gap-2">
           {Array.from({ length: headcount }, (_, i) => <Slot key={i} taken={i < primary} />)}
         </div>
-        <div className="h-10 w-1 rounded-sm bg-rule" />
+        <div className="h-8 w-1 rounded-full bg-rule" />
         <Slot taken={hasBackup} backup />
         <span className="text-sm font-semibold text-ink-soft">Dự phòng</span>
       </div>
       <p className="mt-2 text-base text-ink">
         {primary}/{headcount} người chính · {hasBackup ? 'đã có dự phòng' : 'chưa có dự phòng'}
       </p>
+    </div>
+  );
+}
+
+/** Một đoạn trên thước giờ, tính bằng % của 24 giờ. */
+const seg = (from: number, to: number) => ({ left: `${(from / 24) * 100}%`, width: `${((to - from) / 24) * 100}%` });
+
+/**
+ * Thước giờ 24 tiếng của một ca (hình đặc trưng của "Thời khóa biểu"): hai đoạn đêm (00–06, 22–24) tô xám,
+ * khung 06:00–22:00 để trắng (khung giờ người dưới 18 được làm), ca là một khối mực tím.
+ * Ca qua nửa đêm vẽ thành hai khối. Giờ lấy theo giờ Việt Nam (`vnHours`). Hình `aria-hidden`: giờ ca luôn có chữ ngay cạnh.
+ */
+export function DayRuler({ starts, ends, ticks = true }: { starts: string; ends: string; ticks?: boolean }) {
+  const s = vnHours(starts);
+  const e = vnHours(ends);
+  const blocks = e > s ? [seg(s, e)] : [seg(s, 24), seg(0, e)];
+  return (
+    <div aria-hidden="true">
+      <div className="relative h-4 overflow-hidden rounded-full border border-rule-strong bg-white">
+        <div className="absolute inset-y-0 bg-rule" style={seg(0, 6)} />
+        <div className="absolute inset-y-0 bg-rule" style={seg(22, 24)} />
+        {[6, 12, 18].map((h) => <div key={h} className="absolute inset-y-0 w-px bg-rule-strong/40" style={{ left: `${(h / 24) * 100}%` }} />)}
+        {blocks.map((b, i) => <div key={i} className="absolute inset-y-0 bg-brand" style={b} />)}
+      </div>
+      {ticks ? (
+        <div className="tabular relative mt-1 h-5 font-num text-sm font-semibold text-ink-soft">
+          {[0, 6, 12, 18, 24].map((h) => (
+            <span key={h} className={`absolute top-0 ${h === 0 ? '' : h === 24 ? '-translate-x-full' : '-translate-x-1/2'}`} style={{ left: `${(h / 24) * 100}%` }}>{h}h</span>
+          ))}
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -296,7 +324,7 @@ export function ShiftCard({ shift, href, extra, showState = false, now }: { shif
   const urgent = shift.urgent && upcoming;
   const body = (
     <article className={`overflow-hidden rounded-ui border bg-white ${urgent ? 'border-danger' : 'border-rule'} ${href ? 'hover:border-brand' : ''} transition-colors`}>
-      <div className="flex flex-wrap items-center gap-2 border-b border-rule bg-accent-tint px-4 py-2">
+      <div className="flex flex-wrap items-center gap-2 border-b border-rule bg-brand-tint px-4 py-2">
         {urgent ? <Badge tone="red">GẤP</Badge> : null}
         <span className="text-base font-bold text-ink">{JOB_LABEL[shift.job_type]}</span>
         {shift.allow_minor ? <Badge tone="green">Hợp với người dưới 18</Badge> : null}
@@ -306,11 +334,12 @@ export function ShiftCard({ shift, href, extra, showState = false, now }: { shif
         <div>
           <p className="text-base text-ink-soft">{now == null ? fmtDate(shift.starts_at) : fmtDateRel(shift.starts_at, now)} · {hoursBetween(shift.starts_at, shift.ends_at)} giờ</p>
           <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-            <p className="tabular font-num text-4xl font-bold leading-tight text-ink">
+            <p className="tabular font-num text-5xl font-bold leading-tight text-ink">
               {fmtTime(shift.starts_at)}–{fmtTime(shift.ends_at)}
             </p>
             <p className="text-lg font-semibold text-brand">{fmtMoney(shift.hourly_wage)}/giờ</p>
           </div>
+          <div className="mt-2"><DayRuler starts={shift.starts_at} ends={shift.ends_at} /></div>
         </div>
         <p className="text-base text-ink">{shift.facility_name} · {AREA_LABEL[shift.area]}</p>
         {upcoming ? <SlotStrip headcount={shift.headcount} primary={shift.primary_count} backup={shift.backup_count} /> : null}
