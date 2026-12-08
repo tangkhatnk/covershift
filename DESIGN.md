@@ -80,7 +80,7 @@ Nhận ra được dù xóa hết chữ: rail mực tím có một mục tô và
 
 ## Colors
 
-Tên token giữ từ bảng cũ để mọi trang đổi theo mà không phải sửa từng dòng; nghĩa mới như sau.
+Có **hai bộ màu cùng tên token**: "Thời khóa biểu" (mặc định, bảng dưới) và "Biển & Nắng" (bảng sau). Chỉ đổi màu; font, bo góc, logo, thước giờ, ô ly và màu nền bản đồ dùng chung. Token trong `tailwind.config.ts` là `rgb(var(--c-<tên>) / <alpha-value>)`; giá trị nằm ở `globals.css` (`:root` và `[data-theme="bien-nang"]`, dạng kênh R G B). Nút "Đổi sang màu …" (`ThemeToggle`, icon `Palette`) ở chân trang đổi `data-theme` của `<html>` ngay và lưu cookie `theme` một năm; `layout.tsx` đọc cookie và gắn sẵn từ server. `themeColor`, `manifest.ts`, favicon và icon PWA theo bộ mặc định.
 
 | Token | Hex | Vai trò |
 |---|---|---|
@@ -98,7 +98,19 @@ Tên token giữ từ bảng cũ để mọi trang đổi theo mà không phải
 | `rule` | `#D9D6E7` | dòng kẻ ô ly: viền hairline, đoạn đêm của thước giờ |
 | `rule-strong` | `#6B6683` | viền ô nhập, ô tick, viền thước giờ, ô ly còn trống |
 
-### Tỉ lệ tương phản (WCAG 2.x, tính từ hex ở trên)
+### Bộ "Biển & Nắng"
+
+| Token | Hex | Token | Hex |
+|---|---|---|---|
+| `chalk` | `#F6F3EA` | `accent` / `accent-tint` | `#FFC247` / `#FFF1CE` |
+| `ink` / `ink-soft` | `#0F2230` / `#42525E` | `ok` / `ok-tint` | `#146B45` / `#DAF0E4` |
+| `brand` | `#0B5C8A` | `danger` / `danger-tint` | `#B8321F` / `#FBDFD8` |
+| `brand-deep` | `#083F5F` | `info` / `info-tint` | `#0F6F7E` / `#D4EDEF` |
+| `brand-tint` | `#DCEBF5` | `rule` / `rule-strong` | `#D6D1BE` / `#6F7C86` |
+
+Bộ này là bảng màu đã chạy từ 19/11 đến 09/12/2026; các cặp chữ/nền đã tính đạt AA khi đó. `accent` cũng chỉ làm nền sau chữ `ink` hoặc trên `brand-deep`.
+
+### Tỉ lệ tương phản bộ "Thời khóa biểu" (WCAG 2.x, tính từ hex ở trên)
 
 | Cặp | Tỉ lệ |
 |---|---|
@@ -120,7 +132,9 @@ Tên token giữ từ bảng cũ để mọi trang đổi theo mà không phải
 
 **The Red Margin Rule.** `danger` chỉ cho "GẤP", lỗi, hủy, nguy hiểm. `info` chỉ cho thông tin, `ok` chỉ cho thành công.
 
-**The Token-Only Rule.** Không viết mã hex trong trang. Ngoại lệ có sẵn: `globals.css` (`::selection`, `caret-color`, thanh cuộn, vòng focus), `themeColor` ở `layout.tsx`, `src/app/icon.svg`, `public/icon-*.png`, và bảng `MAP_COLOR` của bản đồ.
+**The Token-Only Rule.** Không viết mã hex trong trang. Ngoại lệ có sẵn: hai khối `--c-*` trong `globals.css` (mọi màu khác ở đó, kể cả `::selection`, `caret-color`, thanh cuộn, vòng focus, dùng `rgb(var(--c-*))`), `themeColor` ở `layout.tsx` và `manifest.ts`, `src/app/icon.svg`, `public/icon-*.png`, và bảng `MAP_COLOR` của bản đồ.
+
+**The Two-Sets Rule.** Thêm hay sửa một màu là sửa cả hai khối trong `globals.css` và tính lại tương phản ở cả hai bộ; không thêm bộ thứ ba.
 
 ## Typography
 
