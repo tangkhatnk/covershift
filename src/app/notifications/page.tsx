@@ -62,7 +62,7 @@ export default async function NotificationsPage() {
             const go = target(n, profile.role);
             const isNew = n.read_at == null;
             return (
-              <li key={n.id} className={`rounded-ui border p-4 ${isNew ? 'border-accent bg-accent-tint' : 'border-rule bg-white'}`}>
+              <li key={n.id} className={`rounded-ui border p-4 ${isNew ? 'border-rule-strong bg-accent-tint' : 'border-rule bg-white'}`}>
                 <div className="flex flex-wrap items-center gap-2">
                   {isNew ? <Badge tone="amber">Mới</Badge> : null}
                   <h2 className="text-lg font-bold text-ink">{title}</h2>

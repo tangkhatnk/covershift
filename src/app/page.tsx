@@ -74,7 +74,7 @@ function Week() {
                 const delay = shift ? 300 + n++ * 160 : 0;
                 return (
                   <div key={b.from}
-                    className={`absolute inset-y-1 flex items-center overflow-hidden rounded-[6px] px-2 ${shift ? 'tt-shift bg-brand text-white' : 'border border-dashed border-rule-strong bg-white text-ink-soft'}`}
+                    className={`absolute inset-y-1 flex items-center overflow-hidden rounded-ui px-2 ${shift ? 'tt-shift bg-brand text-white' : 'border border-dashed border-rule-strong bg-white text-ink-soft'}`}
                     style={{ left: at(b.from), width: `calc(${at(b.to)} - ${at(b.from)})`, animationDelay: shift ? `${delay}ms` : undefined }}>
                     <span className="sr-only">{shift ? `Ca ${b.label.toLowerCase()}` : 'Giờ học'}, {hh(b.from)}–{hh(b.to)}</span>
                     <span aria-hidden="true" className="tabular whitespace-nowrap font-num text-base font-semibold">
@@ -90,8 +90,8 @@ function Week() {
       </ul>
       <figcaption className="mt-4 space-y-2 border-t border-rule pt-4 text-base text-ink">
         <p className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="inline-flex items-center gap-2"><span aria-hidden="true" className="h-4 w-6 rounded-[4px] border border-dashed border-rule-strong bg-white" />Giờ học</span>
-          <span className="inline-flex items-center gap-2"><span aria-hidden="true" className="h-4 w-6 rounded-[4px] bg-brand" />Ca làm</span>
+          <span className="inline-flex items-center gap-2"><span aria-hidden="true" className="h-4 w-6 rounded-ui border border-dashed border-rule-strong bg-white" />Giờ học</span>
+          <span className="inline-flex items-center gap-2"><span aria-hidden="true" className="h-4 w-6 rounded-ui bg-brand" />Ca làm</span>
           <span className="font-semibold"><span className="tabular font-num text-lg">{total}</span> giờ ca trong tuần, giới hạn 40 giờ</span>
         </p>
         <p>Người dưới 18 tuổi chỉ nhận được ca trong khung 06:00–22:00, dài tối đa 8 giờ.</p>

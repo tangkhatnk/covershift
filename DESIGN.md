@@ -167,7 +167,7 @@ Ngoại lệ duy nhất: pin trên bản đồ, để nổi khỏi nền bản �
 
 ## Shapes
 
-Hai mức bo: `rounded-ui` = **10px** (px cố định) cho nút, ô nhập, mô-đun, `Alert`, `Check`, `Empty`, pin, khối trong thời khóa biểu (6px cho khối nhỏ bên trong); `rounded-full` cho huy hiệu (`Badge`, số thông báo) và thanh thước giờ, như nhãn dán và cây thước. Viền: hairline 1px `rule` cho mô-đun; 2px `rule-strong` cho ô nhập và ô tick (đổi sang `brand` khi focus hoặc được chọn); 2px `brand` cho nút phụ; 2px nét đứt `rule-strong` cho `Empty`, giờ học trong thời khóa biểu và ô ly dự phòng.
+Hai mức bo: `rounded-ui` = **10px** (px cố định) cho nút, ô nhập, mô-đun, `Alert`, `Check`, `Empty`, pin, khối trong thời khóa biểu; `rounded-full` cho huy hiệu (`Badge`, số thông báo) và thanh thước giờ, như nhãn dán và cây thước. Viền: hairline 1px `rule` cho mô-đun; 2px `rule-strong` cho ô nhập và ô tick (đổi sang `brand` khi focus hoặc được chọn); 2px `brand` cho nút phụ; 2px nét đứt `rule-strong` cho `Empty`, giờ học trong thời khóa biểu và ô ly dự phòng.
 
 Hình riêng: ô ly (SVG 32x32, `rx` 5, viền 2px; đã có người thì tô `brand` với dấu tick trắng nét 3px), thước giờ (mục Components), và logo: dấu tick mực tím (nét 8/64, đầu tròn) trên nét tô dạ quang (chữ nhật bo 4/64) trong ô vuông bo 14/64. `Mark` ở `client.tsx` là bản ô trắng dùng trên khung mực tím, kèm chữ "Safe" trắng + "Shift" `accent` bằng `font-display`; `src/app/icon.svg` và `public/icon-*.png` là bản nền `brand-deep`, tick trắng (bản maskable thu nhỏ 66% vào vùng an toàn). Pin bản đồ là biển chữ nhật có đuôi vuông xoay 45 độ.
 

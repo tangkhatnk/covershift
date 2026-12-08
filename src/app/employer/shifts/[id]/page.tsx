@@ -76,7 +76,7 @@ export default async function EmployerShiftPage({
 
       {/* Ca đã xong chờ xác nhận: việc cần làm đứng trước chi tiết ca để nút lọt trên thanh điều hướng dưới. */}
       {shift.confirm_token ? (
-        <section className="space-y-4 rounded-ui border-2 border-accent bg-accent-tint p-4">
+        <section className="space-y-4 rounded-ui border-2 border-rule-strong bg-accent-tint p-4">
           <h2 className="flex items-center gap-2 text-xl font-bold text-ink">
             <Hourglass className="h-6 w-6 shrink-0" aria-hidden="true" />
             Xác nhận sau ca
