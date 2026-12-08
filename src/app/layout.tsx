@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
+import { cookies } from 'next/headers';
 import { Bricolage_Grotesque, Lexend } from 'next/font/google';
 import './globals.css';
-import { AppShell } from '@/components/client';
+import { AppShell, ThemeToggle } from '@/components/client';
 import { APP_NAME, DISCLAIMER, NO_FEE } from '@/lib/constants';
 import { getContext, homeFor } from '@/lib/auth';
 import { createClient } from '@/lib/supabase/server';
@@ -38,10 +39,12 @@ async function getUnread() {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [{ user, profile }, unread] = await Promise.all([getContext(), getUnread()]);
+  const [{ user, profile }, unread, jar] = await Promise.all([getContext(), getUnread(), cookies()]);
+  // Bộ màu do người dùng chọn ở chân trang (cookie `theme`, chỉ là sở thích giao diện); gắn từ server nên không nháy màu khi tải.
+  const theme = jar.get('theme')?.value === 'bien-nang' ? 'bien-nang' : undefined;
   const role = profile && profile.status === 'active' ? profile.role : null;
   return (
-    <html lang="vi" className={`${sans.variable} ${display.variable}`}>
+    <html lang="vi" data-theme={theme} className={`${sans.variable} ${display.variable}`}>
       <body className="font-sans">
         <AppShell
           role={role}
@@ -57,6 +60,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <Link href="/terms" className="inline-flex min-h-[3rem] items-center underline">Điều khoản</Link>
                 <Link href="/privacy" className="inline-flex min-h-[3rem] items-center underline">Chính sách dữ liệu</Link>
               </p>
+              <ThemeToggle initial={theme ?? 'tkb'} />
             </div>
           }
         >

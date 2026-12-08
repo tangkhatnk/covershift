@@ -1,9 +1,9 @@
 import type { MetadataRoute } from 'next';
-import tailwind from '../../tailwind.config';
 import { APP_NAME } from '@/lib/constants';
 
-// Màu khung lấy từ token `brand-deep` (cùng giá trị với `themeColor` ở layout.tsx). Không có service worker: chỉ để "Thêm vào màn hình chính".
-const BRAND_DEEP = tailwind.theme.extend.colors.brand.deep;
+// Màu khung = `brand-deep` của bộ màu mặc định (cùng giá trị với `themeColor` ở layout.tsx; token giờ là biến CSS nên ghi hex ở đây).
+// Không có service worker: chỉ để "Thêm vào màn hình chính".
+const BRAND_DEEP = '#2B1766';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {

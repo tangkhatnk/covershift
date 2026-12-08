@@ -6,7 +6,7 @@ import { useActionState, useEffect, useLayoutEffect, useRef, useState, type Reac
 import { useFormStatus } from 'react-dom';
 import {
   Bell, Briefcase, Building2, CalendarCheck, ChartColumn, Check, CircleUser, CirclePlus, Copy, Ellipsis, Flag, LayoutDashboard,
-  LoaderCircle, LogOut, Printer, ScrollText, Search, Settings, Share2, Star, Store, UserPlus, UserRound, Users, type LucideIcon,
+  LoaderCircle, LogOut, Palette, Printer, ScrollText, Search, Settings, Share2, Star, Store, UserPlus, UserRound, Users, type LucideIcon,
 } from 'lucide-react';
 import { SITE_URL } from '@/lib/constants';
 import type { ActionState, Role } from '@/lib/types';
@@ -481,6 +481,33 @@ export function AppShell({ role, signedIn, unread, userName, homeHref, footer, c
         </>
       ) : null}
     </>
+  );
+}
+
+type Theme = 'tkb' | 'bien-nang';
+const THEME_NAME: Record<Theme, string> = { tkb: 'Thời khóa biểu', 'bien-nang': 'Biển & Nắng' };
+
+/**
+ * Nút đổi bộ màu ở chân trang (chỉ đổi màu: font, logo, hình minh họa giữ nguyên). Đổi ngay trên trang bằng `data-theme`
+ * của `<html>` và lưu cookie `theme` một năm để lần tải sau server gắn sẵn (layout.tsx). Không gọi server, không ghi dữ liệu.
+ */
+export function ThemeToggle({ initial }: { initial: Theme }) {
+  const [theme, setTheme] = useState<Theme>(initial);
+  const next: Theme = theme === 'tkb' ? 'bien-nang' : 'tkb';
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        if (next === 'bien-nang') document.documentElement.dataset.theme = next;
+        else delete document.documentElement.dataset.theme;
+        document.cookie = `theme=${next}; path=/; max-age=31536000; samesite=lax`;
+        setTheme(next);
+      }}
+      className="inline-flex min-h-[3rem] items-center gap-2 rounded-ui text-base font-semibold text-white underline"
+    >
+      <Palette className="h-5 w-5 shrink-0" aria-hidden="true" />
+      Đổi sang màu {THEME_NAME[next]}
+    </button>
   );
 }
 

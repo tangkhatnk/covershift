@@ -3,11 +3,47 @@
 @tailwind utilities;
 
 :root {
+  /* Bộ màu "Thời khóa biểu" (mặc định). Kênh R G B, dùng qua token Tailwind (tailwind.config.ts). */
+  --c-chalk: 244 245 250; /* #F4F5FA */
+  --c-ink: 28 22 49; /* #1C1631 */
+  --c-ink-soft: 79 74 99; /* #4F4A63 */
+  --c-brand: 85 48 184; /* #5530B8 */
+  --c-brand-deep: 43 23 102; /* #2B1766 */
+  --c-brand-tint: 234 229 250; /* #EAE5FA */
+  --c-accent: 245 227 90; /* #F5E35A */
+  --c-accent-tint: 251 246 207; /* #FBF6CF */
+  --c-ok: 18 112 74; /* #12704A */
+  --c-ok-tint: 219 241 229; /* #DBF1E5 */
+  --c-danger: 194 40 58; /* #C2283A */
+  --c-danger-tint: 251 226 229; /* #FBE2E5 */
+  --c-info: 27 94 166; /* #1B5EA6 */
+  --c-info-tint: 224 234 247; /* #E0EAF7 */
+  --c-rule: 217 214 231; /* #D9D6E7 */
+  --c-rule-strong: 107 102 131; /* #6B6683 */
   /* Chiều cao khung dính, dùng chung cho scroll-padding và padding đáy của nội dung. */
   --chrome-top: 3.5rem; /* thanh trên (điện thoại) */
   --chrome-bottom: calc(4.5rem + env(safe-area-inset-bottom)); /* thanh điều hướng dưới + vùng an toàn */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* cùng đường cong với `transition` mặc định của Tailwind (tailwind.config.ts) */
   --font-num: var(--font-display); /* giờ ca: Bricolage Grotesque có chữ số bảng, Lexend thì không */
+}
+/* Bộ màu "Biển & Nắng": cùng tên token, `layout.tsx` gắn `data-theme` từ cookie `theme` (nút ở chân trang). */
+[data-theme="bien-nang"] {
+  --c-chalk: 246 243 234; /* #F6F3EA */
+  --c-ink: 15 34 48; /* #0F2230 */
+  --c-ink-soft: 66 82 94; /* #42525E */
+  --c-brand: 11 92 138; /* #0B5C8A */
+  --c-brand-deep: 8 63 95; /* #083F5F */
+  --c-brand-tint: 220 235 245; /* #DCEBF5 */
+  --c-accent: 255 194 71; /* #FFC247 */
+  --c-accent-tint: 255 241 206; /* #FFF1CE */
+  --c-ok: 20 107 69; /* #146B45 */
+  --c-ok-tint: 218 240 228; /* #DAF0E4 */
+  --c-danger: 184 50 31; /* #B8321F */
+  --c-danger-tint: 251 223 216; /* #FBDFD8 */
+  --c-info: 15 111 126; /* #0F6F7E */
+  --c-info-tint: 212 237 239; /* #D4EDEF */
+  --c-rule: 214 209 190; /* #D6D1BE */
+  --c-rule-strong: 111 124 134; /* #6F7C86 */
 }
 
 /* Chữ gốc 18px: dễ đọc cho chủ quán lớn tuổi trên điện thoại 360–414px. */
@@ -28,26 +64,26 @@ input, select, textarea {
 
 /* Phần trình duyệt tự vẽ cũng mang bảng màu của giao diện. */
 ::selection {
-  background: #F5E35A; /* accent: tô dạ quang */
-  color: #1C1631; /* ink */
+  background: rgb(var(--c-accent));
+  color: rgb(var(--c-ink));
 }
 input, textarea {
-  caret-color: #5530B8; /* brand */
+  caret-color: rgb(var(--c-brand));
 }
 * {
-  scrollbar-color: #6B6683 #F4F5FA; /* rule-strong, chalk */
+  scrollbar-color: rgb(var(--c-rule-strong)) rgb(var(--c-chalk));
 }
 a {
   text-underline-offset: 4px;
 }
 
-/* Vòng focus mực tím đậm trên nền sáng, dạ quang trên nền mực tím đậm (thanh trên, rail, nav dưới, chân trang). */
+/* Vòng focus `brand-deep` trên nền sáng, `accent` trên nền `brand-deep` (thanh trên, rail, nav dưới, chân trang). */
 :focus-visible {
-  outline: 3px solid #2B1766; /* brand-deep */
+  outline: 3px solid rgb(var(--c-brand-deep));
   outline-offset: 2px;
 }
 .surface-dark :focus-visible {
-  outline-color: #F5E35A; /* accent */
+  outline-color: rgb(var(--c-accent));
 }
 
 /* Tiêu đề và giờ ca: Bricolage Grotesque. Giờ ca nén hẹp (trục wdth) để "08:00–12:00" vẫn to mà không xuống dòng ở 360px. */

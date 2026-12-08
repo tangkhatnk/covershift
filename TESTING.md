@@ -189,6 +189,7 @@ Chỉ xem và mở; không bấm Ứng tuyển, Đánh dấu đã đọc hay g�
 
 - Bề rộng 360px: không có thanh cuộn ngang ở mọi trang; nút cao ≥ 48px; chữ ≥ 18px. Lặp lại ở 390px, 414px, 1024px (đổi giữa thanh dưới và rail trái), 1280px và 1440px.
 - Link nằm trong đoạn văn (vd. "Xem trước" ở `/profile`) là chữ gạch chân liền dòng, không làm dòng cao bất thường; link đứng riêng và nút vẫn cao ≥ 48px.
+- Chân trang có nút "Đổi sang màu Biển & Nắng": bấm thì cả trang đổi sang xanh biển/vàng nắng ngay, nhãn thành "Đổi sang màu Thời khóa biểu"; tải lại trang vẫn giữ màu đã chọn (cookie `theme`), không nháy màu cũ; bấm lại thì về mặc định.
 - Tab trình duyệt hiện biểu tượng dấu tick trên nét dạ quang, nền mực tím (`src/app/icon.svg`), đọc được ở 16px.
 - Thẻ ca (`/my-shifts`, `/employer`, `/shifts/[id]`): dưới giờ ca có thước giờ 0h–24h; đoạn 00–06 và 22–24 tô xám, ca là khối mực tím đúng vị trí giờ Việt Nam (ca 18:00–23:00 lấn vào đoạn đêm).
 - Đưa điện thoại cho một người lớn tuổi thử: đăng ca (mở form → điền → gửi) và xác nhận sau ca (mở link → chọn → gửi) đều ≤ 3 bước.

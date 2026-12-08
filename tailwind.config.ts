@@ -1,24 +1,28 @@
 import type { Config } from 'tailwindcss';
 
-// Bảng màu "Thời khóa biểu" (chủ dự án duyệt 09/12/2026, thay "Biển & Nắng"): đồ dùng học trò.
-// Giấy trắng xanh lạnh, mực tím làm khung và nút chính, bút dạ quang làm điểm nhấn, lề đỏ cho việc gấp/lỗi,
-// bút bi xanh cho thông tin. Tên token giữ nguyên từ bảng cũ để mọi trang đổi theo; nghĩa mới ghi ở DESIGN.md.
-// Mọi cặp chữ/nền đã tính WCAG AA (DESIGN.md). Không viết mã hex trong trang, chỉ dùng tên ở đây.
+const c = (name: string) => `rgb(var(--c-${name}) / <alpha-value>)`;
+
+// Hai bộ màu cùng tên token (chủ dự án duyệt 09/12/2026): "Thời khóa biểu" (mặc định: giấy trắng xanh lạnh, mực tím,
+// bút dạ quang, lề đỏ, bút bi xanh) và "Biển & Nắng" (xanh biển, vàng nắng, nền vôi), người dùng đổi bằng nút ở chân trang.
+// Chỉ đổi màu; font, bo góc, logo, hình minh họa dùng chung. Mọi cặp chữ/nền của cả hai bộ đã tính WCAG AA (DESIGN.md).
+// Không viết mã hex trong trang, chỉ dùng tên ở đây.
 export default {
   content: ['./src/**/*.{ts,tsx}'],
   // `hover:` chỉ chạy trên thiết bị có con trỏ thật (@media (hover: hover) and (pointer: fine)): chạm trên điện thoại không bị kẹt trạng thái hover.
   future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
+      // Giá trị nằm ở biến CSS (`--c-*` trong globals.css): hai bộ màu "Thời khóa biểu" (mặc định) và "Biển & Nắng"
+      // (`<html data-theme="bien-nang">`), cùng tên token. Dạng `rgb(var(--c-x) / <alpha-value>)` để `bg-rule-strong/40` vẫn chạy.
       colors: {
-        chalk: '#F4F5FA', // giấy: nền của cả app (trắng ngả xanh lạnh, không ngả kem)
-        ink: { DEFAULT: '#1C1631', soft: '#4F4A63' }, // mực: chữ chính / chữ phụ
-        brand: { DEFAULT: '#5530B8', deep: '#2B1766', tint: '#EAE5FA' }, // mực tím: khung, nút chính, liên kết
-        accent: { DEFAULT: '#F5E35A', tint: '#FBF6CF' }, // bút dạ quang: chỉ làm nền sau chữ `ink`, hoặc trên `brand-deep`
-        ok: { DEFAULT: '#12704A', tint: '#DBF1E5' }, // thành công
-        danger: { DEFAULT: '#C2283A', tint: '#FBE2E5' }, // lề đỏ: gấp, lỗi, nguy hiểm
-        info: { DEFAULT: '#1B5EA6', tint: '#E0EAF7' }, // bút bi xanh: thông tin
-        rule: { DEFAULT: '#D9D6E7', strong: '#6B6683' }, // dòng kẻ ô ly / viền ô nhập
+        chalk: c('chalk'), // giấy: nền của cả app
+        ink: { DEFAULT: c('ink'), soft: c('ink-soft') }, // mực: chữ chính / chữ phụ
+        brand: { DEFAULT: c('brand'), deep: c('brand-deep'), tint: c('brand-tint') }, // khung, nút chính, liên kết
+        accent: { DEFAULT: c('accent'), tint: c('accent-tint') }, // điểm nhấn: chỉ làm nền sau chữ `ink`, hoặc trên `brand-deep`
+        ok: { DEFAULT: c('ok'), tint: c('ok-tint') }, // thành công
+        danger: { DEFAULT: c('danger'), tint: c('danger-tint') }, // gấp, lỗi, nguy hiểm
+        info: { DEFAULT: c('info'), tint: c('info-tint') }, // thông tin
+        rule: { DEFAULT: c('rule'), strong: c('rule-strong') }, // viền hairline / viền ô nhập
       },
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'], // Lexend: chữ đọc
