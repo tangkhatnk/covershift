@@ -1,7 +1,9 @@
 import type { Config } from 'tailwindcss';
 
-// Bảng màu "Biển & Nắng" (theo chỉ thị chủ dự án 19/11/2026): nền vôi sáng, xanh biển làm khung và nút chính,
-// vàng nắng làm điểm nhấn. Mọi cặp chữ/nền đã tính WCAG AA (xem DESIGN.md). Không viết mã hex trong trang, chỉ dùng tên ở đây.
+// Bảng màu "Thời khóa biểu" (chủ dự án duyệt 09/12/2026, thay "Biển & Nắng"): đồ dùng học trò.
+// Giấy trắng xanh lạnh, mực tím làm khung và nút chính, bút dạ quang làm điểm nhấn, lề đỏ cho việc gấp/lỗi,
+// bút bi xanh cho thông tin. Tên token giữ nguyên từ bảng cũ để mọi trang đổi theo; nghĩa mới ghi ở DESIGN.md.
+// Mọi cặp chữ/nền đã tính WCAG AA (DESIGN.md). Không viết mã hex trong trang, chỉ dùng tên ở đây.
 export default {
   content: ['./src/**/*.{ts,tsx}'],
   // `hover:` chỉ chạy trên thiết bị có con trỏ thật (@media (hover: hover) and (pointer: fine)): chạm trên điện thoại không bị kẹt trạng thái hover.
@@ -9,21 +11,22 @@ export default {
   theme: {
     extend: {
       colors: {
-        chalk: '#F6F3EA', // nền vôi
-        ink: { DEFAULT: '#0F2230', soft: '#42525E' },
-        brand: { DEFAULT: '#0B5C8A', deep: '#083F5F', tint: '#DCEBF5' }, // xanh biển: khung, nút chính, liên kết
-        accent: { DEFAULT: '#FFC247', tint: '#FFF1CE' }, // vàng nắng: điểm nhấn, mục đang chọn, cảnh báo nhẹ
-        ok: { DEFAULT: '#146B45', tint: '#DAF0E4' }, // thành công
-        danger: { DEFAULT: '#B8321F', tint: '#FBDFD8' }, // lỗi, nguy hiểm
-        info: { DEFAULT: '#0F6F7E', tint: '#D4EDEF' }, // thông tin
-        rule: { DEFAULT: '#D6D1BE', strong: '#6F7C86' }, // viền hairline / viền ô nhập
+        chalk: '#F4F5FA', // giấy: nền của cả app (trắng ngả xanh lạnh, không ngả kem)
+        ink: { DEFAULT: '#1C1631', soft: '#4F4A63' }, // mực: chữ chính / chữ phụ
+        brand: { DEFAULT: '#5530B8', deep: '#2B1766', tint: '#EAE5FA' }, // mực tím: khung, nút chính, liên kết
+        accent: { DEFAULT: '#F5E35A', tint: '#FBF6CF' }, // bút dạ quang: chỉ làm nền sau chữ `ink`, hoặc trên `brand-deep`
+        ok: { DEFAULT: '#12704A', tint: '#DBF1E5' }, // thành công
+        danger: { DEFAULT: '#C2283A', tint: '#FBE2E5' }, // lề đỏ: gấp, lỗi, nguy hiểm
+        info: { DEFAULT: '#1B5EA6', tint: '#E0EAF7' }, // bút bi xanh: thông tin
+        rule: { DEFAULT: '#D9D6E7', strong: '#6B6683' }, // dòng kẻ ô ly / viền ô nhập
       },
       fontFamily: {
-        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
-        // Chữ số có bảng tabular (Be Vietnam Pro không có tnum): giờ ca thẳng cột.
-        num: ['var(--font-num)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'], // Lexend: chữ đọc
+        display: ['var(--font-display)', 'var(--font-sans)', 'system-ui', 'sans-serif'], // Bricolage Grotesque: tiêu đề
+        num: ['var(--font-num)', 'system-ui', 'sans-serif'], // giờ ca, số liệu (chữ số bảng cố định)
       },
-      borderRadius: { ui: '6px' },
+      // Hai mức bo: `ui` cho nút, ô nhập, mô-đun; huy hiệu (Badge) là viên tròn `rounded-full` như nhãn dán.
+      borderRadius: { ui: '10px' },
       // Chuyển động giao diện: ease-out mạnh, ngắn (<= 200ms). Mọi `transition-*` của Tailwind dùng mặc định này.
       transitionTimingFunction: { DEFAULT: 'cubic-bezier(0.23, 1, 0.32, 1)' },
       transitionDuration: { DEFAULT: '150ms' },
