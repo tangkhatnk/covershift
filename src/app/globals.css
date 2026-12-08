@@ -51,8 +51,8 @@ a {
 }
 
 /* Tiêu đề và giờ ca: Bricolage Grotesque. Giờ ca nén hẹp (trục wdth) để "08:00–12:00" vẫn to mà không xuống dòng ở 360px. */
-.font-display { font-variation-settings: 'opsz' 48; letter-spacing: -0.01em; }
-.font-num { font-variation-settings: 'wdth' 75, 'opsz' 48; }
+.font-display { letter-spacing: -0.01em; }
+.font-num { font-variation-settings: 'wdth' 75; }
 
 /* Giờ ca và số liệu: chữ số bảng cố định để các giờ thẳng cột. */
 .tabular {

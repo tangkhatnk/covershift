@@ -13,7 +13,7 @@ import type { MyNotifications } from '@/lib/types';
 // nên giờ ca và số liệu dùng `font-num` (= Bricolage, xem --font-num trong globals.css).
 const sans = Lexend({ subsets: ['latin', 'vietnamese'], variable: '--font-sans', display: 'swap' });
 // Bricolage Grotesque: tiêu đề và giờ ca; có chữ số bảng, trục độ rộng (wdth) để giờ ca nén hẹp mà vẫn to.
-const display = Bricolage_Grotesque({ subsets: ['latin', 'vietnamese'], axes: ['opsz', 'wdth'], variable: '--font-display', display: 'swap' });
+const display = Bricolage_Grotesque({ subsets: ['latin', 'vietnamese'], axes: ['wdth'], variable: '--font-display', display: 'swap' });
 
 export const metadata: Metadata = {
   title: { default: `${APP_NAME} – Ca làm ngắn hạn an toàn ở Vũng Tàu`, template: `%s · ${APP_NAME}` },
