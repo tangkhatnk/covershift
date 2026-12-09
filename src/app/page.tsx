@@ -79,7 +79,7 @@ function Week() {
                     <span className="sr-only">{shift ? `Ca ${b.label.toLowerCase()}` : 'Giờ học'}, {hh(b.from)}–{hh(b.to)}</span>
                     <span aria-hidden="true" className="tabular whitespace-nowrap font-num text-base font-semibold">
                       {shift ? null : <span className="font-sans text-sm sm:hidden">Học</span>}
-                      <span className={shift ? '' : 'hidden sm:inline'}><span className="hidden lg:inline">{b.label} </span>{short(b.from)}–{short(b.to)}</span>
+                      <span className={shift ? '' : 'hidden sm:inline'}><span className="hidden xl:inline">{b.label} </span>{short(b.from)}–{short(b.to)}</span>
                     </span>
                   </div>
                 );
