@@ -16,8 +16,7 @@ const focusCls =
   'has-[:focus-visible]:outline has-[:focus-visible]:outline-4 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-deep';
 
 const choiceCls = (on: boolean, tone: 'green' | 'red' | 'amber') =>
-  // px-2 và text-base (không phải px-4/text-lg): Lexend rộng, ở 360px "Không đến" kèm dấu tick phải nằm trên một dòng.
-  `flex min-h-[3.5rem] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-ui border-2 px-2 text-center text-base font-bold transition-colors ${focusCls} ${
+  `flex min-h-[3.5rem] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-ui border-2 px-4 text-center text-lg font-bold transition-colors ${focusCls} ${
     on
       ? tone === 'green'
         ? 'border-brand bg-brand text-white'
@@ -27,7 +26,10 @@ const choiceCls = (on: boolean, tone: 'green' | 'red' | 'amber') =>
       : 'border-rule-strong bg-white text-ink hover:bg-chalk'
   }`;
 
-/** Nút radio to. Là input thật nên server action đọc được; state giữ lựa chọn nếu form bị reset sau khi gửi lỗi. */
+/**
+ * Nút radio to. Là input thật nên server action đọc được; state giữ lựa chọn nếu form bị reset sau khi gửi lỗi.
+ * Hai nút của một câu hỏi xếp chồng dưới `sm` (rộng hết thẻ): ở 360px hai nút cạnh nhau không đủ chỗ cho "✓ Không đến" (Lexend).
+ */
 function Choice({ name, value, current, tone, onPick, children }: {
   name: string; value: 'yes' | 'no'; current: string; tone: 'green' | 'red' | 'amber'; onPick: (v: 'yes' | 'no') => void; children: React.ReactNode;
 }) {
@@ -35,7 +37,7 @@ function Choice({ name, value, current, tone, onPick, children }: {
   return (
     <label className={choiceCls(on, tone)}>
       <input type="radio" name={name} value={value} checked={on} onChange={() => onPick(value)} className="sr-only" />
-      {on ? <Check className="h-5 w-5 shrink-0" aria-hidden="true" /> : null}
+      {on ? <Check className="h-6 w-6 shrink-0" aria-hidden="true" /> : null}
       {children}
     </label>
   );
@@ -85,7 +87,7 @@ export function ConfirmForm({ token, workers }: { token: string; workers: Worker
 
             <fieldset className="min-w-0">
               <legend className="mb-2 text-base font-semibold text-ink">Bạn này có đến làm không?</legend>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid gap-4 sm:grid-cols-2">
                 <Choice name={`attended_${id}`} value="yes" current={a.attended} tone="green" onPick={(v) => set(id, { attended: v })}>
                   Đã làm
                 </Choice>
@@ -99,7 +101,7 @@ export function ConfirmForm({ token, workers }: { token: string; workers: Worker
               <>
                 <fieldset className="min-w-0">
                   <legend className="mb-2 text-base font-semibold text-ink">Đến có đúng giờ không?</legend>
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid gap-4 sm:grid-cols-2">
                     <Choice name={`on_time_${id}`} value="yes" current={a.onTime} tone="green" onPick={(v) => set(id, { onTime: v })}>
                       Đúng giờ
                     </Choice>
