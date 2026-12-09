@@ -1,14 +1,31 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { cache } from 'react';
 import { Alert, Empty, PageTitle, Stars, btn } from '@/components/ui';
 import { ShiftMap } from '@/components/map';
 import { PublicShiftBox } from '../shift-box';
 import { PublicBand, PublicBody } from '../public-parts';
-import { AREA_LABEL, FACILITY_TYPE_LABEL } from '@/lib/constants';
+import { APP_NAME, AREA_LABEL, FACILITY_TYPE_LABEL } from '@/lib/constants';
 import { createClient } from '@/lib/supabase/server';
 import type { PublicFacility } from '@/lib/types';
 
-export const metadata: Metadata = { title: 'Trang quán', robots: { index: false, follow: false } };
+// Dùng chung cho generateMetadata và trang: một lượt gọi RPC mỗi request.
+const loadFacility = cache(async (slug: string) => {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc('get_public_facility', { p_slug: slug });
+  // Mã sai, quán chưa xác minh, chờ duyệt hay đã gỡ đều trả cùng một lỗi nghiệp vụ P0001.
+  if (error) return { facility: null, failed: error.code !== 'P0001' };
+  return { facility: data as PublicFacility, failed: false };
+});
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { facility: f } = await loadFacility((await params).slug);
+  const base = { robots: { index: false, follow: false } };
+  if (!f) return { title: 'Trang quán', ...base };
+  const title = f.name;
+  const description = `${FACILITY_TYPE_LABEL[f.type]} · ${AREA_LABEL[f.area]} · ${f.open_shifts.length} ca đang mở. Ca làm ngắn hạn trên ${APP_NAME}.`;
+  return { title, description, ...base, openGraph: { title, description, type: 'website', siteName: APP_NAME, locale: 'vi_VN' } };
+}
 
 function Stat({ label, value, extra }: { label: string; value: string; extra?: React.ReactNode }) {
   return (
@@ -23,12 +40,8 @@ function Stat({ label, value, extra }: { label: string; value: string; extra?: R
 }
 
 export default async function PublicFacilityPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const supabase = await createClient();
-  const { data, error } = await supabase.rpc('get_public_facility', { p_slug: slug });
-  if (error) {
-    // Mã sai, quán chưa xác minh, chờ duyệt hay đã gỡ đều trả cùng một lỗi nghiệp vụ.
-    if (error.code === 'P0001') notFound();
+  const { facility: f, failed } = await loadFacility((await params).slug);
+  if (failed) {
     return (
       <PublicBody>
         <PageTitle>Trang quán</PageTitle>
@@ -36,7 +49,7 @@ export default async function PublicFacilityPage({ params }: { params: Promise<{
       </PublicBody>
     );
   }
-  const f = data as PublicFacility;
+  if (!f) notFound();
   const hasPin = f.lat != null && f.lng != null;
   const mapsHref = f.maps_url && /^https:\/\//i.test(f.maps_url)
     ? f.maps_url
