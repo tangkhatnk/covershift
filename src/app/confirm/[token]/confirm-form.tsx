@@ -16,7 +16,8 @@ const focusCls =
   'has-[:focus-visible]:outline has-[:focus-visible]:outline-4 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-deep';
 
 const choiceCls = (on: boolean, tone: 'green' | 'red' | 'amber') =>
-  `flex min-h-[3.5rem] cursor-pointer items-center justify-center gap-2 rounded-ui border-2 px-4 text-center text-lg font-bold transition-colors ${focusCls} ${
+  // px-2 và text-base (không phải px-4/text-lg): Lexend rộng, ở 360px "Không đến" kèm dấu tick phải nằm trên một dòng.
+  `flex min-h-[3.5rem] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-ui border-2 px-2 text-center text-base font-bold transition-colors ${focusCls} ${
     on
       ? tone === 'green'
         ? 'border-brand bg-brand text-white'
@@ -34,7 +35,7 @@ function Choice({ name, value, current, tone, onPick, children }: {
   return (
     <label className={choiceCls(on, tone)}>
       <input type="radio" name={name} value={value} checked={on} onChange={() => onPick(value)} className="sr-only" />
-      {on ? <Check className="h-6 w-6 shrink-0" aria-hidden="true" /> : null}
+      {on ? <Check className="h-5 w-5 shrink-0" aria-hidden="true" /> : null}
       {children}
     </label>
   );
