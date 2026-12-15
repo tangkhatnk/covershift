@@ -487,12 +487,13 @@ grant execute on function public.ten_ham(...) to authenticated;
 - Một thay đổi schema gồm đủ các phần:
   - file migration;
   - test trong `supabase/tests/edge_cases.sql`;
-  - cập nhật `db-test/run.mjs`: file này chạy lần lượt từng migration (hiện `0001`–`0004`) theo danh sách viết tay, nên migration mới không được kiểm nếu không thêm vào;
-  - cập nhật số test kỳ vọng ghi trong `CLAUDE.md`, `README.md`, `TESTING.md` (hiện là `358/358`).
+  - cập nhật `db-test/run.mjs`: file này chạy lần lượt từng migration (hiện `0001`–`0005`) theo danh sách viết tay, nên migration mới không được kiểm nếu không thêm vào;
+  - cập nhật số test kỳ vọng ghi trong `CLAUDE.md`, `README.md`, `TESTING.md` (hiện là `361/361`).
 - Chạy `npm run test:db` trước khi báo xong. Kỳ vọng như `CLAUDE.md`: tất cả test đạt, `privileges_check` không có dòng `SAI`/`KIỂM`, `tái chạy` đạt, 5 dòng `✔ chạy đua`, `dọn dữ liệu demo` đạt.
 - Chủ dự án dán migration vào Supabase SQL Editor, rồi chạy `supabase/tests/privileges_check.sql` trên project thật. Agent không tự chạy DDL hay ghi dữ liệu lên project Supabase thật, kể cả khi máy có kết nối MCP tới đó.
 - Không dùng đường tắt bỏ qua file migration: `supabase db push`, `supabase db reset`, sửa bảng bằng Table Editor, hay sinh schema bằng diff/pull rồi áp thẳng. Mọi thay đổi phải truy vết được trong `supabase/migrations/`.
 - `supabase/tests/check_before_migration.sql` chỉ dùng cho project mới, trước khi dán `0001`. Không dùng nó để kiểm thay đổi sau này.
+- `supabase/migrations/0005_tu_reset_demo.sql` (tự reset dữ liệu mô phỏng, **chưa áp lên Supabase thật**): dữ liệu mẫu nằm trong hàm nội bộ `public._reset_demo()` (không SECURITY DEFINER, không cấp cho client, chạy được nhờ `_bypass()` khi phiên là `postgres`); `seed.sql` chỉ còn `select public._reset_demo();`, nên chưa áp `0005` thì seed báo thiếu hàm. Migration bật `pg_cron` (nếu có) và đặt lịch `safeshift-reset-demo` lúc 20:00 UTC (03:00 giờ Việt Nam). Sửa dữ liệu mẫu từ nay là migration mới `create or replace function public._reset_demo()`. Sau khi dán, chủ dự án kiểm `select jobname, schedule, username from cron.job` (`username` phải là `postgres`) và sau lần chạy đầu xem `cron.job_run_details`. `xoa_du_lieu_demo.sql` gỡ lịch này trước khi dọn. Test 15a–15c.
 - `supabase/migrations/0004_thong_bao_quan_cong_khai.sql` **đã áp lên Supabase thật ngày 19/11/2026** (chủ dự án dán bằng SQL Editor sau `0003`, chạy `supabase/tests/privileges_check.sql` ra 0 dòng `SAI`/`KIỂM`, rồi chạy lại `supabase/seed.sql`; seed mới có thông báo, đánh giá quán, mã trang quán cố định `demo-quan-1`…`demo-quan-9` và hotline 9 quán thật). **Không sửa file này nữa.** Mã web gọi RPC của `0004` được phép merge (mục 6, cổng 5 đã đạt).
 - `supabase/migrations/0003_viec_lam_dai_han.sql` (tuyển dụng lâu dài, theo chỉ thị chủ dự án 19/11/2026) **đã áp lên Supabase thật ngày 19/11/2026**, cùng đợt với `0004` (dán `0003` trước, rồi `0004`; seed có tin và đơn mẫu, và khóa `min_monthly_wage`). **Không sửa file này nữa.** Mã web gọi RPC của `0003` được phép merge (mục 6, cổng 5 đã đạt). Sau đợt áp, kiểm production: ba nút demo đăng nhập được (tài khoản `quan1@` từng mất, seed đã khôi phục), `/admin/facilities` có 9 quán thật. Chưa có số test chạy trên Supabase thật ngoài `privileges_check`.
 - Theo quyết định ngày 17/11/2026, app là bản mô phỏng: đợt 21–22/11 không dùng người thật, chỉ dữ liệu mẫu. Dù vậy quy tắc migration không đổi: không sửa `0001` đến `0004`, thay đổi schema là file mới, và nếu sau này có dữ liệu thật thì giữ nguyên dữ liệu đó:
@@ -857,14 +858,14 @@ npm run test:db
 Kỳ vọng (theo `CLAUDE.md`, hiện tại):
 
 ```text
-358/358 test đạt
+361/361 test đạt
 privileges_check: ... 0 dòng SAI/KIỂM
 tái chạy ... ĐẠT
 5 dòng ✔ chạy đua
 dọn dữ liệu demo ... ĐẠT
 ```
 
-Thêm test thì số `358` tăng theo; cập nhật con số trong `CLAUDE.md` và `TESTING.md` cùng PR.
+Thêm test thì số `361` tăng theo; cập nhật con số trong `CLAUDE.md` và `TESTING.md` cùng PR.
 
 ### Thay đổi trong `src/` hoặc `middleware.ts`
 
