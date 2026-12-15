@@ -19,11 +19,16 @@ language sql stable set search_path = public as $vn$
   select (((now() at time zone 'Asia/Ho_Chi_Minh')::date + d) + t) at time zone 'Asia/Ho_Chi_Minh'
 $vn$;
 
--- `set app.seed_mode = 'on'` chỉ có hiệu lực trong lúc hàm chạy (bỏ qua trigger kiểm tra thời gian để tạo ca trong quá khứ);
--- ra khỏi hàm thì tự trả về giá trị cũ.
+-- app.seed_mode = 'on' trong lúc hàm chạy (bỏ qua trigger kiểm tra thời gian để tạo ca trong quá khứ), cuối hàm trả về giá trị cũ.
+-- Bật bằng set_config trong thân hàm, không gắn `set app.seed_mode` vào định nghĩa hàm: trên Supabase, postgres không phải
+-- superuser nên bị từ chối ("permission denied to set parameter").
 create or replace function public._reset_demo() returns void
-language plpgsql set search_path = public set app.seed_mode = 'on' as $reset$
+language plpgsql set search_path = public as $reset$
+declare
+  v_seed_mode text := current_setting('app.seed_mode', true);
 begin
+  perform set_config('app.seed_mode', 'on', true);
+
   -- Đưa cấu hình về mặc định của migration (bản mô phỏng: ai cũng vào được tài khoản admin demo và đổi được).
   insert into public.app_config (key, value) values ('min_hourly_wage', '25500'), ('min_monthly_wage', '5310000'), ('weekly_hours_cap', '40')
   on conflict (key) do update set value = excluded.value;
@@ -289,6 +294,7 @@ begin
     ('f0000000-0000-4000-a000-000000000001', '50000000-0000-4000-a000-000000000010', 'a0000000-0000-4000-a000-000000000003', 5, 'Quán sắp xếp việc rõ ràng, chủ quán hướng dẫn tận tình.', _demo_vn(-3, '14:00')),
     ('f0000000-0000-4000-a000-000000000002', '50000000-0000-4000-a000-000000000011', 'a0000000-0000-4000-a000-000000000004', 3, 'Ca đông khách nên khá bận, quán trả tiền đúng hẹn.', _demo_vn(-2, '22:00'));
 
+  perform set_config('app.seed_mode', coalesce(v_seed_mode, ''), true);
 end $reset$;
 
 revoke execute on function public._demo_vn(int, time) from public, anon, authenticated;
