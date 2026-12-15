@@ -114,6 +114,14 @@ try {
   await runFile(client, 'supabase/seed.sql');
   const cleanSnapshot = JSON.stringify(await snapshot(client));
   console.log('✔ seed');
+  // _reset_demo() bật app.seed_mode bằng set_config cục bộ: cuối hàm phải trả về giá trị cũ, không để phần còn lại của giao dịch bỏ qua trigger.
+  {
+    const r = await client.query(`begin; select public._reset_demo(); select coalesce(current_setting('app.seed_mode', true), '') as m; commit;`);
+    const m = r[2].rows[0].m;
+    const same = JSON.stringify(await snapshot(client)) === cleanSnapshot;
+    console.log(`_reset_demo: app.seed_mode sau khi gọi = '${m}', DB giống lần seed đầu: ${same ? 'có' : 'KHÔNG'} — ${m !== 'on' && same ? 'ĐẠT' : 'KHÔNG ĐẠT'}`);
+    if (m === 'on' || !same) code = 1;
+  }
   // Seed: 9 chủ quán đều có hotline khớp ràng buộc SĐT của 0004 (không còn số giả 0900000…), 3 quán dùng số 8 hoặc 11 chữ số; 9 quán có mã công khai cố định.
   {
     const q = (sql) => client.query(sql).then((r) => r.rows[0]);
