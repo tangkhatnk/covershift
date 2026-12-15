@@ -493,7 +493,7 @@ grant execute on function public.ten_ham(...) to authenticated;
 - Chủ dự án dán migration vào Supabase SQL Editor, rồi chạy `supabase/tests/privileges_check.sql` trên project thật. Agent không tự chạy DDL hay ghi dữ liệu lên project Supabase thật, kể cả khi máy có kết nối MCP tới đó.
 - Không dùng đường tắt bỏ qua file migration: `supabase db push`, `supabase db reset`, sửa bảng bằng Table Editor, hay sinh schema bằng diff/pull rồi áp thẳng. Mọi thay đổi phải truy vết được trong `supabase/migrations/`.
 - `supabase/tests/check_before_migration.sql` chỉ dùng cho project mới, trước khi dán `0001`. Không dùng nó để kiểm thay đổi sau này.
-- `supabase/migrations/0005_tu_reset_demo.sql` (tự reset dữ liệu mô phỏng, **chưa áp lên Supabase thật**): dữ liệu mẫu nằm trong hàm nội bộ `public._reset_demo()` (không SECURITY DEFINER, không cấp cho client, chạy được nhờ `_bypass()` khi phiên là `postgres`); `seed.sql` chỉ còn `select public._reset_demo();`, nên chưa áp `0005` thì seed báo thiếu hàm. Migration bật `pg_cron` (nếu có) và đặt lịch `safeshift-reset-demo` lúc 20:00 UTC (03:00 giờ Việt Nam). Sửa dữ liệu mẫu từ nay là migration mới `create or replace function public._reset_demo()`. Sau khi dán, chủ dự án kiểm `select jobname, schedule, username from cron.job` (`username` phải là `postgres`) và sau lần chạy đầu xem `cron.job_run_details`. `xoa_du_lieu_demo.sql` gỡ lịch này trước khi dọn. Test 15a–15c.
+- `supabase/migrations/0005_tu_reset_demo.sql` (tự reset dữ liệu mô phỏng) **đã áp lên Supabase thật ngày 15/12/2026** (agent áp qua MCP theo chỉ thị chủ dự án; `privileges_check` ra 0 dòng `SAI`/`KIỂM`, job `safeshift-reset-demo` chạy dưới `postgres`, đã gọi thử `_reset_demo()` một lần). **Không sửa file này nữa**: dữ liệu mẫu nằm trong hàm nội bộ `public._reset_demo()` (không SECURITY DEFINER, không cấp cho client, chạy được nhờ `_bypass()` khi phiên là `postgres`); `seed.sql` chỉ còn `select public._reset_demo();`, nên chưa áp `0005` thì seed báo thiếu hàm. Migration bật `pg_cron` (nếu có) và đặt lịch `safeshift-reset-demo` lúc 20:00 UTC (03:00 giờ Việt Nam). Sửa dữ liệu mẫu từ nay là migration mới `create or replace function public._reset_demo()`. Theo dõi lần chạy: `cron.job_run_details`. Trên Supabase `postgres` không phải superuser: không gắn `set <tham số tự đặt>` vào định nghĩa hàm (bị từ chối), bật bằng `set_config(..., true)` trong thân hàm; Postgres nhúng của db-test chạy bằng superuser nên không bắt được lỗi này. `xoa_du_lieu_demo.sql` gỡ lịch này trước khi dọn. Test 15a–15c.
 - `supabase/migrations/0004_thong_bao_quan_cong_khai.sql` **đã áp lên Supabase thật ngày 19/11/2026** (chủ dự án dán bằng SQL Editor sau `0003`, chạy `supabase/tests/privileges_check.sql` ra 0 dòng `SAI`/`KIỂM`, rồi chạy lại `supabase/seed.sql`; seed mới có thông báo, đánh giá quán, mã trang quán cố định `demo-quan-1`…`demo-quan-9` và hotline 9 quán thật). **Không sửa file này nữa.** Mã web gọi RPC của `0004` được phép merge (mục 6, cổng 5 đã đạt).
 - `supabase/migrations/0003_viec_lam_dai_han.sql` (tuyển dụng lâu dài, theo chỉ thị chủ dự án 19/11/2026) **đã áp lên Supabase thật ngày 19/11/2026**, cùng đợt với `0004` (dán `0003` trước, rồi `0004`; seed có tin và đơn mẫu, và khóa `min_monthly_wage`). **Không sửa file này nữa.** Mã web gọi RPC của `0003` được phép merge (mục 6, cổng 5 đã đạt). Sau đợt áp, kiểm production: ba nút demo đăng nhập được (tài khoản `quan1@` từng mất, seed đã khôi phục), `/admin/facilities` có 9 quán thật. Chưa có số test chạy trên Supabase thật ngoài `privileges_check`.
 - Theo quyết định ngày 17/11/2026, app là bản mô phỏng: đợt 21–22/11 không dùng người thật, chỉ dữ liệu mẫu. Dù vậy quy tắc migration không đổi: không sửa `0001` đến `0004`, thay đổi schema là file mới, và nếu sau này có dữ liệu thật thì giữ nguyên dữ liệu đó:
@@ -879,7 +879,7 @@ NEXT_PUBLIC_SUPABASE_URL=https://example.supabase.co NEXT_PUBLIC_SUPABASE_ANON_K
 
 ### Thay đổi schema đã áp lên Supabase thật
 
-- viết migration mới (`0005_...sql`), không sửa file đã áp;
+- viết migration mới (`0006_...sql`), không sửa file đã áp;
 - kèm test trong `supabase/tests/edge_cases.sql`;
 - chạy `npm run test:db`;
 - chủ dự án dán migration bằng SQL Editor, rồi chạy `supabase/tests/privileges_check.sql`: không dòng nào cột `ket_luan` bắt đầu bằng `SAI` hoặc `KIỂM`. Postgres nhúng chạy bằng superuser nên không bắt được lỗi quyền riêng của Supabase; bước này không thay thế được.
@@ -986,7 +986,7 @@ Trước khi đánh dấu PR sẵn sàng, đọc toàn bộ diff cuối (`git di
 - mã chết, `console.log` gỡ lỗi, TODO tạm;
 - khóa bí mật hoặc dữ liệu cá nhân thật (kể cả service-role key);
 - quyền hoặc RLS bị nới; test bị yếu đi;
-- migration cũ bị sửa (`0001_init.sql`, `0002_toa_do_co_so.sql`, `0003_viec_lam_dai_han.sql` và `0004_thong_bao_quan_cong_khai.sql` không được đổi);
+- migration cũ bị sửa (`0001_init.sql`, `0002_toa_do_co_so.sql`, `0003_viec_lam_dai_han.sql`, `0004_thong_bao_quan_cong_khai.sql` và `0005_tu_reset_demo.sql` không được đổi);
 - tài liệu (`CLAUDE.md`, `README.md`, `TESTING.md`, con số test) lệch với hành vi mới;
 - phụ thuộc đổi mà task không cần.
 
@@ -1013,7 +1013,7 @@ Không báo xong khi kiểm tra liên quan chưa chạy. Không khẳng định 
 - merge PR khi chưa đủ các cổng ở mục 6;
 - agent chính tự viết mã, sửa file hay chạy test thay cho `execution-manager` và `worker` (mục 5);
 - force-push `main`;
-- sửa `supabase/migrations/0001_init.sql` đến `0004_thong_bao_quan_cong_khai.sql` đã áp lên Supabase thật;
+- sửa `supabase/migrations/0001_init.sql` đến `0005_tu_reset_demo.sql` đã áp lên Supabase thật;
 - tắt, bỏ qua hoặc nới test để cho qua;
 - bịa kết quả test hoặc khẳng định đã xem giao diện khi chưa xem;
 - commit bí mật, `.env*` (trừ `.env.example`), dữ liệu người thật;
