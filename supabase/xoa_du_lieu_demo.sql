@@ -12,8 +12,17 @@
 -- đối tượng bị xóa cùng lúc (người báo + người bị báo + ca) => Postgres báo 23503 reports_shift_id_fkey.
 -- File này xóa báo cáo gắn demo TRƯỚC, rồi mới xóa user.
 -- Kết quả cuối file: một bảng tổng kết (nhóm "CÒN LẠI DEMO" kỳ vọng 0; nhóm "SỐ DÒNG" là dữ liệu còn lại của mọi bảng).
+-- Từ migration 0005, pg_cron tự tạo lại dữ liệu demo lúc 03:00 giờ Việt Nam: file này gỡ luôn lịch đó (nếu có),
+-- để dữ liệu đã dọn không quay lại. Muốn bật lại: select cron.schedule('safeshift-reset-demo', '0 20 * * *', 'select public._reset_demo()');
 -- =====================================================================
 begin;
+
+do $cron$
+begin
+  if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    perform cron.unschedule(jobid) from cron.job where jobname = 'safeshift-reset-demo';
+  end if;
+end $cron$;
 
 -- 1. Báo cáo gắn demo: người báo hoặc người bị báo là user demo; hoặc báo cáo hệ thống (không người báo) về ca của quán demo.
 delete from public.reports r
