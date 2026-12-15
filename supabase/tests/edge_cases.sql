@@ -1178,5 +1178,15 @@ select pg_temp.t_err('14dw. Client không gọi được hàm nội bộ _notify
 select pg_temp.t_err('14dx. anon không gọi được get_public_* qua hàm nội bộ _public_shift_json', null,
   $$select _public_shift_json((select s from shifts s limit 1))$$, '%permission denied%', 'anon');
 
+-- ===== 15. Tự reset dữ liệu mô phỏng (migration 0005) =====
+-- Đường hợp lệ (postgres chạy seed.sql → _reset_demo) do db-test kiểm: seed, tái chạy và so số dòng từng bảng.
+-- Không gọi _reset_demo ở đây: nó xóa dữ liệu mà các test trên vừa tạo.
+select pg_temp.t_err('15a. anon không gọi được _reset_demo', null,
+  $$select _reset_demo()$$, '%permission denied%', 'anon');
+select pg_temp.t_err('15b. Nhóm vận hành đăng nhập cũng không gọi được _reset_demo', '00000000-0000-4000-a000-000000000001',
+  $$select _reset_demo()$$, '%permission denied%', 'authenticated');
+select pg_temp.t_err('15c. Người đăng nhập không gọi được hàm nội bộ _demo_vn', 'a0000000-0000-4000-a000-000000000001',
+  $$select _demo_vn(1, '08:00')$$, '%permission denied%', 'authenticated');
+
 select pg_temp.as_user(null, null);
 select name, passed, detail from t_results order by n;
