@@ -1,9 +1,5 @@
 # SafeShift — quy tắc cho Claude Code
 
-@AGENTS.md
-
-`AGENTS.md` (nạp ở dòng trên) là quy tắc chung của repo cho mọi coding agent: quy trình git/PR, quy trình agent (chính, manager, 2 worker), bất biến nghiệp vụ, bảo mật, giao diện. File này chỉ giữ ghi chú riêng cho Claude Code; nếu hai file mâu thuẫn, `AGENTS.md` thắng.
-
 Web app kết nối ca làm ngắn hạn giữa cơ sở dịch vụ nhỏ ở Vũng Tàu và học sinh (từ 15 tuổi) / sinh viên.
 Bối cảnh đầy đủ, lịch sử và các quyết định: đọc `PROJECT_HANDOFF.md` trước khi làm bất cứ việc gì.
 
@@ -17,8 +13,8 @@ Hiện trạng (quyết định 17/11/2026): app là **bản mô phỏng**, ch�
 - Client **không có** quyền INSERT/UPDATE/DELETE trên bảng nào. Không thêm policy ghi, không `grant insert/update/delete` cho `anon`/`authenticated`.
 - Muốn ghi dữ liệu mới: viết RPC `SECURITY DEFINER` + `set search_path = public`, thêm vào khối `grant execute` cuối migration, thêm server action vào `src/app/actions.ts`.
 - Web chỉ dùng anon key. Không đưa service-role key vào Next.js hay Vercel.
-- Giữa người làm và chủ quán, số điện thoại chỉ lộ qua `get_shift_contacts()`. Ngoại lệ có chủ đích: chính chủ đọc SĐT của mình; admin xem SĐT qua các RPC `admin_*` (điều phối, danh sách người làm/cơ sở/báo cáo) để vận hành; (theo chỉ thị chủ dự án 19/11/2026, tuyển dụng lâu dài) `get_job_contacts()` chỉ khi đơn ứng tuyển ở `shortlisted`/`hired`; và (theo chỉ thị chủ dự án 19/11/2026) SĐT chủ quán trong seed là hotline công khai của 9 quán thật (xem `AGENTS.md` mục 14; 3 quán có số 8 hoặc 11 chữ số nên cần migration 0004 đã áp trước khi chạy seed; `0004` đã áp ngày 19/11/2026). SĐT người làm và phụ huynh vẫn là số giả `0900000…`. SĐT và tên phụ huynh không cấp cho client (`parental_consents` chỉ grant theo cột). Không trả số điện thoại ở bất kỳ RPC/trang nào khác.
-- RPC công khai (`anon`) hiện có bảy hàm: năm hàm gốc (`get_parental_consent`, `submit_parental_consent`, `get_confirmation`, `submit_confirmation`, `get_public_profile`) và hai hàm chủ dự án duyệt ngày 19/11/2026 (`get_public_facility` trang quán công khai, `get_public_shift` chia sẻ ca; không SĐT, không tên chủ quán, không nhận xét). Không mở thêm. Chi tiết: `AGENTS.md` mục 11 và 13.
+- Giữa người làm và chủ quán, số điện thoại chỉ lộ qua `get_shift_contacts()`. Ngoại lệ có chủ đích: chính chủ đọc SĐT của mình; admin xem SĐT qua các RPC `admin_*` (điều phối, danh sách người làm/cơ sở/báo cáo) để vận hành; (theo chỉ thị chủ dự án 19/11/2026, tuyển dụng lâu dài) `get_job_contacts()` chỉ khi đơn ứng tuyển ở `shortlisted`/`hired`; và (theo chỉ thị chủ dự án 19/11/2026) SĐT chủ quán trong seed là hotline công khai của 9 quán thật (3 quán có số 8 hoặc 11 chữ số nên cần migration 0004 đã áp trước khi chạy seed; `0004` đã áp ngày 19/11/2026). SĐT người làm và phụ huynh vẫn là số giả `0900000…`. SĐT và tên phụ huynh không cấp cho client (`parental_consents` chỉ grant theo cột). Không trả số điện thoại ở bất kỳ RPC/trang nào khác.
+- RPC công khai (`anon`) hiện có bảy hàm: năm hàm gốc (`get_parental_consent`, `submit_parental_consent`, `get_confirmation`, `submit_confirmation`, `get_public_profile`) và hai hàm chủ dự án duyệt ngày 19/11/2026 (`get_public_facility` trang quán công khai, `get_public_shift` chia sẻ ca; không SĐT, không tên chủ quán, không nhận xét). Không mở thêm.
 - Không thu CCCD, ảnh chân dung, địa chỉ nhà. Không SMS. Không thanh toán. Chỉ gói miễn phí.
 - Giữ nguyên văn hằng `DISCLAIMER` và `NO_FEE` trong `src/lib/constants.ts`.
 - Không bịa tên pháp nhân, địa chỉ, email, số điện thoại liên hệ.
@@ -38,7 +34,7 @@ Hiện trạng (quyết định 17/11/2026): app là **bản mô phỏng**, ch�
 - Không chạy `next dev` và `next build` cùng lúc (chung thư mục `.next`).
 
 ## Subagent
-Xem `AGENTS.md`, mục 5 ("Quy trình agent mặc định"). Mặc định mở `claude` là phiên thường, không tự chạy subagent (đã tắt ngày 22/11/2026; `.claude/settings.json` không còn khóa `agent`). Muốn chạy quy trình này thì mở bằng `claude --agent safeshift-lead`. Agent `safeshift-lead` chỉ điều phối, thiết kế và review cuối, không viết mã hay chạy test. Việc chạy qua `execution-manager` và tối đa 2 `worker`, cả hai chạy Sonnet 5.5, effort `high`. Agent tự push nhánh và merge PR khi đủ các cổng ở mục 6, không chờ duyệt.
+Mặc định mở `claude` là phiên thường, không tự chạy subagent (đã tắt ngày 22/11/2026; `.claude/settings.json` không còn khóa `agent`). Muốn chạy quy trình này thì mở bằng `claude --agent safeshift-lead`. Agent `safeshift-lead` chỉ điều phối, thiết kế và review cuối, không viết mã hay chạy test. Việc chạy qua `execution-manager` và tối đa 2 `worker`, cả hai chạy Sonnet 5.5, effort `high`.
 
 ## Lệnh
 ```bash
@@ -53,6 +49,6 @@ npm run dev                     # cần .env.local trỏ tới Supabase thật
 - `supabase/seed.sql` · `supabase/tests/edge_cases.sql` · `db-test/`
 - `supabase/tests/check_before_migration.sql` (trước migration) · `supabase/tests/privileges_check.sql` (sau migration) — chỉ đọc, dán vào SQL Editor
 - `supabase/xoa_du_lieu_demo.sql` — xóa dữ liệu demo theo đúng thứ tự. **Không chạy** khi app còn là bản mô phỏng: xóa user demo thì nút đăng nhập hỏng (khôi phục bằng chạy lại `seed.sql`). Không xóa user demo hàng loạt bằng tay: lỗi khóa ngoại 23503
-- `src/app/actions.ts` — mọi server action (1 action = 1 RPC; ngoại lệ duy nhất là `demoLogin`); đã có sẵn action cho tuyển dụng lâu dài (0003) và thông báo/đánh giá quán (0004), danh sách ở `AGENTS.md` mục 18
-- `src/lib/{constants,types,format,auth}.ts` · `src/components/{ui,client}.tsx` · `tailwind.config.ts` (bảng màu, font) · `PRODUCT.md` (hướng giao diện) · `DESIGN.md` (hệ hình ảnh đang chạy) · `src/app/icon.svg` (biểu tượng trình duyệt); quy tắc bắt buộc ở `AGENTS.md` mục 18–23
+- `src/app/actions.ts` — mọi server action (1 action = 1 RPC; ngoại lệ duy nhất là `demoLogin`); đã có sẵn action cho tuyển dụng lâu dài (0003) và thông báo/đánh giá quán (0004)
+- `src/lib/{constants,types,format,auth}.ts` · `src/components/{ui,client}.tsx` · `tailwind.config.ts` (bảng màu, font) · `PRODUCT.md` (hướng giao diện) · `DESIGN.md` (hệ hình ảnh đang chạy) · `src/app/icon.svg` (biểu tượng trình duyệt)
 - `README.md` (cài đặt, deploy) · `TESTING.md` (A: tự động, B: kịch bản tay)
