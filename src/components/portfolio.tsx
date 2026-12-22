@@ -15,7 +15,7 @@ function Stat({ label, value, extra }: { label: string; value: string; extra?: R
     <div className="flex flex-col-reverse justify-end bg-white p-4">
       <dt className="text-base text-ink-soft">{label}</dt>
       <dd>
-        <span className="tabular block font-num text-5xl font-extrabold leading-tight text-ink sm:text-6xl sm:leading-tight">{value}</span>
+        <span className="tabular block font-num text-4xl font-extrabold leading-tight text-ink sm:text-6xl sm:leading-tight">{value}</span>
         {extra}
       </dd>
     </div>
