@@ -1188,5 +1188,45 @@ select pg_temp.t_err('15b. Nhóm vận hành đăng nhập cũng không gọi đ
 select pg_temp.t_err('15c. Người đăng nhập không gọi được hàm nội bộ _demo_vn', 'a0000000-0000-4000-a000-000000000001',
   $$select _demo_vn(1, '08:00')$$, '%permission denied%', 'authenticated');
 
+-- ===== 16. Homestay, khách sạn nhỏ chỉ từ 18 tuổi; báo chủ quán khi người dự phòng lên thay (migration 0007) =====
+-- Mượn cơ sở mẫu 7 (chủ e…07, trong seed là quán cà phê) đổi thành nơi lưu trú; seed lại là về như cũ.
+select pg_temp.t_do('16a. Quán cà phê vẫn đăng được ca nhận người dưới 18', 'e0000000-0000-4000-a000-000000000007',
+  $$select create_shift(current_date + 6, '08:00', '12:00', 'phuc_vu', 1, 30000, 'ca 16a', false, true, true)$$,
+  $$select count(*) = 1 from shifts where description = 'ca 16a' and allow_minor$$);
+select pg_temp.t_err('16b. Không đổi quán thành homestay khi còn ca sắp tới nhận người dưới 18', null,
+  $$update facilities set type = 'homestay' where id = 'f0000000-0000-4000-a000-000000000007'$$, '%nhận người dưới 18%');
+select pg_temp.t_do('16c. Hủy ca đó rồi thì đổi được', null,
+  $$with x as (update shifts set status = 'cancelled' where description = 'ca 16a' returning 1) select count(*) from x$$,
+  $$select count(*) = 0 from shifts where facility_id = 'f0000000-0000-4000-a000-000000000007' and allow_minor and status = 'open' and starts_at > now()$$);
+update public.facilities set type = 'homestay' where id = 'f0000000-0000-4000-a000-000000000007';
+select pg_temp.t_err('16d. Homestay không đăng được ca nhận người dưới 18', 'e0000000-0000-4000-a000-000000000007',
+  $$select create_shift(current_date + 6, '08:00', '12:00', 'don_phong', 1, 30000, null, false, true, true)$$, '%chỉ nhận người từ 18 tuổi%');
+select pg_temp.t_err('16e. Ghi thẳng vào bảng (bỏ qua RPC) cũng bị trigger chặn', null,
+  $$insert into shifts (facility_id, job_type, starts_at, ends_at, hourly_wage, allow_minor, commitment_ack)
+    values ('f0000000-0000-4000-a000-000000000007', 'don_phong', _demo_vn(6, '08:00'), _demo_vn(6, '12:00'), 30000, true, true)$$, '%chỉ nhận người từ 18 tuổi%');
+select pg_temp.t_do('16f. Homestay đăng ca từ 18 tuổi bình thường', 'e0000000-0000-4000-a000-000000000007',
+  $$select create_shift(current_date + 6, '08:00', '12:00', 'don_phong', 1, 30000, 'ca 16f', false, false, true)$$,
+  $$select count(*) = 1 from shifts where description = 'ca 16f' and not allow_minor$$);
+select pg_temp.t_err('16g. Không bật "nhận người dưới 18" cho ca đã đăng ở homestay', null,
+  $$update shifts set allow_minor = true where description = 'ca 16f'$$, '%chỉ nhận người từ 18 tuổi%');
+select pg_temp.t_err('16h. Người 17 tuổi (đã có phụ huynh đồng ý) không nhận được ca ở homestay', 'a0000000-0000-4000-a000-000000000007',
+  $$select claim_shift((select id from shifts where description = 'ca 16f'))$$, '%dưới 18 tuổi%');
+select pg_temp.t_true('16i. Ca ở homestay không có trong feed của người 17 tuổi', 'a0000000-0000-4000-a000-000000000007',
+  $$select not exists (select 1 from jsonb_array_elements(feed_shifts()) e where e ->> 'description' = 'ca 16f')$$);
+update public.facilities set type = 'small_hotel' where id = 'f0000000-0000-4000-a000-000000000007';
+select pg_temp.t_err('16j. Khách sạn nhỏ cũng không đăng được ca nhận người dưới 18', 'e0000000-0000-4000-a000-000000000007',
+  $$select create_shift(current_date + 7, '08:00', '12:00', 'le_tan', 1, 30000, null, false, true, true)$$, '%chỉ nhận người từ 18 tuổi%');
+-- Thông báo sinh từ các nhóm trước: hủy 8a (ca 04, chủ e…04), báo bận 10g (ca 05, chủ e…02), chủ quán tự đổi chỗ 6g (ca 01, chủ e…01).
+select pg_temp.t_true('16k. Người chính hủy, dự phòng lên thay: chủ quán được báo đúng một lần, chỉ có id ca, loại việc, tên quán', null,
+  $$select count(*) = 1 and bool_and(payload = '{"shift_id":"50000000-0000-4000-a000-000000000004","job_type":"le_tan","facility_name":"An Coffee Bean"}')
+    from notifications where user_id = 'e0000000-0000-4000-a000-000000000004' and kind = 'shift_backup_promoted'$$);
+select pg_temp.t_true('16l. Nhóm vận hành cho người chính báo bận: chủ quán được báo', null,
+  $$select count(*) = 1 from notifications where user_id = 'e0000000-0000-4000-a000-000000000002' and kind = 'shift_backup_promoted'
+     and payload ->> 'shift_id' = '50000000-0000-4000-a000-000000000005'$$);
+select pg_temp.t_true('16m. Chủ quán tự đổi chỗ: không tự báo cho mình', null,
+  $$select not exists (select 1 from notifications where kind = 'shift_backup_promoted' and payload ->> 'shift_id' = '50000000-0000-4000-a000-000000000001')$$);
+select pg_temp.t_true('16n. Loại thông báo này chỉ gửi cho chủ quán', null,
+  $$select not exists (select 1 from notifications n join profiles p on p.id = n.user_id where n.kind = 'shift_backup_promoted' and p.role <> 'employer')$$);
+
 select pg_temp.as_user(null, null);
 select name, passed, detail from t_results order by n;

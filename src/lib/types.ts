@@ -285,6 +285,7 @@ export type JobContacts = {
 /** Thông báo trong app (migration 0004). payload chỉ có id đối tượng, loại việc, tên cơ sở, trạng thái: không SĐT, token, ngày sinh. */
 export type NotificationKind =
   | 'shift_promoted'
+  | 'shift_backup_promoted'
   | 'shift_cancelled'
   | 'application_new'
   | 'application_status'

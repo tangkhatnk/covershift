@@ -111,6 +111,7 @@ try {
   await runFile(client, 'supabase/migrations/0004_thong_bao_quan_cong_khai.sql');
   await runFile(client, 'supabase/migrations/0005_tu_reset_demo.sql');
   await runFile(client, 'supabase/migrations/0006_ca_mau_da_xac_nhan.sql');
+  await runFile(client, 'supabase/migrations/0007_noi_luu_tru_tu_18_tuoi.sql');
   console.log('✔ migration');
   await runFile(client, 'supabase/seed.sql');
   const cleanSnapshot = JSON.stringify(await snapshot(client));

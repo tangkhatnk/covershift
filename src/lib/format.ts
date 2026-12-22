@@ -118,6 +118,8 @@ export function notificationText(n: Pick<AppNotification, 'kind' | 'payload'>): 
   switch (n.kind) {
     case 'shift_promoted':
       return { title: 'Bạn đã lên làm người chính', body: `Bạn chuyển từ dự phòng lên làm chính ở ca ${job} tại ${place}.` };
+    case 'shift_backup_promoted':
+      return { title: 'Người dự phòng đã lên thay', body: `Người dự phòng của ca ${job} tại ${place} nay là người chính. Anh/chị mở ca để xem ai sẽ đến.` };
     case 'shift_cancelled':
       return { title: 'Ca đã bị hủy', body: `Ca ${job} tại ${place} đã bị hủy, bạn không cần đến nữa.` };
     case 'application_new':

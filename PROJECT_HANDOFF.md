@@ -277,7 +277,7 @@ TESTING.md                        A: test tự động · B: kịch bản tay tr
 ### Database
 **Bảng (15):** `app_config`, `profiles`, `private_contacts`, `worker_profiles`, `parental_consents`, `facilities`, `facility_verifications`, `shifts`, `shift_claims`, `shift_confirmation_tokens`, `shift_results`, `payment_feedback`, `reports`, `worker_events`, `admin_audit_log`.
 
-**Trigger chặn quy tắc:** `worker_profiles_guard` (≥ 15 tuổi, khóa ngày sinh) · `facilities_guard` (tên bị cấm, `verified` cần phiếu xác minh) · `shifts_validate` (cơ sở đã xác minh, lương tối thiểu, giờ cho người dưới 18) · `claims_validate` (duyệt, phụ huynh, giờ dưới 18, trùng giờ, 40h/tuần, số chỗ) · `payment_feedback_report` (tự tạo báo cáo).
+**Trigger chặn quy tắc:** `worker_profiles_guard` (≥ 15 tuổi, khóa ngày sinh) · `facilities_guard` (tên bị cấm, `verified` cần phiếu xác minh) · `shifts_validate` (cơ sở đã xác minh, lương tối thiểu, giờ cho người dưới 18; từ `0007`: homestay và khách sạn nhỏ chỉ từ 18 tuổi) · `claims_validate` (duyệt, phụ huynh, giờ dưới 18, trùng giờ, 40h/tuần, số chỗ) · `payment_feedback_report` (tự tạo báo cáo).
 
 **Chống nhận trùng:** `claim_shift()` khóa dòng ca bằng `SELECT … FOR UPDATE` + hai unique index một phần trên `shift_claims`.
 
