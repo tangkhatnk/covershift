@@ -1,5 +1,7 @@
 import Link from 'next/link';
+import { CalendarClock, MapPin, Users, type LucideIcon } from 'lucide-react';
 import { Badge, DemoPhoneNote, Tel } from '@/components/ui';
+import { JobSprite } from '@/components/pixel';
 import { AREA_LABEL, EMPLOYMENT_LABEL, JOB_LABEL } from '@/lib/constants';
 import { friendlyError } from '@/lib/errors';
 import { fmtDate, fmtWageRange } from '@/lib/format';
@@ -15,6 +17,15 @@ export function jobClosedBadge(j: Pick<JobPost, 'status' | 'expired'>) {
   return null;
 }
 
+function Fact({ Icon, children }: { Icon: LucideIcon; children: React.ReactNode }) {
+  return (
+    <p className="flex items-start gap-2 text-base text-ink">
+      <Icon className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden="true" />
+      <span className="min-w-0 break-words">{children}</span>
+    </p>
+  );
+}
+
 /** Thẻ tóm tắt một tin tuyển dụng. `href` có thì cả thẻ là link; `extra` hiện dưới cùng. */
 export function JobCard({ job, href, extra, tab }: { job: JobPost; href?: string; extra?: React.ReactNode; tab?: React.ReactNode }) {
   const body = (
@@ -26,15 +37,18 @@ export function JobCard({ job, href, extra, tab }: { job: JobPost; href?: string
           {jobClosedBadge(job)}
           {tab}
         </div>
-        <h2 className="mt-2 break-words font-display text-3xl font-extrabold leading-tight">{job.title}</h2>
+        <div className="mt-2 flex items-start gap-4">
+          <JobSprite job={job.job_type} className="h-16 w-16 sm:h-20 sm:w-20" />
+          <h2 className="min-w-0 break-words font-display text-3xl font-extrabold leading-tight">{job.title}</h2>
+        </div>
       </div>
       <div className="space-y-2 p-4">
-        <p className="break-words text-base text-ink">{job.facility_name} · {AREA_LABEL[job.area]}</p>
-        <p className="font-num text-2xl font-bold text-brand">{fmtWageRange(job)}</p>
-        <p className="text-base text-ink-soft">
-          {job.hours_per_week} giờ/tuần · cần {job.openings} người · đã nhận {job.hired_count}
-        </p>
-        {job.status === 'open' && !job.expired ? <p className="text-base text-ink-soft">Nhận đơn đến {fmtDate(job.expires_at)}</p> : null}
+        <p className="font-num text-3xl font-extrabold leading-tight text-brand">{fmtWageRange(job)}</p>
+        <Fact Icon={MapPin}><b>{job.facility_name}</b> · {AREA_LABEL[job.area]}</Fact>
+        <Fact Icon={CalendarClock}>
+          {job.hours_per_week} giờ/tuần{job.status === 'open' && !job.expired ? ` · nhận đơn đến ${fmtDate(job.expires_at)}` : ''}
+        </Fact>
+        <Fact Icon={Users}>Cần {job.openings} người · đã nhận {job.hired_count}</Fact>
         {extra ? <div>{extra}</div> : null}
       </div>
     </article>
