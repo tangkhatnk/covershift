@@ -119,7 +119,7 @@ function Actions({ f, today, verifier }: { f: AdminFacility; today: string; veri
               <SubmitButton variant="danger" confirm="Gỡ cơ sở và hủy các ca sắp tới?">Gỡ cơ sở</SubmitButton>
             </ActionForm>
           ) : (
-            <p className="text-base text-ink-soft">Cơ sở đã bị gỡ. Muốn kích hoạt lại, hãy làm phiếu xác minh mới.</p>
+            <p className="text-base text-ink-soft">Cơ sở đã bị gỡ. Muốn mở lại thì làm phiếu xác minh mới.</p>
           )}
           <ActionForm action={setAccountStatus} className="space-y-4">
             <input type="hidden" name="user_id" value={f.owner_id} />
@@ -167,7 +167,7 @@ export default async function FacilitiesPage() {
     <div className="space-y-6">
       <PageTitle sub={`${list.length} cơ sở · ${waiting} đang chờ xác minh`}>Duyệt cơ sở</PageTitle>
       {list.length === 0 ? (
-        <Empty>Chưa có cơ sở nào đăng ký</Empty>
+        <Empty>Chưa có cơ sở nào đăng ký.</Empty>
       ) : (
         <>
           {points.length > 0 ? (

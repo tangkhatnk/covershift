@@ -99,7 +99,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
         {openCount > 0 ? `${openCount} báo cáo đang mở cần xử lý.` : 'Không có báo cáo nào đang mở.'}
       </Alert>
       {list.length === 0 ? (
-        <Empty>Chưa có báo cáo nào</Empty>
+        <Empty>Chưa có báo cáo nào.</Empty>
       ) : (
         <>
           {/* Một thẻ cho mỗi báo cáo ở mọi bề rộng; từ 1024px nội dung và người liên quan chia hai cột. */}

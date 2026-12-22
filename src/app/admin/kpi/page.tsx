@@ -82,7 +82,7 @@ export default async function KpiPage() {
                   <input name="value" type="number" inputMode="numeric" min={1} step={1} required
                     defaultValue={typeof cur === 'number' || typeof cur === 'string' ? String(cur) : ''} className={inputCls} />
                 </Field>
-                <SubmitButton variant="secondary" confirm={`Lưu "${c.label}"? Giá trị mới áp dụng ngay cho các ca đăng sau.`}>
+                <SubmitButton variant="secondary" confirm={`Lưu "${c.label}"? Giá trị mới áp dụng cho các ca đăng từ giờ trở đi.`}>
                   Lưu
                 </SubmitButton>
               </ActionForm>
