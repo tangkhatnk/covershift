@@ -405,7 +405,8 @@ export function AppShell({ role, signedIn, unread, userName, homeHref, footer, c
           </div>
         </header>
 
-        <main key={pathname} className={`flex-1 ${mainWidth} ${bare ? '' : 'page-enter'}`}>{children}</main>
+        {/* Trang chủ không mờ dần: dải đầu brand-deep nối liền thanh trên, mờ vào sẽ nháy trắng. */}
+        <main key={pathname} className={`flex-1 ${mainWidth} ${bare || pathname === '/' ? '' : 'page-enter'}`}>{children}</main>
 
         <footer data-chrome className={`surface-dark bg-brand-deep text-white ${items ? 'pb-[var(--chrome-bottom)] lg:pb-0' : ''}`}>
           {footer}
