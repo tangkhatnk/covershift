@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { primaryBusy } from '@/app/actions';
 import { ActionForm, CopyButton, Flash, SubmitButton } from '@/components/client';
+import { PixelAvatar } from '@/components/pixel';
 import { LiveRefresh, ShiftMap, type MapPoint } from '@/components/map';
 import { Alert, Badge, Card, DemoPhoneNote, Disclosure, Empty, Field, PageTitle, ShiftSlab, StateBadge, Tel, inputCls } from '@/components/ui';
 import { requireRole } from '@/lib/auth';
@@ -76,6 +77,7 @@ function UpcomingCard({ s, now }: { s: DispatchShift; now: number }) {
             {primaries.map((c) => (
               <li key={c.worker_id} className="py-2">
                 <p className="flex flex-wrap items-center gap-2 text-base">
+                  <PixelAvatar name={c.name} />
                   <span className="font-semibold">{c.name}</span>
                   <Tel phone={c.phone} block />
                   {c.minor ? <Badge tone="amber">dưới 18</Badge> : null}
@@ -107,6 +109,7 @@ function UpcomingCard({ s, now }: { s: DispatchShift; now: number }) {
             <ul className="mt-2 space-y-2">
               {backups.map((c) => (
                 <li key={c.worker_id} className="flex flex-wrap items-center gap-2 text-base">
+                  <PixelAvatar name={c.name} />
                   <span className="font-semibold">{c.name}</span>
                   <Tel phone={c.phone} block />
                   {c.minor ? <Badge tone="amber">dưới 18</Badge> : null}

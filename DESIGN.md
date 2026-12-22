@@ -203,7 +203,7 @@ Nút gửi form dùng `SubmitButton`: tự khóa và đổi nhãn "Đang gửi�
 
 ### Cards / Containers (`Card`, `PageTitle`, `Empty`, `Disclosure`)
 - **Card**: trắng, viền hairline `rule`, `rounded-ui`, `p-4`. Prop `tab` thêm dải đầu `brand-tint` chứa **dữ liệu thật** của mô-đun (trạng thái, loại việc), không phải nhãn trang trí; prop `head` thay dải đó bằng một khối tự dựng tràn mép (thường là `ShiftSlab`).
-- **PageTitle** (`.title-band`): dải màu tràn hết bề ngang, phải là **phần tử đầu tiên** của trang. Màu theo `data-role` do `AppShell` gắn: người làm `brand` chữ trắng, chủ quán `accent` chữ `ink`, còn lại `brand-deep` chữ trắng. `back`: link quay lại nằm trong dải; `sub`: dòng phụ; `stat`: một con số thật của trang (số ca, số ca thiếu). `SKELETON_TITLE` của `PageSkeleton` khớp chiều cao này khi tiêu đề nằm một dòng; tiêu đề dài phải xuống dòng (`/jobs` ở 360px, `/my-applications` ở điện thoại và 1024px) thì khung chờ thấp hơn thật một dòng.
+- **PageTitle** (`.title-band`): dải màu tràn hết bề ngang, phải là **phần tử đầu tiên** của trang. Màu theo `data-role` do `AppShell` gắn: người làm `brand` chữ trắng, chủ quán `accent` chữ `ink`, còn lại `brand-deep` chữ trắng. `back`: link quay lại nằm trong dải; `sub`: dòng phụ; `stat`: một con số thật của trang (số ca, số ca thiếu); `avatar`: hình đại diện trước tên; `art`: cảnh pixel ở góc phải từ `xl`. `SKELETON_TITLE` của `PageSkeleton` khớp chiều cao này khi tiêu đề nằm một dòng; tiêu đề dài phải xuống dòng (`/jobs` ở 360px, `/my-applications` ở điện thoại và 1024px) thì khung chờ thấp hơn thật một dòng.
 - **PageSkeleton** (`loading.tsx` của trang có dữ liệu): khung chờ nhấp nháy `motion-safe:animate-pulse`, cao tối thiểu một màn hình. Cấu hình theo trang thật bằng prop: `lead` (`back` cho link quay lại, `refresh` cho dòng `LiveRefresh`), `sub` (0/1/2 dòng phụ đề), `action`, `form`, `filter` (thanh "Bộ lọc" thu gọn, hàng chip ngày và, ở điện thoại, thanh Danh sách/Bản đồ của `/shifts`), `map`, `boxes` (chiều cao từng mô-đun) và `side` (mô-đun cột phải rộng `20rem` từ `lg`, xếp dưới cùng ở điện thoại).
 - **Empty**: viền nét đứt 2px `rule-strong`, `text-base ink-soft`, căn giữa.
 - **Disclosure**: `<details>`; dòng tóm tắt cao `3rem`, chữ `brand font-semibold`, mũi tên `ChevronDown` xoay khi mở; chạy bằng bàn phím.
@@ -214,7 +214,14 @@ Nút gửi form dùng `SubmitButton`: tự khóa và đổi nhãn "Đang gửi�
 ### Alert
 Nền tint + viền 1px + icon `h-6 w-6` (CircleCheck, TriangleAlert, OctagonAlert, Info) + chữ `ink`, `rounded-ui px-4 py-2`. Tông đỏ là `role="alert"`, còn lại `role="status"`; `ActionForm` truyền rõ theo lỗi/thành công và thêm `scroll-my-4`.
 
-### Tel, Stars
+### Hình pixel (`src/components/pixel.tsx`)
+SVG vẽ từ lưới ô, chỉ tô bằng lớp token (`fill-ink`, `fill-brand`…) nên tự đổi theo hai bộ màu; `shapeRendering="crispEdges"`, luôn `aria-hidden`, chữ bên cạnh phải đủ ý. Không ảnh tải lên, không thư viện.
+- **`RoleScene`** (48x36): người làm bưng khay, chủ quán đứng quầy, nhóm vận hành trước màn hình bản đồ. Ở `/login` hình lấp phần trống giữa lời giới thiệu và nút (từ `lg`: `h-0 flex-1`, không đẩy nút xuống dưới màn hình); ở dải tiêu đề đi qua prop `art` của `PageTitle` (chỉ từ `xl`). Mỗi cảnh tránh màu mảng nền của vai đó.
+- **`PixelAvatar`** (16x16): ảnh đại diện người làm, sinh từ họ tên (kiểu tóc, màu tóc, áo, nền, kính) nên một người có cùng một mặt ở mọi trang. Không thu ảnh chân dung. Trùng họ tên thì trùng mặt.
+- **`JobSprite`** (16x16): một hình cho mỗi loại việc, luôn trên ô `accent-tint`. Dùng ở ô lọc và thẻ tin của `/jobs`.
+
+### Tel, Stars, ô chấm sao
+- **Ô chấm sao** (`.star-pick`, form đánh giá quán): năm radio thật trong suốt phủ lên năm sao 3rem, tô từ sao đầu tới sao đang chọn bằng `:has()`, dòng dưới ghi "4/5 · Tốt". DOM giữ thứ tự 1 đến 5 để phím mũi tên đúng chiều.
 - **Tel** `inline` (mặc định): nằm giữa dòng chữ, `py-2` chỉ nới vùng chạm, không nới dòng, không `min-h`. `block`: đứng riêng một hàng, cao `3rem`, kèm icon Phone. Không có số: "(chưa có số)".
 - **Stars**: năm icon `Star` `h-5 w-5` (đầy `fill-accent stroke-brand-deep`, rỗng chỉ `stroke-rule-strong`); bao ngoài `role="img"` có `aria-label="… trên 5 sao"`.
 

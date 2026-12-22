@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { createFacilityReview } from '@/app/actions';
+import { Star } from 'lucide-react';
 import { ActionForm, SubmitButton } from '@/components/client';
 import { Alert, Badge, Card, Empty, PageTitle, ShiftCard, btn, inputCls } from '@/components/ui';
 import { requireRole } from '@/lib/auth';
@@ -42,6 +43,15 @@ function Group({ title, hint, items, extra }: {
   );
 }
 
+// Chữ của mức đang chọn hiện bằng CSS (`:has`), nên trang vẫn là Server Component. Tên lớp viết nguyên văn cho Tailwind.
+const STAR_WORD = [
+  ['Tệ', 'group-has-[[value="1"]:checked]:inline'],
+  ['Chưa ổn', 'group-has-[[value="2"]:checked]:inline'],
+  ['Tạm được', 'group-has-[[value="3"]:checked]:inline'],
+  ['Tốt', 'group-has-[[value="4"]:checked]:inline'],
+  ['Rất tốt', 'group-has-[[value="5"]:checked]:inline'],
+] as const;
+
 // Ca đã xác nhận mình có mặt, chưa đánh giá quán: mỗi ca một lần, không sửa sau khi gửi (trigger ở database).
 function ReviewForm({ s }: { s: MyShift }) {
   return (
@@ -49,16 +59,21 @@ function ReviewForm({ s }: { s: MyShift }) {
       <p className="mb-4 text-base font-semibold text-ink">Làm ở {s.facility_name} thấy thế nào?</p>
       <ActionForm action={createFacilityReview}>
         <input type="hidden" name="shift_id" value={s.id} />
-        <fieldset>
-          <legend className="mb-2 text-base font-semibold text-ink">Chấm sao (1 thấp nhất, 5 cao nhất)</legend>
-          <div className="grid grid-cols-5 gap-2">
-            {[1, 2, 3, 4, 5].map((n) => (
-              <label key={n} className="flex min-h-[3.5rem] cursor-pointer flex-col items-center justify-center gap-1 rounded-ui border-2 border-rule-strong bg-white has-[:checked]:border-brand has-[:checked]:bg-brand-tint has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-brand/30">
-                <input type="radio" name="stars" value={n} required className="h-6 w-6 accent-brand" />
-                <span className="tabular font-num text-xl font-bold leading-none text-ink">{n}<span className="sr-only"> sao</span></span>
+        <fieldset className="group">
+          <legend className="mb-2 text-base font-semibold text-ink">Chấm sao</legend>
+          <div className="star-pick flex max-w-sm">
+            {STAR_WORD.map(([word], i) => (
+              <label key={word} className="relative flex min-h-[3.5rem] flex-1 cursor-pointer items-center justify-center rounded-ui has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-brand">
+                <input type="radio" name="stars" value={i + 1} required className="absolute inset-0 cursor-pointer opacity-0" />
+                <Star aria-hidden="true" className="h-12 w-12 fill-white stroke-rule-strong stroke-[1.5]" />
+                <span className="sr-only">{i + 1} sao, {word}</span>
               </label>
             ))}
           </div>
+          <p className="mt-2 min-h-[1.5rem] text-base text-ink" aria-hidden="true">
+            <span className="text-ink-soft group-has-[:checked]:hidden">Chạm vào ngôi sao để chấm.</span>
+            {STAR_WORD.map(([word, show], i) => <b key={word} className={`hidden ${show}`}>{i + 1}/5 · {word}</b>)}
+          </p>
         </fieldset>
         <label className="block">
           <span className="mb-2 block text-base font-semibold text-ink">Nhận xét (không bắt buộc)</span>
