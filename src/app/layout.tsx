@@ -17,8 +17,8 @@ const sans = Lexend({ subsets: ['latin', 'vietnamese'], variable: '--font-sans',
 const display = Bricolage_Grotesque({ subsets: ['latin', 'vietnamese'], axes: ['wdth'], variable: '--font-display', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: { default: `${APP_NAME} – Ca làm ngắn hạn an toàn ở Vũng Tàu`, template: `%s · ${APP_NAME}` },
-  description: 'Kết nối ca làm ngắn hạn giữa quán cà phê, nhà hàng, homestay, khách sạn nhỏ ở Vũng Tàu và học sinh, sinh viên.',
+  title: { default: `${APP_NAME}: ca làm ngắn hạn ở Vũng Tàu`, template: `%s · ${APP_NAME}` },
+  description: 'Quán cà phê, nhà hàng, homestay, khách sạn nhỏ ở Vũng Tàu đăng ca. Học sinh, sinh viên rảnh giờ nào nhận ca giờ đó.',
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#2B1766' };
 

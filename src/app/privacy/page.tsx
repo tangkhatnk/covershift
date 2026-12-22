@@ -19,7 +19,7 @@ export default function DataPolicyPage() {
         <p><b>Chủ quán:</b> họ tên người liên hệ, số điện thoại, email đăng nhập, tên, loại hình, địa chỉ và khu vực của cơ sở, cùng vị trí ghim trên bản đồ nếu chủ quán chọn ghim.</p>
         <p>Ngoài ra hệ thống ghi lại lịch sử ca: ca đã nhận, đã hủy, kết quả chủ quán xác nhận và câu trả lời về tiền công.</p>
     </>) },
-    { title: "Chúng tôi KHÔNG thu", body: (<>
+    { title: "Chúng tôi không thu những gì", body: (<>
         <UL>
           <li>Căn cước công dân hoặc giấy tờ tùy thân</li>
           <li>Ảnh chân dung</li>
@@ -73,7 +73,7 @@ export default function DataPolicyPage() {
             kèm loại việc và tên quán, không có số điện thoại, ngày sinh hay thông tin phụ huynh.
           </li>
           <li>
-            <b>Số điện thoại chủ quán:</b> có thể là số bàn hoặc tổng đài của quán chứ không phải số di động. Người làm chỉ thấy số này sau khi đã ghép ca, như mọi số điện thoại khác.
+            <b>Số điện thoại chủ quán:</b> có thể là số bàn hoặc tổng đài của quán. Người làm chỉ thấy số này sau khi đã ghép ca, như mọi số điện thoại khác.
           </li>
         </UL>
     </>) },
@@ -81,13 +81,13 @@ export default function DataPolicyPage() {
         <UL>
           <li>Người dưới 15 tuổi không đăng ký được.</li>
           <li>Người 15–17 tuổi cần cha, mẹ hoặc người giám hộ đồng ý qua một link riêng trước khi nhận ca.</li>
-          <li>Phụ huynh muốn rút lại sự đồng ý: liên hệ nhóm vận hành, hoặc người làm tự xóa tài khoản.</li>
+          <li>Phụ huynh muốn rút lại sự đồng ý thì liên hệ nhóm vận hành, hoặc người làm tự xóa tài khoản.</li>
         </UL>
     </>) },
     { title: "Lưu ở đâu", body: (<>
         <p>
           Dữ liệu được lưu trên dịch vụ cơ sở dữ liệu Supabase và trang web chạy trên Vercel. Đây là bản mô phỏng: mọi dữ liệu
-          là dữ liệu mẫu, ba tài khoản demo dùng chung mật khẩu công khai, vì vậy bạn không nhập thông tin thật.
+          là dữ liệu mẫu, ba tài khoản demo dùng chung mật khẩu công khai, nên bạn đừng nhập thông tin thật.
         </p>
     </>) },
     { title: "Bản đồ", body: (<>
@@ -109,7 +109,7 @@ export default function DataPolicyPage() {
     </>) },
     { title: "Quyền của bạn", body: (<>
         <UL>
-          <li><b>Xem và sửa</b> thông tin trong mục <Link href="/profile" className={A}>Hồ sơ</Link>. Muốn sửa họ tên hoặc ngày sinh, hãy liên hệ nhóm vận hành.</li>
+          <li><b>Xem và sửa</b> thông tin trong mục <Link href="/profile" className={A}>Hồ sơ</Link>. Muốn sửa họ tên hoặc ngày sinh thì liên hệ nhóm vận hành.</li>
           <li><b>Bật hoặc tắt</b> chia sẻ hồ sơ ca làm bất cứ lúc nào.</li>
           <li>
             <b>Xóa tài khoản và toàn bộ dữ liệu</b> trong mục <Link href="/account" className={A}>Tài khoản</Link>. Việc xóa
@@ -121,7 +121,7 @@ export default function DataPolicyPage() {
     { title: "Đồng ý và liên hệ", body: (<>
         <UL>
           <li>Khi đăng ký lần đầu, bạn được hỏi và phải đồng ý cho xử lý dữ liệu cá nhân như mô tả ở trang này.</li>
-          <li>Có câu hỏi về dữ liệu: liên hệ nhóm vận hành qua kênh đã được thông báo khi bạn đăng ký.</li>
+          <li>Có câu hỏi về dữ liệu thì liên hệ nhóm vận hành qua kênh đã được thông báo khi bạn đăng ký.</li>
           <li>Xem thêm <Link href="/terms" className={A}>Điều khoản sử dụng</Link>.</li>
         </UL>
     </>) },

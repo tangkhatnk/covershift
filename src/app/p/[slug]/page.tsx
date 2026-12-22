@@ -106,7 +106,7 @@ export default async function PublicProfilePage({ params }: { params: Promise<{ 
           ) : null}
 
           <footer className="mt-6 space-y-2 border-t border-rule pt-4 text-base text-ink-soft">
-            <p>Các ca trên đã được nơi thuê xác nhận qua {APP_NAME}.</p>
+            <p>Quán đã xác nhận các ca trên qua {APP_NAME}.</p>
             <p>Ngày in: {fmtPlainDate(vnDateInput())}</p>
           </footer>
         </div>

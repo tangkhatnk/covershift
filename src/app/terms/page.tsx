@@ -20,7 +20,7 @@ export default function TermsPage() {
           <li>Tiền công do chủ quán trả trực tiếp cho người làm theo thỏa thuận của hai bên.</li>
         </UL>
     </>) },
-    { title: "Phần việc của nền tảng", body: (<>
+    { title: `Phần việc của ${APP_NAME}`, body: (<>
         <p>{APP_NAME} chịu trách nhiệm kiểm duyệt ba việc:</p>
         <UL>
           <li><b>Ai được đăng ca:</b> chỉ cơ sở đã được nhóm vận hành đến tận nơi xác minh.</li>
@@ -51,7 +51,7 @@ export default function TermsPage() {
         </UL>
     </>) },
     { title: "Các loại việc được phép", body: (<>
-        <p>Chỉ có 7 loại việc: {jobs}. Không có cách nào đăng loại việc khác.</p>
+        <p>Quán chỉ đăng được 7 loại việc: {jobs}.</p>
     </>) },
     { title: "Nhận ca, người chính và người dự phòng", body: (<>
         <UL>
@@ -67,7 +67,7 @@ export default function TermsPage() {
           <li>
             Hủy khi còn <b>dưới 2 tiếng</b>: được ghi vào lịch sử là &ldquo;hủy sát giờ&rdquo; và nhóm vận hành được báo.
           </li>
-          <li>Ca đã bắt đầu thì không tự hủy được; hãy gọi ngay cho nhóm vận hành.</li>
+          <li>Ca đã bắt đầu thì không tự hủy được, bạn gọi ngay cho nhóm vận hành.</li>
           <li>Chủ quán hủy ca sát giờ khi đã có người nhận cũng được báo cho nhóm vận hành.</li>
         </UL>
     </>) },
@@ -76,7 +76,7 @@ export default function TermsPage() {
           <li>Sau ca, chủ quán nhận một link để xác nhận: đã làm hay không đến, đúng giờ hay trễ, số sao và nhận xét. Link dùng một lần và hết hạn sau 72 giờ.</li>
           <li>Ca đã xác nhận được ghi vào hồ sơ ca làm của người làm. Người làm tự quyết bật hay tắt chia sẻ hồ sơ này.</li>
           <li>Người làm được hỏi &ldquo;Đã được trả đủ chưa?&rdquo;. Câu trả lời chỉ nhóm vận hành thấy.</li>
-          <li>Nhận xét xúc phạm hoặc sai sự thật có thể bị nhóm vận hành ẩn.</li>
+          <li>Nhóm vận hành có thể ẩn nhận xét xúc phạm hoặc sai sự thật.</li>
         </UL>
     </>) },
     { title: "Báo cáo và xử lý vi phạm", body: (<>
@@ -97,9 +97,9 @@ export default function TermsPage() {
           <li>
             Bạn có thể xóa tài khoản và toàn bộ dữ liệu bất cứ lúc nào trong mục <Link href="/account" className={A}>Tài khoản</Link>.
           </li>
-          <li>Cần hỗ trợ: liên hệ nhóm vận hành qua kênh đã được thông báo khi bạn đăng ký.</li>
+          <li>Cần hỗ trợ thì liên hệ nhóm vận hành qua kênh đã được thông báo khi bạn đăng ký.</li>
           <li>
-            Cách chúng tôi dùng dữ liệu của bạn: xem <Link href="/privacy" className={A}>Chính sách dữ liệu</Link>.
+            Muốn biết chúng tôi dùng dữ liệu của bạn ra sao, xem <Link href="/privacy" className={A}>Chính sách dữ liệu</Link>.
           </li>
         </UL>
     </>) },
@@ -107,7 +107,7 @@ export default function TermsPage() {
   return (
     <Doc
       title="Điều khoản sử dụng"
-      sub="Viết ngắn gọn để ai cũng đọc được. Dùng ứng dụng nghĩa là bạn đồng ý với các điều dưới đây."
+      sub="Khi dùng ứng dụng, bạn đồng ý với các điều dưới đây."
       toc={sections.map((x, i) => ({ id: `muc-${i + 1}`, label: x.title }))}
       notice={
         <Alert tone="blue">
