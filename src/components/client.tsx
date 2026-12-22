@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { startTransition, useActionState, useEffect, useLayoutEffect, useOptimistic, useRef, useState, type ReactNode } from 'react';
+import { startTransition, useActionState, useEffect, useLayoutEffect, useOptimistic, useReducer, useRef, useState, type ReactNode } from 'react';
 import { useFormStatus } from 'react-dom';
 import {
   Bell, Briefcase, Building2, CalendarCheck, ChartColumn, ChartGantt, Check, CircleUser, CirclePlus, Columns3, Copy, Ellipsis, Flag, LayoutDashboard, LayoutGrid,
@@ -15,6 +15,20 @@ import { Alert, btn, type BtnVariant, type Tone } from './ui';
 /** Cuộn mượt, trừ khi người dùng chọn giảm chuyển động. */
 const scrollBehavior = (): ScrollBehavior =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+/**
+ * Next 15.5 đôi khi nhận xong dữ liệu mà không vẽ trang mới (React bỏ lỡ tín hiệu của transition đang chờ), nút quay mãi.
+ * Một lần cập nhật state thường làm React thử lại, nên trong lúc chờ thì nhắc mỗi nửa giây.
+ * shortcut: chỉ che lỗi cho nơi gọi hook này, bỏ khi bản Next mới đã sửa.
+ */
+export function useRetryWhile(pending: boolean) {
+  const [, retry] = useReducer((n: number) => n + 1, 0);
+  useEffect(() => {
+    if (!pending) return;
+    const t = setInterval(retry, 500);
+    return () => clearInterval(t);
+  }, [pending]);
+}
 
 type Action = (prev: ActionState, formData: FormData) => Promise<ActionState>;
 
@@ -494,6 +508,7 @@ const VIEW_ICON: Record<View, LucideIcon> = { khung: LayoutGrid, dong: Rows3, co
  */
 export function ViewSwitch({ base, view, options, params = {} }: { base: string; view: View; options: readonly View[]; params?: Record<string, string> }) {
   const [shown, setShown] = useOptimistic(view);
+  useRetryWhile(shown !== view);
   return (
     <nav aria-label="Kiểu xem" className="flex w-full gap-1 rounded-ui border border-rule bg-white p-1 sm:w-fit">
       {options.map((v) => {

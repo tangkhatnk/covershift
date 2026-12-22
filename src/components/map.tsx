@@ -10,6 +10,7 @@ import type { AddLayerObject, Map as MapLibreMap, Marker as MapLibreMarker } fro
 import { JOB_LABEL, type View } from '@/lib/constants';
 import { fmtTime } from '@/lib/format';
 import type { Shift } from '@/lib/types';
+import { useRetryWhile } from './client';
 import { Alert, Badge, btn, Field, ShiftCard, inputCls } from './ui';
 import { ItemView, SHIFT_HEADS, shiftItem } from './views';
 
@@ -447,6 +448,7 @@ export function ShiftExplorer({ shifts, now, view = 'khung' }: { shifts: Shift[]
 export function LiveRefresh({ intervalMs = 30000 }: { intervalMs?: number }) {
   const router = useRouter();
   const [pending, start] = useTransition();
+  useRetryWhile(pending);
   const [last, setLast] = useState<number | null>(null);
   // router.refresh() không cho biết khi nào xong, nên ghi mốc ngay lúc yêu cầu làm mới.
   // Chỉ lần bấm tay mới qua `start`: tự làm mới chạy ngầm, nút không mờ và không quay.
