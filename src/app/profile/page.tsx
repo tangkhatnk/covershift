@@ -202,7 +202,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
         </Card>
       ) : null}
 
-      <div className="grid gap-8 pt-4 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-12">
+      <div className="grid gap-8 pt-4 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start xl:gap-12">
         <div className="min-w-0 space-y-8">
           {stats ? (
             <Portfolio stats={stats} pending={pending} empty={(
