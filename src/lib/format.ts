@@ -117,22 +117,22 @@ export function notificationText(n: Pick<AppNotification, 'kind' | 'payload'>): 
   const place = facility_name ?? 'quán';
   switch (n.kind) {
     case 'shift_promoted':
-      return { title: 'Bạn đã lên làm người chính', body: `Bạn đã được lên làm người chính của ca ${job} tại ${place}.` };
+      return { title: 'Bạn đã lên làm người chính', body: `Bạn sẽ đi làm ca ${job} tại ${place}. Mở ca để xem giờ làm nhé.` };
     case 'shift_cancelled':
-      return { title: 'Ca đã bị hủy', body: `Ca ${job} tại ${place} đã bị hủy. Suất của bạn không còn hiệu lực.` };
+      return { title: 'Ca đã bị hủy', body: `Ca ${job} tại ${place} đã bị hủy, bạn không cần đến nữa.` };
     case 'application_new':
-      return { title: 'Có đơn ứng tuyển mới', body: `Có người vừa ứng tuyển vị trí ${job} tại ${place}.` };
+      return { title: 'Có đơn ứng tuyển mới', body: `Có người vừa nộp đơn vào vị trí ${job} tại ${place}.` };
     case 'application_status':
       if (status === 'hired') return { title: 'Bạn đã được nhận', body: `${place} đã nhận bạn vào vị trí ${job}.` };
       if (status === 'shortlisted') return { title: 'Đơn của bạn được chọn', body: `${place} đã chọn đơn của bạn vào vòng tiếp theo cho vị trí ${job}.` };
-      if (status === 'rejected') return { title: 'Đơn chưa phù hợp', body: `${place} chưa chọn đơn của bạn cho vị trí ${job}.` };
+      if (status === 'rejected') return { title: 'Đơn chưa phù hợp', body: `Lần này ${place} chưa chọn bạn cho vị trí ${job}.` };
       return { title: 'Đơn ứng tuyển có thay đổi', body: `Đơn của bạn cho vị trí ${job} tại ${place} vừa được cập nhật.` };
     case 'profile_reviewed':
       return status === 'approved'
-        ? { title: 'Hồ sơ đã được duyệt', body: 'Hồ sơ của bạn đã được nhóm vận hành duyệt.' }
-        : { title: 'Hồ sơ chưa được duyệt', body: 'Hồ sơ của bạn chưa được nhóm vận hành duyệt.' };
+        ? { title: 'Hồ sơ đã được duyệt', body: 'Nhóm vận hành đã duyệt hồ sơ của bạn. Bạn nhận ca được rồi.' }
+        : { title: 'Hồ sơ chưa được duyệt', body: 'Bạn mở trang Hồ sơ để xem nhóm vận hành ghi gì nhé.' };
     case 'parental_consent_submitted':
-      return { title: 'Phụ huynh đã gửi phiếu', body: 'Phụ huynh đã gửi phiếu đồng ý. Nhóm vận hành sẽ xem và duyệt hồ sơ của bạn.' };
+      return { title: 'Phụ huynh đã gửi phiếu', body: 'Nhóm vận hành sẽ xem phiếu rồi duyệt hồ sơ của bạn.' };
   }
 }
 
