@@ -1,8 +1,9 @@
 import { ActionForm, SubmitButton } from '@/components/client';
+import { RoleScene } from '@/components/pixel';
 import { demoLogin } from '@/app/actions';
 
 // Ba vai trò ngang hàng, mỗi vai một mảng màu: đúng màu dải tiêu đề của vai đó sau khi vào (`.title-band`).
-const ROLES: { who: string; title: string; label: string; hint: string; panel: string; button: string }[] = [
+const ROLES: { who: 'worker' | 'employer' | 'admin'; title: string; label: string; hint: string; panel: string; button: string }[] = [
   { who: 'worker', title: 'Người làm', label: 'Vào vai người làm', hint: 'Tìm ca, nhận ca và xem hồ sơ của mình.', panel: 'surface-dark bg-brand text-white', button: '[&_button]:!bg-white [&_button]:!text-brand' },
   { who: 'employer', title: 'Chủ quán', label: 'Vào vai chủ quán', hint: 'Đăng ca, xong ca thì xác nhận ai đã làm.', panel: 'bg-accent text-ink', button: '[&_button]:!bg-ink [&_button]:!text-white' },
   { who: 'admin', title: 'Nhóm vận hành', label: 'Vào vai nhóm vận hành', hint: 'Duyệt người làm, xác minh quán và điều phối ca.', panel: 'surface-dark bg-brand-deep text-white', button: '[&_button]:!bg-accent [&_button]:!text-ink' },
@@ -17,6 +18,8 @@ export function LoginForm() {
             <h2 className="font-display text-[2.5rem] font-extrabold leading-[1.15] lg:text-[min(5.5vw,5rem)]">{r.title}</h2>
             <p className="mt-2 text-lg lg:mt-4 lg:text-xl">{r.hint}</p>
           </div>
+          {/* Từ lg hình chỉ lấp phần còn trống của cột (h-0 + flex-1), không đẩy nút xuống dưới màn hình. */}
+          <RoleScene role={r.who} className="mx-auto w-full max-w-48 lg:h-0 lg:min-h-44 lg:max-w-[36rem] lg:flex-1" />
           <ActionForm action={demoLogin} className={`space-y-4 [&_button]:px-4 ${r.button}`}>
             <input type="hidden" name="who" value={r.who} />
             <SubmitButton>{r.label}</SubmitButton>
