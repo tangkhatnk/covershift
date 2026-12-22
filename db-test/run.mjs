@@ -110,6 +110,7 @@ try {
   await runFile(client, 'supabase/migrations/0003_viec_lam_dai_han.sql');
   await runFile(client, 'supabase/migrations/0004_thong_bao_quan_cong_khai.sql');
   await runFile(client, 'supabase/migrations/0005_tu_reset_demo.sql');
+  await runFile(client, 'supabase/migrations/0006_ca_mau_da_xac_nhan.sql');
   console.log('✔ migration');
   await runFile(client, 'supabase/seed.sql');
   const cleanSnapshot = JSON.stringify(await snapshot(client));
@@ -132,6 +133,16 @@ try {
     const okSeed = o.n === 9 && o.ok === 9 && o.fake === 0 && o.nonstd === 3 && sl.n === 9;
     console.log(`seed: ${o.n} chủ quán có SĐT, ${o.ok} khớp ràng buộc mới, ${o.fake} số giả, ${o.nonstd} số không phải 10 số; ${sl.n} mã công khai demo-quan-N — ${okSeed ? 'ĐẠT' : 'KHÔNG ĐẠT'}`);
     if (!okSeed) code = 1;
+  }
+  // Seed (0006): người làm demo Minh Anh có sẵn ba ca đã xác nhận cho trang hồ sơ, không ca nào rơi vào tuần này.
+  {
+    const w = 'a0000000-0000-4000-a000-000000000001';
+    const s = (await client.query(`select public._worker_stats_json('${w}') s`)).rows[0].s;
+    const recent = (await client.query(`select count(*)::int n from public.shift_results r join public.shifts s on s.id = r.shift_id
+                                        where r.worker_id = '${w}' and s.starts_at >= date_trunc('week', now() at time zone 'Asia/Ho_Chi_Minh') at time zone 'Asia/Ho_Chi_Minh'`)).rows[0].n;
+    const okPf = s.confirmed_shifts === 3 && s.total_hours === 13 && s.avg_rating === 4.7 && s.on_time_rate === 100 && s.reviews.every((r) => r.comment) && recent === 0;
+    console.log(`seed: hồ sơ Minh Anh ${s.confirmed_shifts} ca, ${s.total_hours} giờ, ${s.avg_rating}/5, đúng giờ ${s.on_time_rate}%, ${recent} ca trong tuần này — ${okPf ? 'ĐẠT' : 'KHÔNG ĐẠT'}`);
+    if (!okPf) code = 1;
   }
   const res = await runFile(client, 'supabase/tests/edge_cases.sql');
   const last = Array.isArray(res) ? res[res.length - 1] : res;
