@@ -503,7 +503,7 @@ const VIEW_ICON: Record<View, LucideIcon> = { khung: LayoutGrid, dong: Rows3, co
 
 /**
  * Chọn kiểu xem danh sách. Link thật (`?xem=`), server dựng lại trang; bấm thì nhớ thêm vào cookie để lần sau mở trang vẫn giữ.
- * Nút vừa bấm sáng ngay và quay vòng chờ tới khi server trả danh sách; tải hỏng thì tự về kiểu cũ (`useOptimistic`).
+ * Nút vừa bấm sáng ngay và quay vòng chờ tới khi server trả danh sách (`useOptimistic`); mất kết nối thì Next tự tải lại cả trang.
  * `params`: tham số đang có cần giữ (bộ lọc, tìm kiếm). Bảng chỉ mời từ `xl` vì cần bề ngang; dưới đó nó hiện như Dòng nên nút Dòng sáng.
  */
 export function ViewSwitch({ base, view, options, params = {} }: { base: string; view: View; options: readonly View[]; params?: Record<string, string> }) {
