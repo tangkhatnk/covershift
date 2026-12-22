@@ -2,7 +2,7 @@
 
 Có hai tầng:
 
-- **A. Test tự động ở tầng database** — 361 test + kiểm quyền + tái chạy + chạy đua + dọn dữ liệu demo, không cần Supabase. Đây là nơi mọi quy tắc nghiệp vụ được chặn.
+- **A. Test tự động ở tầng database** — 375 test + kiểm quyền + tái chạy + chạy đua + dọn dữ liệu demo, không cần Supabase. Đây là nơi mọi quy tắc nghiệp vụ được chặn.
 - **B. Test tay trên giao diện** — chạy trên bản deploy (hoặc local) nối với Supabase thật, sau khi đã chạy `seed.sql`.
 
 ---
@@ -13,7 +13,7 @@ Có hai tầng:
 npm run test:db
 ```
 
-Lệnh này dựng một Postgres nhúng, giả lập môi trường Supabase (role `anon` / `authenticated`, `auth.uid()`), chạy `0001_init.sql` → `0002_toa_do_co_so.sql` → `0003_viec_lam_dai_han.sql` → `0004_thong_bao_quan_cong_khai.sql` → `0005_tu_reset_demo.sql` → `0006_ca_mau_da_xac_nhan.sql` → `seed.sql` → `supabase/tests/edge_cases.sql`, rồi `supabase/tests/privileges_check.sql` (quyền bảng/hàm của `anon`/`authenticated`), rồi vòng tái chạy seed → edge_cases → seed, rồi chạy đua thật trên nhiều kết nối, rồi thử `supabase/xoa_du_lieu_demo.sql` với người dùng thật giả lập. Kỳ vọng: `361/361 test đạt`, `privileges_check: … 0 dòng SAI/KIỂM`, `tái chạy … ĐẠT`, 5 dòng `✔ chạy đua`, `dọn dữ liệu demo … ĐẠT`.
+Lệnh này dựng một Postgres nhúng, giả lập môi trường Supabase (role `anon` / `authenticated`, `auth.uid()`), chạy `0001_init.sql` → `0002_toa_do_co_so.sql` → `0003_viec_lam_dai_han.sql` → `0004_thong_bao_quan_cong_khai.sql` → `0005_tu_reset_demo.sql` → `0006_ca_mau_da_xac_nhan.sql` → `0007_noi_luu_tru_tu_18_tuoi.sql` → `seed.sql` → `supabase/tests/edge_cases.sql`, rồi `supabase/tests/privileges_check.sql` (quyền bảng/hàm của `anon`/`authenticated`), rồi vòng tái chạy seed → edge_cases → seed, rồi chạy đua thật trên nhiều kết nối, rồi thử `supabase/xoa_du_lieu_demo.sql` với người dùng thật giả lập. Kỳ vọng: `375/375 test đạt`, `privileges_check: … 0 dòng SAI/KIỂM`, `tái chạy … ĐẠT`, 5 dòng `✔ chạy đua`, `dọn dữ liệu demo … ĐẠT`.
 
 Lưu ý: Postgres nhúng chạy bằng superuser nên **không bắt được lỗi quyền riêng của Supabase** (role `postgres` ở Supabase không phải superuser). Vì vậy trên Supabase thật chạy thêm `check_before_migration.sql` trước khi dán migration và `privileges_check.sql` sau đó (README mục 2).
 
@@ -28,6 +28,8 @@ Các trường hợp biên bắt buộc và test tương ứng:
 | Dưới 18 nhận ca kết thúc 23:00 | 2a | trigger `claims_validate` |
 | Dưới 18 *nhìn thấy* ca 23:00 | 2b, 2c | `feed_shifts` + RLS policy `shifts_read` |
 | Đăng ca "cho dưới 18" sai giờ / quá 8 giờ | 2e, 2f | trigger `shifts_validate` |
+| Homestay, khách sạn nhỏ nhận người dưới 18 | 16a–16j | trigger `shifts_validate`, `facilities_guard` |
+| Báo chủ quán khi người dự phòng lên thay | 16k–16n | trigger `notify_claim_change` |
 | Giờ thứ 41 trong tuần (thứ Hai–Chủ nhật) | 3a (40 giờ: được), 3b (41: chặn) | trigger `claims_validate` |
 | Ca trùng giờ | 3c | trigger `claims_validate` |
 | Lương dưới mức tối thiểu | 4a, 4b (đúng 25.500: được), 4c, 4d | trigger `shifts_validate` + RPC |
