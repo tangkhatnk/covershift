@@ -2,22 +2,28 @@ import Link from 'next/link';
 import { ClipboardList } from 'lucide-react';
 import { JobSprite, RoleScene } from '@/components/pixel';
 import { Alert, Badge, Empty, PageTitle, btn } from '@/components/ui';
+import { ViewSwitch } from '@/components/client';
+import { ItemView, JOB_COLUMNS, JOB_HEADS, jobItem } from '@/components/views';
 import { requireRole } from '@/lib/auth';
-import { EMPLOYMENT_LABEL, JOB_LABEL, type JobType } from '@/lib/constants';
+import { EMPLOYMENT_LABEL, JOB_LABEL, JOB_VIEWS, type JobType } from '@/lib/constants';
 import { friendlyError } from '@/lib/errors';
+import { getView } from '@/lib/view';
 import type { JobPost } from '@/lib/types';
 import { JobCard, one } from './_parts';
 
 export const metadata = { title: 'Việc làm lâu dài' };
 
+const applied = (j: JobPost) => j.my_application ? <Badge tone="green">Bạn đã ứng tuyển</Badge> : undefined;
+
 export default async function JobsPage({ searchParams }: {
-  searchParams: Promise<{ viec?: string | string[]; hinh?: string | string[] }>;
+  searchParams: Promise<{ viec?: string | string[]; hinh?: string | string[]; xem?: string | string[] }>;
 }) {
   const { supabase } = await requireRole('worker');
   const sp = await searchParams;
   // Chỉ nhận giá trị hợp lệ; giá trị lạ coi như không lọc.
   const viec = Object.hasOwn(JOB_LABEL, one(sp.viec)) ? one(sp.viec) : '';
   const hinh = Object.hasOwn(EMPLOYMENT_LABEL, one(sp.hinh)) ? one(sp.hinh) : '';
+  const view = await getView('/jobs', sp.xem, JOB_VIEWS);
   const filtering = Boolean(viec || hinh);
 
   // Loại việc lọc ở đây, không lọc trong RPC, để ô nào cũng đếm được số tin đang có.
@@ -78,12 +84,17 @@ export default async function JobsPage({ searchParams }: {
       ) : jobs.length === 0 ? (
         <Empty>{filtering ? 'Không có tin nào khớp bộ lọc. Thử bỏ lọc xem sao.' : 'Hiện chưa có tin tuyển dụng nào. Bạn quay lại sau nhé.'}</Empty>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
-          {jobs.map((j) => (
-            <JobCard key={j.id} job={j} href={`/jobs/${j.id}`}
-              tab={j.my_application ? <Badge tone="green">Bạn đã ứng tuyển</Badge> : undefined} />
-          ))}
-        </div>
+        <>
+          <ViewSwitch base="/jobs" view={view} options={JOB_VIEWS} params={{ viec, hinh }} />
+          {view !== 'khung' ? (
+            <ItemView view={view} heads={JOB_HEADS} columns={JOB_COLUMNS.filter((c) => jobs.some((j) => j.job_type === c.key))}
+              items={jobs.map((j) => jobItem(j, { href: `/jobs/${j.id}`, badges: applied(j) }))} />
+          ) : (
+            <div className="grid gap-4 md:grid-cols-2">
+              {jobs.map((j) => <JobCard key={j.id} job={j} href={`/jobs/${j.id}`} tab={applied(j)} />)}
+            </div>
+          )}
+        </>
       )}
     </div>
   );
