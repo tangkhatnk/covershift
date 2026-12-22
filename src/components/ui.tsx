@@ -101,7 +101,7 @@ const SKELETON_TITLE = [
  * - `sub`: số dòng chữ phụ của tiêu đề. `action`: nút chính to. `form`: ô lọc. `filter`: thanh "Bộ lọc" thu gọn, hàng chip ngày và (điện thoại) thanh Danh sách/Bản đồ của /shifts. `map`: bản đồ.
  * - `boxes`: chiều cao (lớp Tailwind) của từng mô-đun; `side`: mô-đun cột phải từ `lg` (xếp dưới cùng trên điện thoại).
  *   `equal`: từ `lg` hai cột bằng nhau thay vì cột phải rộng `20rem` (khớp `/shifts/[id]`); chiều cao riêng cho `lg` viết thêm `lg:h-...` vào lớp của khối.
- * Chỉ nhấp nháy khi người dùng không chọn giảm chuyển động.
+ * Nhấp nháy từng khối chờ, không nhấp nháy dải màu; chỉ khi người dùng không chọn giảm chuyển động.
  */
 export function PageSkeleton({ gap = 4, lead, sub = 1, action = false, form = false, filter = false, map = false, boxes = [], side, equal = false }: {
   gap?: 4 | 6; lead?: 'back' | 'refresh'; sub?: 0 | 1 | 2 | 3; action?: boolean; form?: boolean; filter?: boolean; map?: boolean; boxes?: string[]; side?: string; equal?: boolean;
@@ -114,16 +114,19 @@ export function PageSkeleton({ gap = 4, lead, sub = 1, action = false, form = fa
     </div>
   );
   const left = boxes.map((h, i) => box(h, i));
+  const space = gap === 6 ? 'space-y-6' : 'space-y-4';
   return (
     <div role="status" aria-busy="true" className="min-h-dvh">
       <span className="sr-only">Đang tải…</span>
-      <div aria-hidden="true" className={`${gap === 6 ? 'space-y-6' : 'space-y-4'} motion-safe:animate-pulse`}>
+      <div aria-hidden="true" className={space}>
         <div className={BAND}>
           {lead === 'back' ? <div className="h-12" /> : null}
-          <div className={SKELETON_TITLE[sub]}>
+          <div className={`${SKELETON_TITLE[sub]} motion-safe:animate-pulse`}>
             <div className="h-10 w-2/3 rounded-ui bg-current opacity-20 lg:h-16" />
           </div>
         </div>
+        {/* `!`: thắng hiệu ứng vào trang (`.title-band ~ *`), để khung chờ hiện ngay. */}
+        <div className={`${space} motion-safe:!animate-pulse`}>
         {lead === 'refresh' ? <div className="h-12 rounded-ui bg-white" /> : null}
         {action ? <div className="h-[3.75rem] w-full rounded-ui bg-brand-tint sm:w-56" /> : null}
         {form ? <div className="h-[17rem] rounded-ui border border-rule bg-white lg:h-28" /> : null}
@@ -141,6 +144,7 @@ export function PageSkeleton({ gap = 4, lead, sub = 1, action = false, form = fa
             {box(side, 'side')}
           </div>
         ) : left}
+        </div>
       </div>
     </div>
   );

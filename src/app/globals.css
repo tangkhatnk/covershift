@@ -128,11 +128,12 @@ summary::-webkit-details-marker { display: none; }
 
 /* Chuyển động (chỉ CSS): vào trang và danh sách trượt lên 4px kèm mờ dần, không quá 200ms.
    `backwards` (không phải `both`): xong là bỏ hẳn transform, không để lại lớp chứa mới cho phần tử con cố định/dính.
-   `.page-enter` gắn ở <main> (AppShell, key theo đường dẫn nên chạy lại mỗi lần đổi trang; không gắn ở trang token).
+   `.page-enter` gắn ở <main> (AppShell; không gắn ở trang token). Chỉ phần đứng sau dải tiêu đề vào trang: dải màu nối liền
+   thanh trên nên phải đứng yên, mờ vào sẽ nháy trắng. Chạy khi nội dung thật thay khung chờ, không chạy cho khung chờ.
    `.stagger`: các mục đầu của danh sách vào lần lượt cách nhau 40ms, từ mục thứ 7 trở đi hiện luôn. */
 @keyframes rise { from { opacity: 0; transform: translateY(4px); } }
 @keyframes fade { from { opacity: 0; } }
-.page-enter { animation: rise 200ms var(--ease-out) backwards; }
+.page-enter .title-band ~ * { animation: rise 200ms var(--ease-out) backwards; }
 .stagger > * { animation: rise 200ms var(--ease-out) backwards; }
 .stagger > :nth-child(2) { animation-delay: 40ms; }
 .stagger > :nth-child(3) { animation-delay: 80ms; }
@@ -157,7 +158,7 @@ summary::-webkit-details-marker { display: none; }
   *, *::before, *::after {
     transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity !important;
   }
-  .page-enter, .stagger > *, .page-enter details[open]:not(.maplibregl-ctrl-attrib) > :not(summary), .page-enter .flash-in, .more-pop { animation-name: fade; }
+  .page-enter .title-band ~ *, .stagger > *, .page-enter details[open]:not(.maplibregl-ctrl-attrib) > :not(summary), .page-enter .flash-in, .more-pop { animation-name: fade; }
 }
 
 @media print {
