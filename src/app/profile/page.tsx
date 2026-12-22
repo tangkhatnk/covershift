@@ -128,16 +128,16 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
       </Card>
 
       <Card>
-        <h2 className="text-xl font-bold text-ink">Giờ làm tuần này</h2>
+        <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Giờ làm tuần này</h2>
         {weekHours == null ? (
           <p className="mt-2 text-base text-ink-soft">Chưa tải được số giờ của tuần này. Bạn tải lại trang sau ít phút nhé.</p>
         ) : (
           <>
             <p className="mt-2 text-base text-ink">
-              <span className="tabular font-num text-4xl font-bold leading-tight">{weekHours}/{cap}</span> giờ
+              <span className="tabular font-num text-6xl font-extrabold leading-tight">{weekHours}/{cap}</span> giờ
             </p>
             <div role="progressbar" aria-label="Giờ làm tuần này" aria-valuemin={0} aria-valuemax={cap} aria-valuenow={Math.min(weekHours, cap)}
-              className="mt-2 h-4 overflow-hidden rounded-ui border border-rule-strong bg-chalk">
+              className="mt-2 h-6 overflow-hidden rounded-ui border border-rule-strong bg-chalk">
               <div className="h-full bg-brand" style={{ width: `${Math.min(100, (weekHours / cap) * 100)}%` }} />
             </div>
             <p className="mt-2 text-base text-ink-soft">
@@ -212,22 +212,22 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
       </Card>
 
       <Card>
-        <h2 className="text-xl font-bold text-ink">Lịch sử</h2>
+        <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Lịch sử</h2>
         <dl className="mt-4 grid grid-cols-2 divide-x divide-rule text-center">
           <div className="flex flex-col-reverse px-2">
             <dt className="text-base text-ink-soft">lần hủy sát giờ</dt>
-            <dd className={`tabular font-num text-4xl font-bold ${lateCancels ? 'text-danger' : 'text-ink'}`}>{lateCancels}</dd>
+            <dd className={`tabular font-num text-6xl font-extrabold leading-tight ${lateCancels ? 'text-danger' : 'text-ink'}`}>{lateCancels}</dd>
           </div>
           <div className="flex flex-col-reverse px-2">
             <dt className="text-base text-ink-soft">lần không đến</dt>
-            <dd className={`tabular font-num text-4xl font-bold ${noShows ? 'text-danger' : 'text-ink'}`}>{noShows}</dd>
+            <dd className={`tabular font-num text-6xl font-extrabold leading-tight ${noShows ? 'text-danger' : 'text-ink'}`}>{noShows}</dd>
           </div>
         </dl>
         <p className="mt-4 text-base text-ink-soft">Hủy khi còn dưới 2 tiếng trước ca được tính là hủy sát giờ.</p>
       </Card>
 
       <Card>
-        <h2 id="thong-tin" className="text-xl font-bold text-ink">Thông tin của tôi</h2>
+        <h2 id="thong-tin" className="font-display text-2xl font-extrabold leading-tight text-ink">Thông tin của tôi</h2>
         <dl className="mt-2 space-y-2 text-base">
           <div className="flex gap-2"><dt className="text-ink-soft">Họ tên:</dt><dd className="font-semibold">{profile.full_name}</dd></div>
           <div className="flex gap-2"><dt className="text-ink-soft">Ngày sinh:</dt><dd className="font-semibold">{fmtPlainDate(wp.date_of_birth)}</dd></div>

@@ -1,14 +1,14 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ChevronLeft, Flag } from 'lucide-react';
+import { Flag } from 'lucide-react';
 import { cancelClaim, claimShift, createReport, submitPayment } from '@/app/actions';
 import { ActionForm, ShareButton, SubmitButton } from '@/components/client';
 import { ShiftMap } from '@/components/map';
-import { Alert, Badge, Card, DayRuler, DemoPhoneNote, PageTitle, SlotStrip, StateBadge, Stars, Tel, inputCls } from '@/components/ui';
+import { Alert, Badge, Card, DayRuler, DemoPhoneNote, PageTitle, ShiftSlab, SlotStrip, StateBadge, Stars, Tel, inputCls } from '@/components/ui';
 import { requireRole } from '@/lib/auth';
 import { AREA_LABEL, FACILITY_TYPE_LABEL, JOB_LABEL, PAYMENT_LABEL, type PaymentAnswer } from '@/lib/constants';
 import { friendlyError } from '@/lib/errors';
-import { ageOn, fmtDateRel, fmtMoney, fmtTime, hoursBetween, shiftState, vnDateInput } from '@/lib/format';
+import { ageOn, fmtDateRel, fmtTime, hoursBetween, shiftState, vnDateInput } from '@/lib/format';
 import type { Contacts, ShiftDetail } from '@/lib/types';
 
 export const metadata = { title: 'Chi tiết ca' };
@@ -104,7 +104,7 @@ export default async function ShiftDetailPage({ params }: { params: Promise<{ id
   const placeRight = hasSide && !swap;
   const place = (
     <Card className="max-lg:order-1">
-      <h2 className="text-xl font-bold text-ink">Nơi làm</h2>
+      <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Nơi làm</h2>
       <p className="mt-2 text-base text-ink-soft">{FACILITY_TYPE_LABEL[s.facility_type]}</p>
       <p className="break-words text-base text-ink">{s.address}</p>
       <div className="flex flex-wrap gap-x-6">
@@ -126,7 +126,7 @@ export default async function ShiftDetailPage({ params }: { params: Promise<{ id
   const shareLeft = showActive;
   const share = (
     <Card className="max-lg:order-3">
-      <h2 className="text-xl font-bold text-ink">Chia sẻ ca</h2>
+      <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Chia sẻ ca</h2>
       <p className="mb-4 mt-2 text-base text-ink-soft">Ai mở link cũng xem được ca này, không cần đăng nhập.</p>
       <ShareButton path={`/s/${s.id}`} title={`${JOB_LABEL[s.job_type]} tại ${s.facility_name}`} />
     </Card>
@@ -134,11 +134,7 @@ export default async function ShiftDetailPage({ params }: { params: Promise<{ id
 
   return (
     <div className="space-y-4">
-      <Link href="/shifts" className="inline-flex min-h-[3rem] items-center gap-2 rounded-ui font-semibold text-brand underline underline-offset-4">
-        <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-        Tất cả ca
-      </Link>
-      <PageTitle sub={`${s.facility_name} · ${AREA_LABEL[s.area]}`}>{JOB_LABEL[s.job_type]}</PageTitle>
+      <PageTitle back={{ href: '/shifts', label: 'Tất cả ca' }} sub={`${s.facility_name} · ${AREA_LABEL[s.area]}`}>{JOB_LABEL[s.job_type]}</PageTitle>
 
       {s.status === 'cancelled' ? <Alert tone="red">Ca này đã bị hủy. Bạn không cần đến.</Alert> : null}
 
@@ -147,13 +143,11 @@ export default async function ShiftDetailPage({ params }: { params: Promise<{ id
           Từ lg: hai cột bằng nhau. Cột phải (việc cần làm, nơi làm, chia sẻ ca) trải hai hàng; cột trái (giờ-lương, chỗ trống, mô tả, lưu ý) ở hàng 1 và 2.
           Hàng 2 là `1fr` để phần cao dư của cột phải dồn xuống đó, không tạo khoảng hở dưới thẻ giờ-lương. Không dính (sticky): cột phải đủ cao để cắt mất. */}
       <div className={`grid grid-cols-[minmax(0,1fr)] gap-4 lg:items-start ${hasSide ? 'lg:grid-cols-2 lg:grid-rows-[auto_1fr]' : ''}`}>
-        <Card tab={claimBadges}>
-          <p className="text-base text-ink-soft">{fmtDateRel(s.starts_at, now)} · {hoursBetween(s.starts_at, s.ends_at)} giờ</p>
-          <p className="tabular font-num text-5xl font-bold leading-tight text-ink">
-            {fmtTime(s.starts_at)}–{fmtTime(s.ends_at)}
-          </p>
-          <div className="my-2"><DayRuler starts={s.starts_at} ends={s.ends_at} /></div>
-          <p className="text-lg font-semibold text-brand">{fmtMoney(s.hourly_wage)}/giờ</p>
+        <Card head={
+          <ShiftSlab tone={s.urgent && upcoming ? 'urgent' : state} top={claimBadges} starts={s.starts_at} ends={s.ends_at} wage={s.hourly_wage}
+            date={<>{fmtDateRel(s.starts_at, now)} · {hoursBetween(s.starts_at, s.ends_at)} giờ</>} />
+        }>
+          <DayRuler starts={s.starts_at} ends={s.ends_at} />
         </Card>
 
         {hasSide ? (
@@ -188,7 +182,7 @@ export default async function ShiftDetailPage({ params }: { params: Promise<{ id
             {/* Đã nhận ca */}
             {showActive ? (
               <Card>
-                <h2 className="text-xl font-bold text-ink">
+                <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">
                   {claim.role === 'primary' ? 'Bạn là người chính của ca này' : 'Bạn là người dự phòng'}
                 </h2>
                 {claim.role === 'backup' && upcoming ? (
@@ -231,7 +225,7 @@ export default async function ShiftDetailPage({ params }: { params: Promise<{ id
             {/* Hỏi tiền công */}
             {askPayment ? (
               <Card>
-                <h2 className="text-xl font-bold text-ink">Bạn đã được trả đủ tiền công chưa?</h2>
+                <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Bạn đã được trả đủ tiền công chưa?</h2>
                 {s.my_payment ? (
                   <p className="mt-2 text-lg">
                     Bạn đã trả lời:{' '}
@@ -255,7 +249,7 @@ export default async function ShiftDetailPage({ params }: { params: Promise<{ id
             {/* Kết quả chủ quán xác nhận */}
             {s.my_result ? (
               <Card>
-                <h2 className="text-xl font-bold text-ink">Quán đã xác nhận</h2>
+                <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Quán đã xác nhận</h2>
                 <div className="mt-2 flex flex-wrap items-center gap-2">
                   <Badge tone={s.my_result.attended ? 'green' : 'red'}>{s.my_result.attended ? 'Đã làm' : 'Không đến'}</Badge>
                   {s.my_result.attended && s.my_result.on_time != null ? (
@@ -286,7 +280,7 @@ export default async function ShiftDetailPage({ params }: { params: Promise<{ id
 
           {s.description ? (
             <Card>
-              <h2 className="text-xl font-bold text-ink">Mô tả công việc</h2>
+              <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Mô tả công việc</h2>
               <p className="mt-2 whitespace-pre-line break-words text-base text-ink">{s.description}</p>
             </Card>
           ) : null}

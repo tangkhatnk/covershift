@@ -12,7 +12,7 @@ function Group({ title, jobs }: { title: string; jobs: EmployerJobPost[] }) {
   if (!jobs.length) return null;
   return (
     <section className="space-y-4">
-      <h2 className="text-xl font-bold text-ink">{title} <span className="font-normal text-ink-soft">({jobs.length})</span></h2>
+      <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">{title} <span className="font-normal text-ink-soft">({jobs.length})</span></h2>
       <div className="stagger grid gap-4 md:grid-cols-2">
         {jobs.map((j) => (
           <JobCard key={j.id} job={j} href={`/employer/jobs/${j.id}`}

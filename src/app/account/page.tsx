@@ -63,7 +63,7 @@ export default async function AccountPage() {
 
       {facility ? (
         <Card>
-          <h2 className="text-xl font-bold text-ink">Cơ sở của tôi</h2>
+          <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Cơ sở của tôi</h2>
           <p className="mt-2 text-lg font-semibold">{facility.name}</p>
           <p className="text-base text-ink">{facility.address}</p>
           <p className="mt-2 flex flex-wrap gap-2">
@@ -90,7 +90,7 @@ export default async function AccountPage() {
 
       {profile && profile.role !== 'admin' ? (
         <Card className="!border-danger">
-          <h2 className="text-xl font-bold text-danger">Xóa tài khoản</h2>
+          <h2 className="font-display text-2xl font-extrabold leading-tight text-danger">Xóa tài khoản</h2>
           <ul className="mt-2 list-disc space-y-2 pl-6 text-base text-ink">
             <li>Xóa <b>vĩnh viễn</b> toàn bộ dữ liệu của bạn: hồ sơ, số điện thoại, lịch sử ca, đánh giá.</li>
             <li>Các ca sắp tới của bạn sẽ bị hủy.</li>

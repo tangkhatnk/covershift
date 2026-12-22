@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import { Alert, Card, PageTitle } from '@/components/ui';
+import { Alert, Card, PageTitle, ShiftSlab } from '@/components/ui';
 import { JOB_LABEL } from '@/lib/constants';
-import { fmtDate, fmtDateTime, fmtTime } from '@/lib/format';
+import { fmtDate, fmtDateTime } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
 import type { Confirmation } from '@/lib/types';
 import { ConfirmForm } from './confirm-form';
@@ -54,13 +54,9 @@ export default async function ConfirmPage({ params }: { params: Promise<{ token:
   return (
     <div className="space-y-6">
       <PageTitle sub="Anh/chị chọn cho từng người rồi bấm Gửi xác nhận. Không cần đăng nhập.">Xác nhận sau ca</PageTitle>
-      <Card tab={<span className="text-base font-bold text-ink">{JOB_LABEL[c.job_type]}</span>}>
+      <Card head={<ShiftSlab tone="awaiting_confirm" top={JOB_LABEL[c.job_type]} starts={c.starts_at} ends={c.ends_at} date={fmtDate(c.starts_at)} />}>
         <div className="space-y-2">
           <p className="text-xl font-bold text-ink">{c.facility_name}</p>
-          <p className="text-base text-ink-soft">{fmtDate(c.starts_at)}</p>
-          <p className="tabular font-num text-4xl font-bold leading-tight text-ink">
-            {fmtTime(c.starts_at)}–{fmtTime(c.ends_at)}
-          </p>
           <p className="text-base text-ink-soft">Hạn xác nhận: {fmtDateTime(c.expires_at)}</p>
         </div>
       </Card>

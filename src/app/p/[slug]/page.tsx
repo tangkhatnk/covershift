@@ -14,7 +14,7 @@ function Stat({ label, value, extra }: { label: string; value: string; extra?: R
     <div className="flex flex-col-reverse justify-end rounded-ui border border-rule bg-chalk p-4 text-center print:bg-white">
       <dt className="mt-2 flex min-h-[3rem] items-center justify-center text-base font-semibold leading-snug text-ink-soft">{label}</dt>
       <dd>
-        <span className="tabular font-num block text-4xl font-bold leading-tight text-ink">{value}</span>
+        <span className="tabular font-num block text-6xl font-extrabold leading-tight text-ink">{value}</span>
         {extra ? <span className="block">{extra}</span> : null}
       </dd>
     </div>
@@ -57,7 +57,7 @@ export default async function PublicProfilePage({ params }: { params: Promise<{ 
 
       <article className="overflow-hidden rounded-ui border border-rule bg-white print:border-ink print:bg-white">
         <header className="bg-brand-deep px-4 py-6 text-center text-white print:border-b-2 print:border-ink print:bg-white print:text-ink">
-          <h1 className="break-words text-3xl font-bold leading-tight">{p.name}</h1>
+          <h1 className="break-words font-display text-5xl font-extrabold leading-tight">{p.name}</h1>
           <p className="mt-2 text-base text-brand-tint print:text-ink">Hồ sơ ca làm · {APP_NAME}</p>
         </header>
 
@@ -70,7 +70,7 @@ export default async function PublicProfilePage({ params }: { params: Promise<{ 
           </dl>
 
           <section className="mt-6 break-inside-avoid">
-            <h2 className="text-xl font-bold text-ink">Việc đã làm</h2>
+            <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Việc đã làm</h2>
             {jobTypes.length ? (
               <div className="mt-2 flex flex-wrap gap-2">
                 {jobTypes.map((j) => <Badge key={j} tone="blue">{JOB_LABEL[j] ?? j}</Badge>)}
@@ -82,7 +82,7 @@ export default async function PublicProfilePage({ params }: { params: Promise<{ 
 
           {reviews.length ? (
             <section className="mt-6">
-              <h2 className="break-after-avoid text-xl font-bold text-ink">Các ca đã làm và nhận xét</h2>
+              <h2 className="break-after-avoid font-display text-2xl font-extrabold leading-tight text-ink">Các ca đã làm và nhận xét</h2>
               <ul className="mt-2 divide-y divide-rule">
                 {reviews.map((r, i) => (
                   <li key={i} className="space-y-2 py-4 break-inside-avoid">

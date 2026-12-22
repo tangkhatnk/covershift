@@ -9,8 +9,8 @@ import { PageTitle, btn } from '@/components/ui';
 export function PublicBand({ title, sub, children }: { title: ReactNode; sub?: ReactNode; children?: ReactNode }) {
   return (
     <div className="surface-dark bg-brand-deep text-white">
-      <div className="mx-auto max-w-3xl px-4 pb-6 lg:px-8">
-        <h1 className="break-words font-display text-4xl font-bold leading-tight text-white">{title}</h1>
+      <div className="mx-auto max-w-3xl px-4 pb-8 pt-4 lg:px-8 lg:pb-10 lg:pt-10">
+        <h1 className="break-words font-display text-[2.5rem] font-extrabold leading-[1.15] text-white sm:text-6xl">{title}</h1>
         {sub ? <p className="mt-2 break-words text-lg text-brand-tint">{sub}</p> : null}
         {children}
       </div>

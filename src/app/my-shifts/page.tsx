@@ -23,7 +23,7 @@ function Group({ title, hint, items, extra }: {
   return (
     <section className="space-y-4">
       <div>
-        <h2 className="text-xl font-bold text-ink">{title} ({items.length})</h2>
+        <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">{title} ({items.length})</h2>
         {hint ? <p className="text-base text-ink-soft">{hint}</p> : null}
       </div>
       <ul className="stagger grid gap-4 lg:grid-cols-2">
@@ -113,7 +113,7 @@ export default async function MyShiftsPage() {
             {([['Sắp tới', upcoming.length], ['Chờ quán xác nhận', waiting], ['Cần bạn trả lời', needAnswer.length]] as const).map(([label, n]) => (
               <div key={label} className="flex flex-col-reverse justify-end px-2">
                 <dt className="text-base text-ink-soft">{label}</dt>
-                <dd className="tabular font-num text-4xl font-bold leading-tight text-ink">{n}</dd>
+                <dd className="tabular font-num text-6xl font-extrabold leading-tight text-ink">{n}</dd>
               </div>
             ))}
           </dl>
@@ -139,7 +139,7 @@ export default async function MyShiftsPage() {
       {toReview.length ? (
         <section className="space-y-4">
           <div>
-            <h2 className="text-xl font-bold text-ink">Đánh giá quán ({toReview.length})</h2>
+            <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Đánh giá quán ({toReview.length})</h2>
             <p className="text-base text-ink-soft">Quán đã xác nhận bạn làm ca này. Mỗi ca đánh giá một lần.</p>
           </div>
           <ul className="stagger grid gap-4 lg:grid-cols-2">
@@ -158,7 +158,7 @@ export default async function MyShiftsPage() {
           <Group title="Sắp tới" items={upcoming} />
         ) : (
           <section className="space-y-4">
-            <h2 className="text-xl font-bold text-ink">Sắp tới (0)</h2>
+            <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Sắp tới (0)</h2>
             <Empty>Bạn chưa có ca nào sắp tới.</Empty>
             <Link href="/shifts" className={`${btn('primary', false)} w-full sm:w-auto`}>Tìm ca</Link>
           </section>
