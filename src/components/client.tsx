@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useActionState, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { startTransition, useActionState, useEffect, useLayoutEffect, useOptimistic, useReducer, useRef, useState, type ReactNode } from 'react';
 import { useFormStatus } from 'react-dom';
 import {
   Bell, Briefcase, Building2, CalendarCheck, ChartColumn, ChartGantt, Check, CircleUser, CirclePlus, Columns3, Copy, Ellipsis, Flag, LayoutDashboard, LayoutGrid,
@@ -15,6 +15,20 @@ import { Alert, btn, type BtnVariant, type Tone } from './ui';
 /** Cuộn mượt, trừ khi người dùng chọn giảm chuyển động. */
 const scrollBehavior = (): ScrollBehavior =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+/**
+ * Next 15.5 đôi khi nhận xong dữ liệu mà không vẽ trang mới (React bỏ lỡ tín hiệu của transition đang chờ), nút quay mãi.
+ * Một lần cập nhật state thường làm React thử lại, nên trong lúc chờ thì nhắc mỗi nửa giây.
+ * shortcut: chỉ che lỗi cho nơi gọi hook này, bỏ khi bản Next mới đã sửa.
+ */
+export function useRetryWhile(pending: boolean) {
+  const [, retry] = useReducer((n: number) => n + 1, 0);
+  useEffect(() => {
+    if (!pending) return;
+    const t = setInterval(retry, 500);
+    return () => clearInterval(t);
+  }, [pending]);
+}
 
 type Action = (prev: ActionState, formData: FormData) => Promise<ActionState>;
 
@@ -489,21 +503,26 @@ const VIEW_ICON: Record<View, LucideIcon> = { khung: LayoutGrid, dong: Rows3, co
 
 /**
  * Chọn kiểu xem danh sách. Link thật (`?xem=`), server dựng lại trang; bấm thì nhớ thêm vào cookie để lần sau mở trang vẫn giữ.
+ * Nút vừa bấm sáng ngay và quay vòng chờ tới khi server trả danh sách (`useOptimistic`); mất kết nối thì Next tự tải lại cả trang.
  * `params`: tham số đang có cần giữ (bộ lọc, tìm kiếm). Bảng chỉ mời từ `xl` vì cần bề ngang; dưới đó nó hiện như Dòng nên nút Dòng sáng.
  */
 export function ViewSwitch({ base, view, options, params = {} }: { base: string; view: View; options: readonly View[]; params?: Record<string, string> }) {
+  const [shown, setShown] = useOptimistic(view);
+  useRetryWhile(shown !== view);
   return (
     <nav aria-label="Kiểu xem" className="flex w-full gap-1 rounded-ui border border-rule bg-white p-1 sm:w-fit">
       {options.map((v) => {
-        const Icon = VIEW_ICON[v];
-        const on = v === view;
-        const tone = on ? 'bg-brand text-white' : v === 'dong' && view === 'bang' ? 'max-xl:bg-brand max-xl:text-white xl:text-ink xl:hover:bg-brand-tint' : 'text-ink hover:bg-brand-tint';
+        const on = v === shown;
+        const loading = on && shown !== view;
+        const Icon = loading ? LoaderCircle : VIEW_ICON[v];
+        const tone = on ? 'bg-brand text-white' : v === 'dong' && shown === 'bang' ? 'max-xl:bg-brand max-xl:text-white xl:text-ink xl:hover:bg-brand-tint' : 'text-ink hover:bg-brand-tint';
         return (
           <Link key={v} href={`${base}?${new URLSearchParams([...Object.entries(params).filter(([, x]) => x), ['xem', v]])}`} scroll={false}
-            aria-current={on ? 'true' : undefined}
+            aria-current={v === view ? 'true' : undefined}
+            onNavigate={() => startTransition(() => setShown(v))}
             onClick={() => { document.cookie = `${viewCookie(base)}=${v}; path=/; max-age=31536000; samesite=lax`; }}
             className={`min-h-[3rem] flex-1 flex-col items-center justify-center gap-1 whitespace-nowrap rounded-ui px-2 text-sm font-semibold sm:flex-row sm:gap-2 sm:px-4 sm:text-base ${v === 'bang' ? 'hidden xl:flex' : 'flex'} ${tone}`}>
-            <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <Icon className={`h-5 w-5 shrink-0 ${loading ? 'motion-safe:animate-spin' : ''}`} aria-hidden="true" />
             {VIEW_LABEL[v]}
           </Link>
         );
