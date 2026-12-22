@@ -170,7 +170,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
       <DayStory />
 
-      <section className="overflow-x-clip py-16 lg:py-24">
+      <section className="py-16 lg:py-24">
         <div className="mx-auto max-w-6xl space-y-8 px-4 lg:px-8">
           <div className="space-y-4">
             <h2 className={h2}>Tìm ca gần nhà</h2>
@@ -180,8 +180,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
             <ul className="space-y-4">
               {shifts.map((x) => <li key={x.id}><ShiftCard shift={x} now={now} /></li>)}
             </ul>
-            {/* Từ lg bản đồ chạy tới mép phải màn hình (trừ một lề). */}
-            <div className="min-w-0 lg:mr-[min(0px,calc((72rem-100vw)/2))]">
+            <div className="min-w-0">
               <ShiftMap points={pins} className="h-96 lg:h-[41rem]" caption="Bản đồ minh họa, dữ liệu mẫu" />
             </div>
           </div>
@@ -213,16 +212,17 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         </div>
       </section>
 
+      {/* Mỗi nửa rộng tối đa 32rem: nửa khung max-w-6xl trừ lề hai bên, để mép ngoài thẳng với các phần trên. */}
       <section aria-label="Bắt đầu" className="grid lg:grid-cols-2">
         <div className="surface-dark flex flex-col gap-6 bg-brand px-4 py-12 text-white lg:items-end lg:px-8 lg:py-24">
-          <div className="flex w-full flex-1 flex-col gap-6 lg:max-w-[34rem]">
+          <div className="flex w-full flex-1 flex-col gap-6 lg:max-w-[32rem]">
             <h2 className="poster-h font-display font-bold">Bạn muốn đi làm</h2>
             <p className="flex-1 text-lg">Có phục vụ, pha chế, thu ngân, dọn phòng, lễ tân, phụ bếp nhẹ và hỗ trợ sự kiện. Quán xác nhận ca nào thì ca đó vào hồ sơ của bạn. Hồ sơ để riêng, bạn bật chia sẻ thì người khác mới xem được.</p>
             <Link href="/login" className={`${btn('primary')} !bg-white !text-brand sm:max-w-sm`}>Thử vai người làm</Link>
           </div>
         </div>
         <div className="flex flex-col gap-6 bg-accent px-4 py-12 text-ink lg:px-8 lg:py-24">
-          <div className="flex w-full flex-1 flex-col gap-6 lg:max-w-[34rem]">
+          <div className="flex w-full flex-1 flex-col gap-6 lg:max-w-[32rem]">
             <h2 className="poster-h font-display font-bold">Quán cần người</h2>
             <p className="flex-1 text-lg">Anh/chị điền mấy ô là đăng được ca. Ai nhận ca cũng đã được nhóm vận hành duyệt trước. Xong ca, anh/chị có 72 giờ để bấm link xác nhận.</p>
             <Link href="/login" className={`${btn('primary')} !bg-ink sm:max-w-sm`}>Thử vai chủ quán</Link>
