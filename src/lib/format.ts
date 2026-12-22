@@ -117,7 +117,7 @@ export function notificationText(n: Pick<AppNotification, 'kind' | 'payload'>): 
   const place = facility_name ?? 'quán';
   switch (n.kind) {
     case 'shift_promoted':
-      return { title: 'Bạn đã lên làm người chính', body: `Bạn sẽ đi làm ca ${job} tại ${place}. Mở ca để xem giờ làm nhé.` };
+      return { title: 'Bạn đã lên làm người chính', body: `Bạn chuyển từ dự phòng lên làm chính ở ca ${job} tại ${place}.` };
     case 'shift_cancelled':
       return { title: 'Ca đã bị hủy', body: `Ca ${job} tại ${place} đã bị hủy, bạn không cần đến nữa.` };
     case 'application_new':
@@ -130,7 +130,7 @@ export function notificationText(n: Pick<AppNotification, 'kind' | 'payload'>): 
     case 'profile_reviewed':
       return status === 'approved'
         ? { title: 'Hồ sơ đã được duyệt', body: 'Nhóm vận hành đã duyệt hồ sơ của bạn. Bạn nhận ca được rồi.' }
-        : { title: 'Hồ sơ chưa được duyệt', body: 'Bạn mở trang Hồ sơ để xem nhóm vận hành ghi gì nhé.' };
+        : { title: 'Hồ sơ chưa được duyệt', body: 'Bạn mở trang Hồ sơ để xem chi tiết nhé.' };
     case 'parental_consent_submitted':
       return { title: 'Phụ huynh đã gửi phiếu', body: 'Nhóm vận hành sẽ xem phiếu rồi duyệt hồ sơ của bạn.' };
   }

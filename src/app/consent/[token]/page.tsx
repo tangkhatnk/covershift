@@ -69,7 +69,7 @@ export default async function ParentalConsentPage({ params }: { params: Promise<
           <li>{DISCLAIMER}</li>
           <li>Con chỉ nhận được ca <b>trong khung 06:00–22:00</b>, tối đa <b>8 giờ một ca</b> và <b>40 giờ một tuần</b>.</li>
           <li>Chỉ có 7 loại việc nhẹ: {jobs}. Không có việc liên quan đến: {PROHIBITED_TEXT}.</li>
-          <li>Nhóm vận hành đã đến tận nơi xác minh từng quán.</li>
+          <li>Quán nào đăng được ca cũng đã được nhóm vận hành đến tận nơi xác minh.</li>
           <li><b>{NO_FEE}</b> Quán cũng không được bắt đặt cọc hay giữ giấy tờ.</li>
           <li>Chỉ nhóm vận hành thấy số điện thoại của anh/chị, để liên hệ khi cần.</li>
         </ul>
