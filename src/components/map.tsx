@@ -7,10 +7,11 @@ import { useEffect, useRef, useState, useTransition, type KeyboardEvent, type Re
 import { createPortal } from 'react-dom';
 import { RefreshCw } from 'lucide-react';
 import type { AddLayerObject, Map as MapLibreMap, Marker as MapLibreMarker } from 'maplibre-gl';
-import { JOB_LABEL } from '@/lib/constants';
+import { JOB_LABEL, type View } from '@/lib/constants';
 import { fmtTime } from '@/lib/format';
 import type { Shift } from '@/lib/types';
 import { Alert, Badge, btn, Field, ShiftCard, inputCls } from './ui';
+import { ItemView, SHIFT_HEADS, shiftItem } from './views';
 
 // Bản đồ: MapLibre (nạp động, chỉ trang có bản đồ mới tải) + nền OpenFreeMap. Không lưu hay gửi vị trí người dùng đi đâu.
 // Tile và chữ bản đồ tải từ tiles.openfreemap.org (kết nối ngoài đã được chủ dự án duyệt).
@@ -359,7 +360,7 @@ function toPoint(s: Shift): MapPoint | null {
 }
 
 /** `now` (ms) do server tính một lần: render ở server và hydrate dùng cùng mốc giờ, tránh lệch trạng thái ca (React #418). */
-export function ShiftExplorer({ shifts, now }: { shifts: Shift[]; now: number }) {
+export function ShiftExplorer({ shifts, now, view = 'khung' }: { shifts: Shift[]; now: number; view?: View }) {
   const [sel, setSel] = useState<string | null>(null);
   const [hover, setHover] = useState<string | null>(null);
   const [tab, setTab] = useState<'list' | 'map'>('list');
@@ -383,6 +384,14 @@ export function ShiftExplorer({ shifts, now }: { shifts: Shift[]; now: number })
     if (tab === 'map') tabBar.current?.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
   }, [tab]);
 
+  const mine = (s: Shift) => s.my_role ? (
+    <Badge tone={s.my_role === 'primary' ? 'green' : 'amber'}>
+      Bạn là {s.my_role === 'primary' ? 'người chính' : 'người dự phòng'}
+    </Badge>
+  ) : undefined;
+  // Kiểu gọn: dòng nào đang được trỏ tới thì tìm theo id "ca-…" của dòng đó.
+  const point = (e: { target: EventTarget }) => setHover((e.target as Element).closest('[id^="ca-"]')?.id.slice(3) ?? null);
+
   return (
     <div className="space-y-4">
       {unmapped > 0 ? <p className="text-base text-ink-soft">{unmapped} ca chưa có vị trí trên bản đồ.</p> : null}
@@ -397,6 +406,16 @@ export function ShiftExplorer({ shifts, now }: { shifts: Shift[]; now: number })
         </div>
       ) : null}
       <div className={hasMap ? 'lg:grid lg:grid-cols-2 lg:items-start lg:gap-6' : ''}>
+        {view !== 'khung' ? (
+          <div className={tab === 'map' ? 'hidden lg:block' : ''}
+            onMouseOver={point} onMouseLeave={() => setHover(null)} onFocusCapture={point} onBlurCapture={() => setHover(null)}>
+            <ItemView view={view} heads={SHIFT_HEADS} selected={sel}
+              items={shifts.map((s) => shiftItem(s, {
+                href: `/shifts/${s.id}`, now,
+                badges: <>{s.urgent ? <Badge tone="red">GẤP</Badge> : null}{s.allow_minor ? <Badge tone="green">Hợp với người dưới 18</Badge> : null}{mine(s)}</>,
+              }))} />
+          </div>
+        ) : (
         <ul aria-label="Danh sách ca" className={`space-y-4 ${enter ? 'stagger' : ''} ${tab === 'map' ? 'hidden lg:block' : ''}`}>
           {shifts.map((s) => (
             <li key={s.id} id={`ca-${s.id}`}
@@ -404,15 +423,12 @@ export function ShiftExplorer({ shifts, now }: { shifts: Shift[]; now: number })
               onFocusCapture={() => setHover(s.id)} onBlurCapture={() => setHover(null)}>
               <div className={`rounded-ui ${s.id === sel ? 'ring-2 ring-brand-deep ring-offset-2 ring-offset-chalk' : ''}`}>
                 <ShiftCard shift={s} href={`/shifts/${s.id}`} now={now}
-                  extra={s.my_role ? (
-                    <Badge tone={s.my_role === 'primary' ? 'green' : 'amber'}>
-                      Bạn là {s.my_role === 'primary' ? 'người chính' : 'người dự phòng'}
-                    </Badge>
-                  ) : undefined} />
+                  extra={mine(s)} />
               </div>
             </li>
           ))}
         </ul>
+        )}
         {hasMap ? (
           <div className={`${tab === 'list' ? 'hidden lg:block' : ''} lg:sticky lg:top-8`}>
             <ShiftMap points={points} selectedId={sel} highlightId={hover}

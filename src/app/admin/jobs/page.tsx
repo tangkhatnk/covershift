@@ -1,15 +1,22 @@
 import Link from 'next/link';
 import { adminCloseJobPost } from '@/app/actions';
-import { ActionForm, SubmitButton } from '@/components/client';
+import { ActionForm, SubmitButton, ViewSwitch } from '@/components/client';
 import { Alert, Empty, Field, PageTitle, btn, inputCls } from '@/components/ui';
+import { ItemView, JOB_HEADS, jobItem } from '@/components/views';
 import { requireRole } from '@/lib/auth';
+import { JOB_VIEWS } from '@/lib/constants';
 import { friendlyError } from '@/lib/errors';
+import { getView } from '@/lib/view';
 import type { EmployerJobPost } from '@/lib/types';
-import { JobCard } from '@/app/jobs/_parts';
+import { JobCard, jobClosedBadge } from '@/app/jobs/_parts';
 
 export const metadata = { title: 'Tin tuyển dụng' };
 
-export default async function AdminJobsPage() {
+const COLUMNS = [{ key: 'open', label: 'Đang mở' }, { key: 'closed', label: 'Đã đóng' }];
+
+export default async function AdminJobsPage({ searchParams }: { searchParams: Promise<{ xem?: string | string[]; mo?: string | string[] }> }) {
+  const sp = await searchParams;
+  const view = await getView('/admin/jobs', sp.xem, JOB_VIEWS);
   // Admin: employer_job_posts() trả mọi tin của mọi cơ sở.
   const { supabase } = await requireRole('admin');
   const { data, error } = await supabase.rpc('employer_job_posts');
@@ -17,9 +24,7 @@ export default async function AdminJobsPage() {
   const open = jobs.filter((j) => j.status === 'open');
   const closed = jobs.filter((j) => j.status !== 'open');
 
-  const card = (j: EmployerJobPost) => (
-    <JobCard key={j.id} job={j}
-      extra={
+  const manage = (j: EmployerJobPost) => (
         <div className="space-y-4">
           <p className="text-base text-ink">Chờ xem: <b>{j.applied_count}</b> · Đã chọn: <b>{j.shortlisted_count}</b></p>
           <Link href={`/employer/jobs/${j.id}`} className={`${btn('secondary')}`}>Xem người ứng tuyển</Link>
@@ -33,8 +38,14 @@ export default async function AdminJobsPage() {
             </ActionForm>
           ) : null}
         </div>
-      } />
   );
+  const card = (j: EmployerJobPost) => <JobCard key={j.id} job={j} extra={manage(j)} />;
+  const items = (list: EmployerJobPost[]) => list.map((j) => jobItem(j, {
+    href: `/admin/jobs?xem=dong&mo=${j.id}#ca-${j.id}`, group: j.status, open: sp.mo === j.id, badges: jobClosedBadge(j), detail: manage(j),
+  }));
+  const show = (list: EmployerJobPost[]) => view === 'khung'
+    ? <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{list.map(card)}</div>
+    : <ItemView view={view} heads={JOB_HEADS} items={items(list)} />;
 
   return (
     <div className="space-y-6">
@@ -45,16 +56,18 @@ export default async function AdminJobsPage() {
         <Empty>Chưa có tin tuyển dụng nào.</Empty>
       ) : (
         <>
-          {open.length ? (
+          <ViewSwitch base="/admin/jobs" view={view} options={JOB_VIEWS} />
+          {view === 'cot' ? <ItemView view={view} heads={JOB_HEADS} columns={COLUMNS} items={items(jobs)} /> : null}
+          {open.length && view !== 'cot' ? (
             <section className="space-y-4">
               <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Đang mở <span className="font-normal text-ink-soft">({open.length})</span></h2>
-              <div className="stagger grid gap-4 md:grid-cols-2 xl:grid-cols-3">{open.map(card)}</div>
+              {show(open)}
             </section>
           ) : null}
-          {closed.length ? (
+          {closed.length && view !== 'cot' ? (
             <section className="space-y-4">
               <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Đã đóng <span className="font-normal text-ink-soft">({closed.length})</span></h2>
-              <div className="stagger grid gap-4 md:grid-cols-2 xl:grid-cols-3">{closed.map(card)}</div>
+              {show(closed)}
             </section>
           ) : null}
         </>

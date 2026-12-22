@@ -187,6 +187,7 @@ Chỉ xem và mở; không bấm Ứng tuyển, Đánh dấu đã đọc hay g�
 
 ### B10. Kiểm tra giao diện
 
+- Kiểu xem: ở Điều phối, Ca của tôi, Ca của quán, Tìm ca, Việc làm và các trang duyệt, bấm lần lượt từng kiểu. Mở lại trang thì vẫn giữ kiểu vừa chọn. Ở Điều phối kiểu Bảng, bấm một ca → sang Dòng, ca đó đang mở, có "Người chính báo bận" và "Sao chép tin nhắn nhắc ca". Dưới 1280px không có nút Bảng.
 - Bề rộng 360px: không có thanh cuộn ngang ở mọi trang; nút cao ≥ 48px; chữ ≥ 18px. Lặp lại ở 390px, 414px, 1024px (đổi giữa thanh dưới và rail trái), 1280px và 1440px.
 - Link nằm trong đoạn văn (vd. "Xem trước" ở `/profile`) là chữ gạch chân liền dòng, không làm dòng cao bất thường; link đứng riêng và nút vẫn cao ≥ 48px.
 - Chân trang có nút "Đổi sang màu Biển & Nắng": bấm thì cả trang đổi sang xanh biển/vàng nắng ngay, nhãn thành "Đổi sang màu Thời khóa biểu"; tải lại trang vẫn giữ màu đã chọn (cookie `theme`), không nháy màu cũ; bấm lại thì về mặc định.

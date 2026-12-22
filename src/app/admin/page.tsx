@@ -1,13 +1,15 @@
 import Link from 'next/link';
 import { primaryBusy } from '@/app/actions';
-import { ActionForm, CopyButton, Flash, SubmitButton } from '@/components/client';
+import { ActionForm, CopyButton, Flash, SubmitButton, ViewSwitch } from '@/components/client';
 import { PixelAvatar } from '@/components/pixel';
 import { LiveRefresh, ShiftMap, type MapPoint } from '@/components/map';
 import { Alert, Badge, Card, DemoPhoneNote, Disclosure, Empty, Field, PageTitle, ShiftSlab, StateBadge, Tel, inputCls } from '@/components/ui';
+import { ItemView, SHIFT_HEADS, shiftItem } from '@/components/views';
 import { requireRole } from '@/lib/auth';
-import { JOB_LABEL, SITE_URL } from '@/lib/constants';
+import { JOB_LABEL, SHIFT_VIEWS, SITE_URL } from '@/lib/constants';
 import { friendlyError } from '@/lib/errors';
 import { fmtDate, fmtDateTime, fmtRange, fmtTime, shiftState } from '@/lib/format';
+import { getView } from '@/lib/view';
 import type { DispatchBoard, DispatchShift, PendingConfirmation } from '@/lib/types';
 
 export const metadata = { title: 'Điều phối' };
@@ -35,29 +37,12 @@ function ownerText(s: PendingConfirmation) {
   );
 }
 
-function UpcomingCard({ s, now }: { s: DispatchShift; now: number }) {
-  const state = shiftState(s, now);
+/** Phần thân của ca sắp tới: dùng trong thẻ (Khung) và khi bung một dòng ở các kiểu xem gọn. */
+function UpcomingBody({ s, now }: { s: DispatchShift; now: number }) {
   const primaries = s.claims.filter((c) => c.role === 'primary');
   const backups = s.claims.filter((c) => c.role === 'backup');
-  const missing = s.headcount - primaries.length;
   const notEnded = new Date(s.ends_at).getTime() > now;
   return (
-    <Card
-      head={
-        <ShiftSlab
-          tone={missing > 0 ? 'urgent' : state}
-          starts={s.starts_at} ends={s.ends_at} date={fmtDate(s.starts_at)}
-          top={
-            <>
-              <span>{JOB_LABEL[s.job_type]}</span>
-              <StateBadge state={state} />
-              {s.urgent ? <Badge tone="red">GẤP</Badge> : null}
-              {missing > 0 ? <Badge tone="red">Thiếu {missing} người chính</Badge> : null}
-            </>
-          }
-        />
-      }
-    >
       <div className="space-y-4">
         <div>
           <p className="text-lg font-semibold text-ink">{s.facility_name}</p>
@@ -124,27 +109,40 @@ function UpcomingCard({ s, now }: { s: DispatchShift; now: number }) {
           <Link href={`/employer/shifts/${s.id}`} className={linkCls}>Xem chi tiết ca</Link>
         </div>
       </div>
-    </Card>
   );
 }
 
-function PendingCard({ s }: { s: PendingConfirmation }) {
+const missingOf = (s: DispatchShift) => s.headcount - s.claims.filter((c) => c.role === 'primary').length;
+
+function UpcomingBadges({ s, now }: { s: DispatchShift; now: number }) {
+  const missing = missingOf(s);
+  return (
+    <>
+      <StateBadge state={shiftState(s, now)} />
+      {s.urgent ? <Badge tone="red">GẤP</Badge> : null}
+      {missing > 0 ? <Badge tone="red">Thiếu {missing} người chính</Badge> : null}
+    </>
+  );
+}
+
+function UpcomingCard({ s, now }: { s: DispatchShift; now: number }) {
   return (
     <Card
       head={
         <ShiftSlab
-          tone={s.expired ? 'expired' : 'awaiting_confirm'}
+          tone={missingOf(s) > 0 ? 'urgent' : shiftState(s, now)}
           starts={s.starts_at} ends={s.ends_at} date={fmtDate(s.starts_at)}
-          top={
-            <>
-              <span>{JOB_LABEL[s.job_type]}</span>
-              {s.expired ? <Badge tone="red">Quá hạn 72 giờ</Badge> : <Badge tone="amber">Chờ xác nhận</Badge>}
-              {s.primary_count === 0 ? <Badge tone="gray">Không có người nhận</Badge> : null}
-            </>
-          }
+          top={<><span>{JOB_LABEL[s.job_type]}</span><UpcomingBadges s={s} now={now} /></>}
         />
       }
     >
+      <UpcomingBody s={s} now={now} />
+    </Card>
+  );
+}
+
+function PendingBody({ s }: { s: PendingConfirmation }) {
+  return (
       <div className="space-y-4">
         <div>
           <p className="text-lg font-semibold text-ink">{s.facility_name}</p>
@@ -159,13 +157,46 @@ function PendingCard({ s }: { s: PendingConfirmation }) {
           <Link href={`/employer/shifts/${s.id}`} className={linkCls}>Xem chi tiết ca</Link>
         </div>
       </div>
+  );
+}
+
+function PendingBadges({ s }: { s: PendingConfirmation }) {
+  return (
+    <>
+      {s.expired ? <Badge tone="red">Quá hạn 72 giờ</Badge> : <Badge tone="amber">Chờ xác nhận</Badge>}
+      {s.primary_count === 0 ? <Badge tone="gray">Không có người nhận</Badge> : null}
+    </>
+  );
+}
+
+function PendingCard({ s }: { s: PendingConfirmation }) {
+  return (
+    <Card
+      head={
+        <ShiftSlab
+          tone={s.expired ? 'expired' : 'awaiting_confirm'}
+          starts={s.starts_at} ends={s.ends_at} date={fmtDate(s.starts_at)}
+          top={<><span>{JOB_LABEL[s.job_type]}</span><PendingBadges s={s} /></>}
+        />
+      }
+    >
+      <PendingBody s={s} />
     </Card>
   );
 }
 
-export default async function DispatchPage({ searchParams }: { searchParams: Promise<{ 'bao-ban'?: string }> }) {
+const COLUMNS = [
+  { key: 'thieu', label: 'Thiếu người' },
+  { key: 'du', label: 'Đủ người' },
+  { key: 'dang-lam', label: 'Đang diễn ra' },
+  { key: 'cho', label: 'Chờ xác nhận' },
+];
+
+export default async function DispatchPage({ searchParams }: { searchParams: Promise<{ 'bao-ban'?: string; xem?: string | string[]; mo?: string | string[] }> }) {
   const { supabase } = await requireRole('admin');
-  const busyResult = (await searchParams)['bao-ban'];
+  const sp = await searchParams;
+  const busyResult = sp['bao-ban'];
+  const view = await getView('/admin', sp.xem, SHIFT_VIEWS);
   const { data, error } = await supabase.rpc('admin_dispatch_board');
   if (error) {
     return (
@@ -184,7 +215,17 @@ export default async function DispatchPage({ searchParams }: { searchParams: Pro
     label: `${s.facility_name}, ${fmtRange(s.starts_at, s.ends_at)}`, href: `/employer/shifts/${s.id}`,
     tone: s.claims.filter((c) => c.role === 'primary').length >= s.headcount ? 'full' as const : s.urgent ? 'urgent' as const : 'open' as const,
   }]);
-  const short = upcoming.filter((s) => s.claims.filter((c) => c.role === 'primary').length < s.headcount).length;
+  const short = upcoming.filter((s) => missingOf(s) > 0).length;
+  // Từ Bảng bấm một ca thì sang kiểu Dòng với đúng ca đó đang mở (`mo`), vì "báo bận" và tin nhắn nhắc chỉ có ở trang này.
+  const openHref = (id: string) => `/admin?xem=dong&mo=${id}#ca-${id}`;
+  const upcomingItems = upcoming.map((s) => shiftItem(s, {
+    href: openHref(s.id), now, short: missingOf(s) > 0, open: sp.mo === s.id,
+    group: missingOf(s) > 0 ? 'thieu' : shiftState(s, now) === 'in_progress' ? 'dang-lam' : 'du',
+    badges: <UpcomingBadges s={s} now={now} />, detail: <UpcomingBody s={s} now={now} />,
+  }));
+  const pendingItems = pending.map((s) => shiftItem(s, {
+    href: openHref(s.id), now, open: sp.mo === s.id, group: 'cho', badges: <PendingBadges s={s} />, detail: <PendingBody s={s} />,
+  }));
 
   return (
     <div className="space-y-6">
@@ -208,27 +249,36 @@ export default async function DispatchPage({ searchParams }: { searchParams: Pro
         <ShiftMap points={points} className="h-72 lg:h-96" caption="Ca trong 24 giờ tới. Chạm vào ghim để mở ca." />
       ) : null}
 
-      {/* Hai cột từ 1024px: ca sắp diễn ra (việc gấp) bên trái, ca chờ xác nhận bên phải. */}
-      <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
+      <ViewSwitch base="/admin" view={view} options={SHIFT_VIEWS} />
+
+      {view === 'cot' ? (
+        <>
+          {short > 0 ? <Alert tone="red">Có {short} ca đang thiếu người chính.</Alert> : null}
+          <ItemView view={view} items={[...upcomingItems, ...pendingItems]} heads={SHIFT_HEADS} columns={COLUMNS} />
+        </>
+      ) : (
+      // Khung: hai cột từ 1024px, ca sắp diễn ra (việc gấp) bên trái, ca chờ xác nhận bên phải. Kiểu gọn cần bề ngang nên xếp dọc.
+      <div className={`grid gap-8 ${view === 'khung' ? 'lg:grid-cols-2 lg:items-start' : ''}`}>
         <section className="space-y-4">
           <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Ca trong 24 giờ tới ({upcoming.length})</h2>
           {short > 0 ? <Alert tone="red">Có {short} ca đang thiếu người chính.</Alert> : null}
           {upcoming.length === 0 ? (
             <Empty>Không có ca nào trong 24 giờ tới.</Empty>
-          ) : (
+          ) : view === 'khung' ? (
             upcoming.map((s) => <UpcomingCard key={s.id} s={s} now={now} />)
-          )}
+          ) : <ItemView view={view} items={upcomingItems} heads={SHIFT_HEADS} />}
         </section>
 
         <section className="space-y-4">
           <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Ca chờ chủ quán xác nhận ({pending.length})</h2>
           {pending.length === 0 ? (
             <Empty>Không có ca nào đang chờ xác nhận.</Empty>
-          ) : (
+          ) : view === 'khung' ? (
             pending.map((s) => <PendingCard key={s.id} s={s} />)
-          )}
+          ) : <ItemView view={view} items={pendingItems} heads={SHIFT_HEADS} />}
         </section>
       </div>
+      )}
     </div>
   );
 }

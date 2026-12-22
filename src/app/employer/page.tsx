@@ -1,12 +1,15 @@
 import Link from 'next/link';
 import { CirclePlus, MapPin } from 'lucide-react';
 import { setFacilityLocation } from '@/app/actions';
-import { ActionForm, SubmitButton } from '@/components/client';
+import { ActionForm, SubmitButton, ViewSwitch } from '@/components/client';
 import { LocationPicker } from '@/components/map';
 import { Alert, Disclosure, Empty, PageTitle, ShiftCard, btn } from '@/components/ui';
+import { ItemView, SHIFT_HEADS, shiftItem } from '@/components/views';
 import { requireRole } from '@/lib/auth';
+import { SHIFT_VIEWS, type View } from '@/lib/constants';
 import { friendlyError } from '@/lib/errors';
 import { hoursBetween, shiftState, type ShiftState } from '@/lib/format';
+import { getView } from '@/lib/view';
 import type { Shift } from '@/lib/types';
 
 export const metadata = { title: 'Ca của quán' };
@@ -23,13 +26,24 @@ const FILTERS = {
 type Filter = keyof typeof FILTERS;
 const isFilter = (v: unknown): v is Filter => typeof v === 'string' && Object.hasOwn(FILTERS, v);
 
-function Group({ title, shifts }: { title: string; shifts: Shift[] }) {
+const toItem = (s: Shift) => {
+  const st = shiftState(s);
+  return shiftItem(s, {
+    href: `/employer/shifts/${s.id}`,
+    // Đang diễn ra không có ô lọc riêng: xếp cùng cột với ca đã đủ người.
+    group: st === 'in_progress' ? 'da-du' : (Object.keys(FILTERS) as Filter[]).find((f) => (FILTERS[f].states as readonly ShiftState[]).includes(st)),
+  });
+};
+const COLUMNS = (Object.keys(FILTERS) as Filter[]).map((key) => ({ key, label: key === 'da-du' ? 'Đủ người / đang làm' : FILTERS[key].label }));
+
+function Group({ title, shifts, view }: { title: string; shifts: Shift[]; view: View }) {
   if (!shifts.length) return null;
   return (
     <section className="space-y-4">
       <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">
         {title} <span className="font-normal text-ink-soft">({shifts.length})</span>
       </h2>
+      {view !== 'khung' ? <ItemView view={view} heads={SHIFT_HEADS} items={shifts.map(toItem)} /> : (
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {shifts.map((s) => {
           const st = shiftState(s);
@@ -49,15 +63,20 @@ function Group({ title, shifts }: { title: string; shifts: Shift[] }) {
           );
         })}
       </div>
+      )}
     </section>
   );
 }
 
-export default async function EmployerHomePage({ searchParams }: { searchParams: Promise<{ loc?: string | string[] }> }) {
+export default async function EmployerHomePage({ searchParams }: { searchParams: Promise<{ loc?: string | string[]; xem?: string | string[] }> }) {
   const { supabase, profile } = await requireRole('employer');
-  const rawLoc = (await searchParams).loc;
+  const sp = await searchParams;
+  const rawLoc = sp.loc;
   const loc = Array.isArray(rawLoc) ? rawLoc[0] : rawLoc;
   const filter = isFilter(loc) ? loc : null;
+  const picked = await getView('/employer', sp.xem, SHIFT_VIEWS);
+  // Đã lọc còn một nhóm thì chia cột vô nghĩa: hiện kiểu Dòng.
+  const view = filter && picked === 'cot' ? 'dong' : picked;
   const [{ data: facData, error: facError }, { data: shiftData, error: shiftError }] = await Promise.all([
     supabase.from('facilities').select('id, name, address, verified, status, lat, lng').eq('owner_id', profile.id).maybeSingle(),
     supabase.rpc('employer_shifts'),
@@ -112,7 +131,7 @@ export default async function EmployerHomePage({ searchParams }: { searchParams:
   ) : null;
 
   // Chưa lọc: ca chờ xác nhận là việc cần làm, đứng ngay dưới nút "Đăng ca mới", trước ô tóm tắt.
-  const awaitingFirst = !filter && awaiting.length > 0;
+  const awaitingFirst = !filter && awaiting.length > 0 && view !== 'cot';
 
   return (
     <div className="space-y-6">
@@ -146,7 +165,7 @@ export default async function EmployerHomePage({ searchParams }: { searchParams:
       {awaitingFirst ? (
         <div className="space-y-4">
           <Alert tone="amber">Ca làm xong rồi thì anh/chị bấm vào để xác nhận ai đã làm.</Alert>
-          <Group title="Cần anh/chị xác nhận" shifts={awaiting} />
+          <Group view={view} title="Cần anh/chị xác nhận" shifts={awaiting} />
         </div>
       ) : null}
 
@@ -172,20 +191,28 @@ export default async function EmployerHomePage({ searchParams }: { searchParams:
         </section>
       ) : null}
 
+      {shifts.length > 0 ? <ViewSwitch base="/employer" view={view} options={filter ? SHIFT_VIEWS.filter((v) => v !== 'cot') : SHIFT_VIEWS} params={{ loc: filter ?? '' }} /> : null}
+
       {filter ? (
         <>
           <div className="flex flex-wrap items-center gap-4">
             <p className="text-base text-ink">Đang lọc: <b>{FILTERS[filter].label}</b></p>
             <Link href="/employer" className="inline-flex min-h-[3rem] items-center font-semibold text-brand underline underline-offset-4">Xem tất cả ca</Link>
           </div>
-          {filtered.length ? <Group title={FILTERS[filter].label} shifts={filtered} /> : <Empty>Không có ca nào trong nhóm này.</Empty>}
+          {filtered.length ? <Group view={view} title={FILTERS[filter].label} shifts={filtered} /> : <Empty>Không có ca nào trong nhóm này.</Empty>}
           {pinned ? panel : null}
         </>
       ) : (
         <>
           {pinned === false ? panel : null}
-          <Group title="Sắp tới / đang diễn ra" shifts={upcoming} />
-          <Group title="Đã qua" shifts={past} />
+          {view === 'cot' && shifts.length > 0 ? (
+            <ItemView view={view} heads={SHIFT_HEADS} columns={COLUMNS} items={shifts.map(toItem)} />
+          ) : (
+            <>
+              <Group view={view} title="Sắp tới / đang diễn ra" shifts={upcoming} />
+              <Group view={view} title="Đã qua" shifts={past} />
+            </>
+          )}
 
           {!shiftError && shifts.length === 0 ? (
             <Empty>{canPost ? 'Anh/chị chưa đăng ca nào. Bấm "Đăng ca mới" để bắt đầu.' : 'Chưa có ca nào.'}</Empty>

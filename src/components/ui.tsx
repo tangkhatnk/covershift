@@ -323,7 +323,7 @@ const seg = (from: number, to: number) => ({ left: `${(from / 24) * 100}%`, widt
  * khung 06:00–22:00 để trắng (khung giờ người dưới 18 được làm), ca là một khối mực tím.
  * Ca qua nửa đêm vẽ thành hai khối. Giờ lấy theo giờ Việt Nam (`vnHours`). Hình `aria-hidden`: giờ ca luôn có chữ ngay cạnh.
  */
-export function DayRuler({ starts, ends, ticks = true }: { starts: string; ends: string; ticks?: boolean }) {
+export function DayRuler({ starts, ends, ticks = true, bar = 'bg-brand' }: { starts: string; ends: string; ticks?: boolean; bar?: string }) {
   const s = vnHours(starts);
   const e = vnHours(ends);
   const blocks = e > s ? [seg(s, e)] : [seg(s, 24), seg(0, e)];
@@ -333,7 +333,7 @@ export function DayRuler({ starts, ends, ticks = true }: { starts: string; ends:
         <div className="absolute inset-y-0 bg-rule" style={seg(0, 6)} />
         <div className="absolute inset-y-0 bg-rule" style={seg(22, 24)} />
         {[6, 12, 18].map((h) => <div key={h} className="absolute inset-y-0 w-px bg-rule-strong/40" style={{ left: `${(h / 24) * 100}%` }} />)}
-        {blocks.map((b, i) => <div key={i} className="absolute inset-y-0 bg-brand" style={b} />)}
+        {blocks.map((b, i) => <div key={i} className={`absolute inset-y-0 ${bar}`} style={b} />)}
       </div>
       {ticks ? (
         <div className="tabular relative mt-1 h-5 font-num text-sm font-semibold text-ink-soft">

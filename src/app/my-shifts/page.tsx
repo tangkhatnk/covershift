@@ -1,11 +1,14 @@
 import Link from 'next/link';
 import { createFacilityReview } from '@/app/actions';
 import { Star } from 'lucide-react';
-import { ActionForm, SubmitButton } from '@/components/client';
-import { Alert, Badge, Card, Empty, PageTitle, ShiftCard, btn, inputCls } from '@/components/ui';
+import { ActionForm, SubmitButton, ViewSwitch } from '@/components/client';
+import { Alert, Badge, Card, Empty, PageTitle, ShiftCard, StateBadge, btn, inputCls } from '@/components/ui';
+import { ItemView, SHIFT_HEADS, shiftItem } from '@/components/views';
 import { requireRole } from '@/lib/auth';
+import { SHIFT_VIEWS, type View } from '@/lib/constants';
 import { friendlyError } from '@/lib/errors';
 import { shiftState } from '@/lib/format';
+import { getView } from '@/lib/view';
 import type { MyShift } from '@/lib/types';
 
 export const metadata = { title: 'Ca của tôi' };
@@ -18,8 +21,14 @@ function ClaimBadge({ s }: { s: MyShift }) {
   return s.claim_role === 'primary' ? <Badge tone="green">Người chính</Badge> : <Badge tone="amber">Dự phòng</Badge>;
 }
 
-function Group({ title, hint, items, extra }: {
-  title: string; hint?: string; items: MyShift[]; extra?: (s: MyShift) => React.ReactNode;
+const toItem = (s: MyShift, extra?: React.ReactNode, group?: string) =>
+  shiftItem(s, { href: `/shifts/${s.id}`, group, badges: <><StateBadge state={shiftState(s)} /><ClaimBadge s={s} />{extra}</> });
+
+const COLUMNS = [{ key: 'tra-loi', label: 'Cần bạn trả lời' }, { key: 'sap-toi', label: 'Sắp tới' }, { key: 'da-qua', label: 'Đã qua / đã hủy' }];
+const unpaid = <Badge tone="amber">Chưa trả lời tiền công</Badge>;
+
+function Group({ title, hint, items, extra, view }: {
+  view: View; title: string; hint?: string; items: MyShift[]; extra?: (s: MyShift) => React.ReactNode;
 }) {
   return (
     <section className="space-y-4">
@@ -27,7 +36,10 @@ function Group({ title, hint, items, extra }: {
         <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">{title} ({items.length})</h2>
         {hint ? <p className="text-base text-ink-soft">{hint}</p> : null}
       </div>
-      <ul className="stagger grid gap-4 lg:grid-cols-2">
+      {view !== 'khung' ? (
+        <ItemView view={view} heads={SHIFT_HEADS} items={items.map((s) => toItem(s, extra?.(s)))} />
+      ) : (
+      <ul className="grid gap-4 lg:grid-cols-2">
         {items.map((s) => (
           <li key={s.id}>
             <ShiftCard
@@ -39,6 +51,7 @@ function Group({ title, hint, items, extra }: {
           </li>
         ))}
       </ul>
+      )}
     </section>
   );
 }
@@ -86,8 +99,9 @@ function ReviewForm({ s }: { s: MyShift }) {
   );
 }
 
-export default async function MyShiftsPage() {
+export default async function MyShiftsPage({ searchParams }: { searchParams: Promise<{ xem?: string | string[] }> }) {
   const { supabase } = await requireRole('worker');
+  const view = await getView('/my-shifts', (await searchParams).xem, SHIFT_VIEWS);
   const [{ data, error }, { data: reviewed }] = await Promise.all([
     supabase.rpc('my_shifts'),
     supabase.from('facility_reviews').select('shift_id'), // RLS: chỉ đánh giá của chính mình
@@ -142,12 +156,22 @@ export default async function MyShiftsPage() {
         </div>
       ) : null}
 
-      {needAnswer.length ? (
-        <Group
+      {!error && all.length > 0 ? <ViewSwitch base="/my-shifts" view={view} options={SHIFT_VIEWS} /> : null}
+
+      {view === 'cot' && all.length > 0 ? (
+        <ItemView view={view} heads={SHIFT_HEADS} columns={COLUMNS} items={[
+          ...needAnswer.map((s) => toItem(s, unpaid, 'tra-loi')),
+          ...upcoming.map((s) => toItem(s, undefined, 'sap-toi')),
+          ...past.map((s) => toItem(s, undefined, 'da-qua')),
+        ]} />
+      ) : null}
+
+      {needAnswer.length && view !== 'cot' ? (
+        <Group view={view}
           title="Cần bạn trả lời"
           hint="Bấm vào ca rồi cho biết quán đã trả đủ tiền công chưa."
           items={needAnswer}
-          extra={() => <Badge tone="amber">Chưa trả lời tiền công</Badge>}
+          extra={() => unpaid}
         />
       ) : null}
 
@@ -168,9 +192,9 @@ export default async function MyShiftsPage() {
         </section>
       ) : null}
 
-      {all.length ? (
+      {all.length && view !== 'cot' ? (
         upcoming.length ? (
-          <Group title="Sắp tới" items={upcoming} />
+          <Group view={view} title="Sắp tới" items={upcoming} />
         ) : (
           <section className="space-y-4">
             <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Sắp tới (0)</h2>
@@ -180,7 +204,7 @@ export default async function MyShiftsPage() {
         )
       ) : null}
 
-      {past.length ? <Group title="Đã qua / đã hủy" items={past} /> : null}
+      {past.length && view !== 'cot' ? <Group view={view} title="Đã qua / đã hủy" items={past} /> : null}
     </div>
   );
 }

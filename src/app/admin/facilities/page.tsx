@@ -1,15 +1,19 @@
 import { MapPin } from 'lucide-react';
 import { setAccountStatus, setFacilityLocation, setFacilityStatus, verifyFacility } from '@/app/actions';
-import { ActionForm, SubmitButton } from '@/components/client';
+import { ActionForm, SubmitButton, ViewSwitch } from '@/components/client';
 import { LocationPicker, ShiftMap, type MapPoint } from '@/components/map';
 import { Alert, Badge, Card, Check, DemoPhoneNote, Disclosure, Empty, Field, PageTitle, Tel, inputCls } from '@/components/ui';
+import { ItemView, type Item } from '@/components/views';
 import { requireRole } from '@/lib/auth';
 import { friendlyError } from '@/lib/errors';
-import { AREA_LABEL, FACILITY_STATUS_LABEL, FACILITY_TYPE_LABEL } from '@/lib/constants';
+import { ADMIN_VIEWS, AREA_LABEL, FACILITY_STATUS_LABEL, FACILITY_TYPE_LABEL } from '@/lib/constants';
 import { fmtPlainDate, vnDateInput } from '@/lib/format';
+import { getView } from '@/lib/view';
 import type { AdminFacility } from '@/lib/types';
 
 export const metadata = { title: 'Duyệt cơ sở' };
+
+const HEADS = ['Cơ sở', 'Loại', 'Khu vực', 'Chủ quán', 'Ngày xác minh', 'Trạng thái'];
 
 const yesNo = (ok: boolean) => (ok ? 'Có' : 'Không');
 
@@ -139,7 +143,9 @@ function Actions({ f, today, verifier }: { f: AdminFacility; today: string; veri
   );
 }
 
-export default async function FacilitiesPage() {
+export default async function FacilitiesPage({ searchParams }: { searchParams: Promise<{ xem?: string | string[]; mo?: string | string[] }> }) {
+  const sp = await searchParams;
+  const view = await getView('/admin/facilities', sp.xem, ADMIN_VIEWS);
   const { supabase, profile } = await requireRole('admin');
   const { data, error } = await supabase.rpc('admin_list_facilities');
   if (error) {
@@ -163,6 +169,22 @@ export default async function FacilitiesPage() {
   const noPin = list.length - points.length;
   const today = vnDateInput();
   const verifier = profile.full_name;
+  const badges = (f: AdminFacility, i: number) => <StatusBadges f={f} pin={f.lat == null || f.lng == null ? null : i + 1} />;
+  const body = (f: AdminFacility) => (
+    <div className="space-y-4">
+      <div className="grid gap-4 lg:grid-cols-3 lg:gap-8">
+        <div><Identity f={f} /></div>
+        <Owner f={f} />
+        <Verification f={f} />
+      </div>
+      <div className="border-t border-rule pt-2"><Actions f={f} today={today} verifier={verifier} /></div>
+    </div>
+  );
+  const items = (): Item[] => list.map((f, i) => ({
+    id: f.id, open: sp.mo === f.id, detail: body(f), href: `/admin/facilities?xem=dong&mo=${f.id}#ca-${f.id}`,
+    media: null, title: f.name, sub: <>{FACILITY_TYPE_LABEL[f.type]} · {AREA_LABEL[f.area]} · {f.owner_name}</>, badges: badges(f, i),
+    cells: [FACILITY_TYPE_LABEL[f.type], AREA_LABEL[f.area], f.owner_name, f.verification ? fmtPlainDate(f.verification.verified_on) : 'Chưa có', <div key="b">{badges(f, i)}</div>],
+  }));
   return (
     <div className="space-y-6">
       <PageTitle sub={`${list.length} cơ sở · ${waiting} đang chờ xác minh`}>Duyệt cơ sở</PageTitle>
@@ -192,21 +214,13 @@ export default async function FacilitiesPage() {
             <Alert tone="amber">Chưa cơ sở nào có ghim vị trí.</Alert>
           )}
 
-          {/* Một thẻ cho mỗi cơ sở ở mọi bề rộng; từ 1024px phần thông tin chia ba cột, thao tác trải hết bề ngang. */}
-          <div className="stagger space-y-4">
-            {list.map((f, i) => (
-              <Card key={f.id} tab={<StatusBadges f={f} pin={f.lat == null || f.lng == null ? null : i + 1} />}>
-                <div className="space-y-4">
-                  <div className="grid gap-4 lg:grid-cols-3 lg:gap-8">
-                    <div><Identity f={f} /></div>
-                    <Owner f={f} />
-                    <Verification f={f} />
-                  </div>
-                  <div className="border-t border-rule pt-2"><Actions f={f} today={today} verifier={verifier} /></div>
-                </div>
-              </Card>
-            ))}
-          </div>
+          <ViewSwitch base="/admin/facilities" view={view} options={ADMIN_VIEWS} />
+          {/* Khung: một thẻ cho mỗi cơ sở; từ 1024px phần thông tin chia ba cột, thao tác trải hết bề ngang. */}
+          {view === 'khung' ? (
+            <div className="space-y-4">
+              {list.map((f, i) => <Card key={f.id} tab={badges(f, i)}>{body(f)}</Card>)}
+            </div>
+          ) : <ItemView view={view} items={items()} heads={HEADS} />}
         </>
       )}
     </div>
