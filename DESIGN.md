@@ -72,7 +72,7 @@ Tài liệu này **mô tả** hệ hình ảnh đang chạy trong mã (đọc t�
 
 Người làm là học sinh, sinh viên; ca làm phải xếp vừa giờ học. Nên giao diện lấy từ hộp bút và quyển vở: giấy trắng ngả xanh lạnh, dòng kẻ ô ly, mực tím, bút dạ quang, lề đỏ, bút bi xanh. Chủ quán lớn tuổi cũng từng cầm những thứ này, nên không cần học. Đơn vị của sản phẩm là **một khoảng giờ trong ngày**, và hình của nó là **thước giờ** (`DayRuler`): thanh 24 tiếng, đêm tô xám, khung 06:00–22:00 để trắng, ca là một khối mực tím. Rào giờ làm cho người dưới 18 vì vậy thấy được ngay trên mọi thẻ ca (nguyên tắc 1 của `PRODUCT.md`), còn chặn thật vẫn ở database.
 
-Trang chủ mở bằng **một tuần thời khóa biểu mẫu**: sáng là giờ học (ô nét đứt), ca nằm vào giờ trống, cộng ra số giờ trong tuần so với giới hạn 40 giờ. Đó là khoảnh khắc chuyển động duy nhất của trang: các ca được "tô" vào lần lượt như nét dạ quang.
+Trang chủ mở bằng **một tuần thời khóa biểu mẫu**: sáng là giờ học (khối xám), ca nằm vào giờ trống, cộng ra số giờ trong tuần so với giới hạn 40 giờ. Đó là khoảnh khắc chuyển động duy nhất của trang: các ca được "tô" vào lần lượt như nét dạ quang.
 
 Phần còn lại im lặng và kỷ luật: một nút chính mỗi màn hình, mô-đun viền hairline, khung chrome mực tím đậm, mục đang chọn tô dạ quang. Phẳng: không bóng (trừ pin bản đồ), không gradient, không kính mờ.
 
@@ -128,7 +128,7 @@ Bộ này là bảng màu đã chạy từ 19/11 đến 09/12/2026; các cặp c
 | `accent` trên trắng (**không dùng** làm chữ/viền) | 1,31 |
 
 ### Named Rules
-**The Highlighter Rule.** Dạ quang (`accent`) là mực tô, không phải mực viết: chỉ nằm **sau** chữ `ink` (huy hiệu `amber`, mục rail đang chọn, nút "Đăng nhập", dải cuối trang chủ, `::selection`) hoặc **trên** `brand-deep`. Không bao giờ là chữ, viền mảnh hay icon trên nền sáng.
+**The Highlighter Rule.** Dạ quang (`accent`) là mực tô, không phải mực viết: chỉ nằm **sau** chữ `ink` (huy hiệu `amber`, mục rail đang chọn, nút "Đăng nhập", nút chính ở hero trang chủ, `::selection`) hoặc **trên** `brand-deep`. Không bao giờ là chữ, viền mảnh hay icon trên nền sáng.
 
 **The Red Margin Rule.** `danger` chỉ cho "GẤP", lỗi, hủy, nguy hiểm. `info` chỉ cho thông tin, `ok` chỉ cho thành công.
 
@@ -145,8 +145,8 @@ Cả hai nạp bằng `next/font/google` (`display: 'swap'`, subsets `latin`, `v
 Cỡ chữ gốc `html { font-size: 18px }`: `text-base` = 18px, `text-lg` = 20,25px, `text-2xl` = 27px, `text-3xl` = 33,75px, `text-5xl` = 54px, `text-6xl` = 67,5px, `text-sm` = 15,75px.
 
 ### Hierarchy
-- **Display** (Bricolage 800, `text-5xl lg:text-6xl`, `leading-[1.05]`): tiêu đề trang chủ.
-- **Headline** (Bricolage 700, `text-2xl sm:text-3xl`, `leading-tight`): `PageTitle`; tiêu đề mục trang chủ `text-4xl`.
+- **Display** (Bricolage 700, `text-4xl lg:text-5xl`, `leading-tight`, trắng trên `brand-deep`): tiêu đề trang chủ.
+- **Headline** (Bricolage 700, `text-2xl sm:text-3xl`, `leading-tight`): `PageTitle` và tiêu đề mục trang chủ.
 - **Body** (Lexend 400, `text-base`); **Body-strong** (Lexend 600, `text-lg`): nút, ô nhập, lương `…/giờ`.
 - **Label** (Lexend 600, `text-sm`): Badge, nhãn nav dưới, số trên thước giờ, chân trang.
 - **Shift-hours** (Bricolage 700 `wdth` 75, `text-5xl` trong `ShiftCard` và `/shifts/[id]`, `text-4xl` ở trang chủ quán, `tabular`).
@@ -277,7 +277,7 @@ Chỉ CSS, không thư viện, không JS để chạy hiệu ứng. Hằng số:
 - **Nhấn nút**: `scale(0.97)` trong 120ms, chỉ khi không giảm chuyển động và không khi nút bị khóa. Không animate nav dưới và hành động lặp nhiều lần.
 - **Không `transition: all`**: liệt kê thuộc tính (`color`, `background-color`, `border-color`, `opacity`, `transform`). `hover:` chỉ chạy trên thiết bị có con trỏ (`future.hoverOnlyWhenSupported` sinh `@media (hover: hover) and (pointer: fine)`, đã kiểm trong CSS build).
 - **Giảm chuyển động** (`prefers-reduced-motion: reduce`): giữ mờ dần và đổi màu, bỏ trượt và co giãn; cuộn mượt về `auto`. Khung chờ `PageSkeleton` nhấp nháy bằng `motion-safe:animate-pulse`. Không dùng chuyển động để che việc đang tải.
-- **Trang chủ**: một khoảnh khắc chạy một lần: các khối ca của thời khóa biểu tuần mẫu được "tô" vào lần lượt (`clip-path: inset(0 100% 0 0)` về `inset(0)`, 420ms, trễ 300ms + 160ms mỗi ca, CSS trong `page.tsx`); giảm chuyển động thì chỉ mờ dần. Không còn nền WebGL (`HeroFx` và `public/fx/` đã bỏ).
+- **Trang chủ**: không có `page-enter` (dải đầu tối sẽ nháy trắng); một khoảnh khắc chạy một lần: các khối ca của thời khóa biểu tuần mẫu được "tô" vào lần lượt (`clip-path: inset(0 100% 0 0)` về `inset(0)`, 420ms, trễ 300ms + 160ms mỗi ca, CSS trong `page.tsx`); giảm chuyển động thì chỉ mờ dần. Không còn nền WebGL (`HeroFx` và `public/fx/` đã bỏ).
 
 ## Do's and Don'ts
 
@@ -314,7 +314,7 @@ Chỉ CSS, không thư viện, không JS để chạy hiệu ứng. Hằng số:
 
 | Chế độ | Trang | Cách dựng |
 |---|---|---|
-| Persuade | trang chủ `/` | hero trên nền giấy, hai cột từ `lg` (chữ 5/11, thời khóa biểu 6/11): tiêu đề Bricolage `text-5xl lg:text-6xl font-extrabold`, hai câu giới thiệu, `NO_FEE` có icon `ShieldCheck` `brand`, nút `primary` cao `3.75rem` "Dùng thử bản mô phỏng". Bên phải (dưới ở điện thoại) là **tuần thời khóa biểu mẫu** (`Week` trong `page.tsx`): 7 hàng T2–CN, thước 6h–22h, giờ học là ô nét đứt ("Học" ở điện thoại, "7–11:30" từ `sm`, "Học 7–11:30" từ `xl`), ca là khối `brand` chữ trắng (giờ ở điện thoại, loại việc + giờ từ `xl`, vì ở 1024–1279px khối 4 giờ quá hẹp cho cả hai), mỗi khối có chữ `sr-only` đầy đủ; chú giải "Giờ học / Ca làm", tổng "18 giờ ca trong tuần, giới hạn 40 giờ", câu về khung 06:00–22:00 cho người dưới 18 và dòng "Tuần minh họa của người làm 17 tuổi, dữ liệu mẫu.". Bên dưới: "Cách hoạt động" (6 bước, số lớn `font-num text-5xl brand`) với ba `SlotStrip` minh họa; bản đồ minh họa 3 ghim; "Những gì giữ cho ca làm an toàn"; hai cột "Dành cho người làm / chủ quán" trên nền trắng; dải `accent` cuối trang (chữ `ink`) kèm nút `primary`. Chưa có số liệu, lời chứng thực hay khách hàng. |
+| Persuade | trang chủ `/` | dựng bằng chính thành phần của app để vào trong không thấy lệch. Hero nền `brand-deep` nối liền thanh trên (như `PublicBand`), hai cột từ `lg`: tiêu đề trắng `text-4xl lg:text-5xl font-bold`, `NO_FEE` có icon `ShieldCheck` `accent`, nút dạ quang "Dùng thử bản mô phỏng"; bên phải (dưới ở điện thoại) là **tuần thời khóa biểu mẫu** (`Week` trong `page.tsx`) trong mô-đun có dải đầu `brand-tint`: 7 hàng T2–CN, thước 6h–22h vẽ như `DayRuler` (nền trắng, viền `rule-strong`), giờ học là khối `rule`, ca là khối `brand`, mỗi khối có chữ `sr-only` đầy đủ. Bên dưới, các mục cách nhau `space-y-12`, tiêu đề cùng cỡ `PageTitle`: "Tìm ca gần nhà" (hai `ShiftCard` minh họa, luôn là ngày mai, cạnh bản đồ 2 ghim như `/shifts`); "Cách hoạt động" (6 `Card tab`); ba `SlotStrip` trong `Card tab`; "Những gì giữ cho ca làm an toàn" (một mô-đun, các hàng ngăn bằng `rule`); hai `Card tab` cho người làm và chủ quán; câu mô phỏng kèm nút `primary`. Chưa có số liệu, lời chứng thực hay khách hàng. |
 | Public | `/f/[slug]` (trang quán), `/s/[id]` (ca chia sẻ) | không nav chính; tự dựng bố cục (`SELF_LAID_OUT`). Dải đầu `PublicBand` nền `brand-deep` nối liền thanh trên: tên quán hoặc loại việc `font-display text-4xl` trắng, phụ đề `brand-tint`; thân `PublicBody` `max-w-3xl`; thẻ ca có thước giờ. Không SĐT, không chuyển động; mở trong trình duyệt nhúng của Zalo. Người làm đang hoạt động mở `/s/[id]` thấy nút "Mở ca trong ứng dụng"; người khác thấy "Đăng nhập để nhận ca". |
 | Operate | mọi trang trong app (người làm, chủ quán, nhóm vận hành, gồm `/jobs`, `/my-applications`, `/notifications`), trang token `/confirm`, `/consent` | `PageTitle` rồi các mô-đun hairline xếp dọc; một hành động chính nổi bật; trang rộng (`max-w-6xl`) dùng nhiều cột và bảng thật. |
 | Read | `/terms`, `/privacy` | `Doc`: cột đọc 40rem, mục lục, `leading-relaxed`. |
