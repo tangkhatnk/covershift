@@ -96,6 +96,25 @@ a {
   font-feature-settings: 'tnum' 1;
 }
 
+/* Dải tiêu đề của mọi trang (`PageTitle`): màu theo vai, `data-role` gắn ở AppShell. `border-image` tô một màu phẳng
+   rồi kéo ra hai bên 100vmax: tràn hết bề ngang, không vệt nối, không tạo cuộn ngang. Cùng ba màu với ba ô ở /login và hai nửa cuối trang chủ. */
+.title-band {
+  --band: var(--c-brand-deep);
+  color: #fff;
+  background-color: rgb(var(--band)); /* trình duyệt nhúng cũ không vẽ border-image: chữ trắng vẫn có nền */
+  border-image: conic-gradient(rgb(var(--band)) 0 0) fill 0 / 0 / 0 100vmax;
+}
+.title-band .band-sub { color: rgb(var(--c-brand-tint)); }
+.title-band :focus-visible { outline-color: rgb(var(--c-accent)); }
+[data-role="worker"] .title-band { --band: var(--c-brand); }
+[data-role="employer"] .title-band { --band: var(--c-accent); color: rgb(var(--c-ink)); }
+[data-role="employer"] .title-band .band-sub { color: inherit; }
+[data-role="employer"] .title-band :focus-visible { outline-color: rgb(var(--c-brand-deep)); }
+
+/* Giờ ca trong `ShiftSlab`: to hết bề ngang thẻ, luôn một dòng. Dòng đầu cho trình duyệt chưa có đơn vị cqw. */
+.slab { container-type: inline-size; }
+.slab-time { font-size: 3rem; font-size: clamp(2.25rem, 22cqw, 7rem); line-height: 1.15; letter-spacing: -0.02em; }
+
 /* <details> dùng làm menu "Thêm": bỏ mũi tên mặc định của trình duyệt. */
 summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
@@ -136,6 +155,8 @@ summary::-webkit-details-marker { display: none; }
 
 @media print {
   body { background: #fff; }
+  .title-band { border-image: none; background: none; color: rgb(var(--c-ink)) !important; }
+  .title-band .band-sub { color: inherit; }
   [data-chrome], .print\:hidden { display: none !important; }
   .shell-pad { padding-left: 0 !important; }
   main { padding: 0 !important; max-width: none !important; }

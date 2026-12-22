@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode, Ref } from 'react';
 import {
-  Ban, ChevronDown, CircleAlert, CircleCheck, CirclePlay, DoorClosed, DoorOpen, Hourglass, Info, OctagonAlert, Phone, Star, TriangleAlert,
+  Ban, ChevronDown, ChevronLeft, CircleAlert, CircleCheck, CirclePlay, DoorClosed, DoorOpen, Hourglass, Info, OctagonAlert, Phone, Star, TriangleAlert,
   type LucideIcon,
 } from 'lucide-react';
 import { AREA_LABEL, DEMO_PHONE_NOTE, JOB_LABEL } from '@/lib/constants';
@@ -32,28 +32,48 @@ export function btn(variant: BtnVariant = 'primary', full = true) {
 export const inputCls =
   'block w-full min-h-[3rem] rounded-ui border-2 border-rule-strong bg-white px-4 py-2 text-lg text-ink placeholder:text-ink-soft/80 focus:border-brand';
 
+// Dải tiêu đề tràn mép, nối liền thanh trên: màu theo vai (`.title-band` trong globals.css). Âm lề trên để nuốt phần đệm của <main>.
+const BAND = 'title-band -mt-6 mb-6 pb-6 pt-4 lg:-mt-8 lg:mb-8 lg:pb-10 lg:pt-10';
+
 /**
- * Tiêu đề trang: chữ Bricolage đậm trên nền giấy, không khối nền, không gạch trang trí.
- * Chiều cao ổn định theo số dòng chữ phụ; `SKELETON_TITLE` bên dưới khớp với nó (CLS 0).
+ * Tiêu đề trang: chữ Bricolage khổ lớn trên dải màu của vai đang dùng (người làm tím, chủ quán vàng, còn lại mực đậm).
+ * Phải là phần tử ĐẦU TIÊN của trang. `back`: link quay lại nằm trong dải. `stat`: một con số thật của trang (vd. số ca).
+ * Chiều cao ổn định theo số dòng chữ phụ; `SKELETON_TITLE` bên dưới khớp với nó.
  */
-export function PageTitle({ children, sub }: { children: ReactNode; sub?: ReactNode }) {
+export function PageTitle({ children, sub, back, stat }: {
+  children: ReactNode; sub?: ReactNode; back?: { href: string; label: string }; stat?: { n: number; label: string };
+}) {
   return (
-    <div className="mb-6">
-      <h1 className="font-display text-2xl font-bold leading-tight text-ink sm:text-3xl">{children}</h1>
-      {sub ? <p className="mt-2 text-base text-ink-soft">{sub}</p> : null}
+    <div className={BAND}>
+      {back ? (
+        <Link href={back.href} className="inline-flex min-h-[3rem] items-center gap-2 rounded-ui font-semibold underline underline-offset-4">
+          <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+          {back.label}
+        </Link>
+      ) : null}
+      <div className="flex items-end justify-between gap-4">
+        <h1 className="min-w-0 break-words font-display text-[2.5rem] font-extrabold leading-[1.15] lg:text-[4rem]">{children}</h1>
+        {stat ? (
+          <p className="shrink-0 whitespace-nowrap text-base font-semibold lg:text-xl">
+            <span className="tabular mr-2 font-num text-[2.5rem] font-extrabold leading-[1.15] lg:text-[4rem]">{stat.n}</span>
+            {stat.label}
+          </p>
+        ) : null}
+      </div>
+      {sub ? <p className="band-sub mt-2 max-w-[42rem] text-base lg:text-lg">{sub}</p> : null}
     </div>
   );
 }
 
 /**
  * Mô-đun chữ nhật viền hairline. `tab` (tùy chọn) là dải đầu chứa DỮ LIỆU THẬT của mô-đun
- * (trạng thái, loại việc...), không phải nhãn trang trí.
+ * (trạng thái, loại việc...), không phải nhãn trang trí. `head`: khối đầu tự vẽ sát mép, dùng cho `ShiftSlab`.
  */
-export function Card({ children, className = '', tab }: { children: ReactNode; className?: string; tab?: ReactNode }) {
-  if (tab) {
+export function Card({ children, className = '', tab, head }: { children: ReactNode; className?: string; tab?: ReactNode; head?: ReactNode }) {
+  if (tab || head) {
     return (
       <section className={`overflow-hidden rounded-ui border border-rule bg-white ${className}`}>
-        <div className="flex flex-wrap items-center gap-2 border-b border-rule bg-brand-tint px-4 py-2">{tab}</div>
+        {head ?? <div className="flex flex-wrap items-center gap-2 border-b border-rule bg-brand-tint px-4 py-2">{tab}</div>}
         <div className="p-4">{children}</div>
       </section>
     );
@@ -61,15 +81,17 @@ export function Card({ children, className = '', tab }: { children: ReactNode; c
   return <section className={`rounded-ui border border-rule bg-white p-4 ${className}`}>{children}</section>;
 }
 
-// 0, 1, 2, 3 dòng chữ phụ (khớp `PageTitle`: h1 33,75px ở điện thoại, 42,19px từ `sm`; mỗi dòng phụ 27px + mt-2 9px;
-// đo ở 360px: 1 dòng phụ xuống 2 dòng = 96,75px). 2 và 3 dòng chỉ ở điện thoại; từ `sm` coi như 1 dòng.
-const SKELETON_TITLE = ['h-[1.875rem] sm:h-[2.34375rem]', 'h-[3.875rem] sm:h-[4.34375rem]', 'h-[5.375rem] sm:h-[4.34375rem]', 'h-[6.875rem] sm:h-[4.34375rem]'] as const;
+// 0, 1, 2, 3 dòng chữ phụ (khớp `PageTitle`: h1 một dòng 2.875rem ở điện thoại, 4.6rem từ `lg`; mỗi dòng phụ 1.5rem (`lg` 1.75rem) + mt-2).
+// 2 và 3 dòng chỉ ở điện thoại; từ `sm` coi như 1 dòng.
+const SKELETON_TITLE = [
+  'h-[2.875rem] lg:h-[4.6rem]', 'h-[4.875rem] lg:h-[6.85rem]', 'h-[6.375rem] sm:h-[4.875rem] lg:h-[6.85rem]', 'h-[7.875rem] sm:h-[4.875rem] lg:h-[6.85rem]',
+] as const;
 
 /**
  * Khung chờ cho `loading.tsx`. Mỗi khối có chiều cao xấp xỉ khối thật cùng vị trí (đo theo `PageTitle`, bộ lọc,
  * `ShiftCard`...) để khi dữ liệu về nội dung không nhảy (CLS); cả khung cao tối thiểu một màn hình nên chân trang
  * không chui vào tầm nhìn rồi bị đẩy xuống. Cấu hình theo trang thật, không có khối thừa "để dành".
- * - `gap`: `space-y-4` hay `space-y-6` của trang thật. `lead`: khối trước tiêu đề (`back` = link quay lại, `refresh` = dòng LiveRefresh).
+ * - `gap`: `space-y-4` hay `space-y-6` của trang thật. `lead`: `back` = link quay lại trong dải tiêu đề, `refresh` = dòng LiveRefresh dưới dải.
  * - `sub`: số dòng chữ phụ của tiêu đề. `action`: nút chính to. `form`: ô lọc. `filter`: thanh "Bộ lọc" thu gọn, hàng chip ngày và (điện thoại) thanh Danh sách/Bản đồ của /shifts. `map`: bản đồ.
  * - `boxes`: chiều cao (lớp Tailwind) của từng mô-đun; `side`: mô-đun cột phải từ `lg` (xếp dưới cùng trên điện thoại).
  *   `equal`: từ `lg` hai cột bằng nhau thay vì cột phải rộng `20rem` (khớp `/shifts/[id]`); chiều cao riêng cho `lg` viết thêm `lg:h-...` vào lớp của khối.
@@ -90,9 +112,11 @@ export function PageSkeleton({ gap = 4, lead, sub = 1, action = false, form = fa
     <div role="status" aria-busy="true" className="min-h-dvh">
       <span className="sr-only">Đang tải…</span>
       <div aria-hidden="true" className={`${gap === 6 ? 'space-y-6' : 'space-y-4'} motion-safe:animate-pulse`}>
-        {lead === 'back' ? <div className="h-12 w-40 rounded-ui bg-white" /> : null}
-        <div className={`mb-6 space-y-2 ${SKELETON_TITLE[sub]}`}>
-          <div className="h-9 w-2/3 rounded-ui bg-white" />
+        <div className={BAND}>
+          {lead === 'back' ? <div className="h-12" /> : null}
+          <div className={SKELETON_TITLE[sub]}>
+            <div className="h-10 w-2/3 rounded-ui bg-current opacity-20 lg:h-16" />
+          </div>
         </div>
         {lead === 'refresh' ? <div className="h-12 rounded-ui bg-white" /> : null}
         {action ? <div className="h-[3.75rem] w-full rounded-ui bg-brand-tint sm:w-56" /> : null}
@@ -316,6 +340,38 @@ export function DayRuler({ starts, ends, ticks = true }: { starts: string; ends:
   );
 }
 
+export type SlabTone = ShiftState | 'urgent';
+// Màu khối ca = trạng thái, cùng nghĩa với ghim bản đồ (tím: còn chỗ, đỏ: gấp). Vàng: chủ quán cần xác nhận. Đã qua: xám.
+const SLAB: Record<SlabTone, string> = {
+  open: 'bg-brand text-white',
+  urgent: 'bg-danger text-white',
+  filled: 'bg-brand-tint text-ink',
+  in_progress: 'bg-ok text-white',
+  awaiting_confirm: 'bg-accent text-ink',
+  expired: 'bg-rule text-ink',
+  unfilled: 'bg-rule text-ink',
+  confirmed: 'bg-rule text-ink',
+  cancelled: 'bg-rule text-ink',
+};
+/**
+ * Khối đầu của một ca: nền theo trạng thái, giờ ca co theo bề rộng thẻ (`.slab-time`, luôn vừa một dòng), dưới là ngày và lương.
+ * `top`: loại việc + huy hiệu. Màu không bao giờ là tín hiệu duy nhất: nơi dùng phải có huy hiệu hoặc chữ trạng thái.
+ */
+export function ShiftSlab({ tone, top, date, starts, ends, wage }: {
+  tone: SlabTone; top?: ReactNode; date: ReactNode; starts: string; ends: string; wage?: number;
+}) {
+  return (
+    <div className={`slab px-4 pb-4 pt-3 ${SLAB[tone]}`}>
+      {top ? <div className="flex min-h-[2rem] flex-wrap items-center gap-2 text-lg font-bold">{top}</div> : null}
+      <p className="slab-time tabular whitespace-nowrap font-num font-extrabold">{fmtTime(starts)}–{fmtTime(ends)}</p>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+        <p className="text-base">{date}</p>
+        {wage == null ? null : <p className="font-num text-2xl font-bold leading-tight">{fmtMoney(wage)}/giờ</p>}
+      </div>
+    </div>
+  );
+}
+
 /** Thẻ tóm tắt một ca. `href` có thì cả thẻ là link. `extra` hiện dưới cùng (vd. nhãn "Bạn là người chính"). */
 /** `now` (ms): Client Component phải nhận từ server để lần render đầu ở server và lúc hydrate cho cùng trạng thái ca. */
 export function ShiftCard({ shift, href, extra, showState = false, now }: { shift: Shift; href?: string; extra?: ReactNode; showState?: boolean; now?: number }) {
@@ -323,25 +379,23 @@ export function ShiftCard({ shift, href, extra, showState = false, now }: { shif
   const upcoming = state === 'open' || state === 'filled';
   const urgent = shift.urgent && upcoming;
   const body = (
-    <article className={`overflow-hidden rounded-ui border bg-white ${urgent ? 'border-danger' : 'border-rule'} ${href ? 'hover:border-brand' : ''} transition-colors`}>
-      <div className="flex flex-wrap items-center gap-2 border-b border-rule bg-brand-tint px-4 py-2">
-        {urgent ? <Badge tone="red">GẤP</Badge> : null}
-        <span className="text-base font-bold text-ink">{JOB_LABEL[shift.job_type]}</span>
-        {shift.allow_minor ? <Badge tone="green">Hợp với người dưới 18</Badge> : null}
-        {showState ? <StateBadge state={state} /> : null}
-      </div>
+    <article className={`overflow-hidden rounded-ui border border-rule bg-white transition-colors ${href ? 'hover:border-brand-deep' : ''}`}>
+      <ShiftSlab
+        tone={urgent ? 'urgent' : state}
+        starts={shift.starts_at} ends={shift.ends_at} wage={shift.hourly_wage}
+        date={<>{now == null ? fmtDate(shift.starts_at) : fmtDateRel(shift.starts_at, now)} · {hoursBetween(shift.starts_at, shift.ends_at)} giờ</>}
+        top={
+          <>
+            <span>{JOB_LABEL[shift.job_type]}</span>
+            {urgent ? <Badge tone="red">GẤP</Badge> : null}
+            {shift.allow_minor ? <Badge tone="green">Hợp với người dưới 18</Badge> : null}
+            {showState ? <StateBadge state={state} /> : null}
+          </>
+        }
+      />
       <div className="space-y-2 p-4">
-        <div>
-          <p className="text-base text-ink-soft">{now == null ? fmtDate(shift.starts_at) : fmtDateRel(shift.starts_at, now)} · {hoursBetween(shift.starts_at, shift.ends_at)} giờ</p>
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-            <p className="tabular font-num text-5xl font-bold leading-tight text-ink">
-              {fmtTime(shift.starts_at)}–{fmtTime(shift.ends_at)}
-            </p>
-            <p className="text-lg font-semibold text-brand">{fmtMoney(shift.hourly_wage)}/giờ</p>
-          </div>
-          <div className="mt-2"><DayRuler starts={shift.starts_at} ends={shift.ends_at} /></div>
-        </div>
-        <p className="text-base text-ink">{shift.facility_name} · {AREA_LABEL[shift.area]}</p>
+        <DayRuler starts={shift.starts_at} ends={shift.ends_at} />
+        <p className="text-lg font-semibold text-ink">{shift.facility_name} <span className="font-normal text-ink-soft">· {AREA_LABEL[shift.area]}</span></p>
         {upcoming ? <SlotStrip headcount={shift.headcount} primary={shift.primary_count} backup={shift.backup_count} /> : null}
         {extra ? <div>{extra}</div> : null}
       </div>
@@ -367,9 +421,10 @@ export function Doc({ title, sub, toc, notice, children }: {
     </ol>
   );
   return (
+    <>
+    <PageTitle sub={sub}>{title}</PageTitle>
     <div className="mx-auto max-w-[62rem] lg:flex lg:justify-center lg:gap-8">
       <div className="w-full min-w-0 lg:max-w-[40rem]">
-        <PageTitle sub={sub}>{title}</PageTitle>
         <div className="mb-6">{notice}</div>
         <details className="mb-6 rounded-ui border border-rule bg-white lg:hidden">
           <summary className="flex min-h-[3rem] cursor-pointer items-center px-4 text-base font-semibold text-ink">Mục lục</summary>
@@ -384,6 +439,7 @@ export function Doc({ title, sub, toc, notice, children }: {
         </nav>
       </aside>
     </div>
+    </>
   );
 }
 
