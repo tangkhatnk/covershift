@@ -94,8 +94,8 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
         <Alert tone="green">
           <b>Bạn đã đăng ký xong.</b>{' '}
           {consent?.status === 'pending'
-            ? 'Còn một bước: gửi link bên dưới cho phụ huynh để phụ huynh bấm đồng ý.'
-            : 'Nhóm vận hành sẽ duyệt hồ sơ của bạn. Trong lúc chờ, bạn xem trước các ca được.'}
+            ? 'Giờ bạn gửi link bên dưới cho phụ huynh bấm đồng ý nhé.'
+            : 'Nhóm vận hành sẽ duyệt hồ sơ của bạn. Trong lúc chờ, bạn cứ xem trước các ca.'}
         </Alert>
       ) : null}
 
@@ -141,8 +141,8 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
               <div className="h-full bg-brand" style={{ width: `${Math.min(100, (weekHours / cap) * 100)}%` }} />
             </div>
             <p className="mt-2 text-base text-ink-soft">
-              Tuần {fmtPlainDate(weekFrom).slice(0, 5)} đến {fmtPlainDate(weekTo).slice(0, 5)}, tính cả suất dự phòng còn hiệu lực.
-              {weekHours >= cap ? ' Bạn đã đủ giờ của tuần này.' : ` Còn ${Math.round((cap - weekHours) * 10) / 10} giờ.`}
+              Tuần {fmtPlainDate(weekFrom).slice(0, 5)} đến {fmtPlainDate(weekTo).slice(0, 5)}, tính cả ca bạn đang đứng dự phòng.
+              {weekHours >= cap ? ' Tuần này bạn đã đủ giờ.' : ` Bạn còn nhận thêm được ${Math.round((cap - weekHours) * 10) / 10} giờ.`}
             </p>
           </>
         )}
@@ -152,14 +152,14 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
         <Card tab={<><h2 className="text-lg font-bold text-ink">Phụ huynh đồng ý</h2><Badge tone={CONSENT_TONE[consent.status]}>{CONSENT_LABEL[consent.status]}</Badge></>}>
           {consent.status === 'pending' ? (
             <div className="space-y-4">
-              <p className="text-base text-ink">Bạn dưới 18 tuổi nên cần phụ huynh đồng ý trước khi nhận ca. Làm 3 bước:</p>
+              <p className="text-base text-ink">Bạn chưa đủ 18 tuổi nên phải có phụ huynh đồng ý thì mới nhận ca được. Bạn làm thế này:</p>
               <ol className="list-decimal space-y-2 pl-6 text-base text-ink">
                 <li>Bấm <b>Sao chép link</b> bên dưới.</li>
                 <li>Gửi link cho ba, mẹ hoặc người giám hộ qua Zalo.</li>
-                <li>Phụ huynh mở link, điền tên, số điện thoại và tick đồng ý.</li>
+                <li>Phụ huynh mở link, điền tên, số điện thoại rồi tick đồng ý.</li>
               </ol>
               {consentExpired ? (
-                <Alert tone="red">Link này đã hết hạn. Hãy bấm &quot;Tạo link mới&quot; rồi gửi lại cho phụ huynh.</Alert>
+                <Alert tone="red">Link này đã hết hạn. Bạn bấm &quot;Tạo link mới&quot; rồi gửi lại cho phụ huynh nhé.</Alert>
               ) : (
                 <>
                   <p className={urlBox}>{consentUrl}</p>
@@ -170,7 +170,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
             </div>
           ) : null}
           {consent.status === 'submitted' ? (
-            <p className="text-base text-ink">Phụ huynh đã gửi. Nhóm vận hành sẽ kiểm tra (có thể gọi cho phụ huynh) rồi duyệt.</p>
+            <p className="text-base text-ink">Phụ huynh đã gửi phiếu. Nhóm vận hành sẽ xem lại, có thể gọi hỏi phụ huynh, rồi mới duyệt.</p>
           ) : null}
           {consent.status === 'rejected' ? (
             <p className="text-base text-ink">Phiếu đồng ý bị từ chối. Bạn tạo link mới rồi gửi lại cho phụ huynh nhé.</p>
@@ -186,8 +186,8 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
 
       <Card tab={<><h2 className="text-lg font-bold text-ink">Hồ sơ ca làm công khai</h2><Badge tone={wp.share_enabled ? 'green' : 'gray'}>{wp.share_enabled ? 'Đang bật chia sẻ' : 'Đang tắt'}</Badge></>}>
         <p className="text-base text-ink">
-          Hồ sơ này ghi lại các ca bạn đã làm và đánh giá của quán, để bạn gửi khi đi xin việc. Hồ sơ công khai{' '}
-          <b>không có</b> số điện thoại, ngày sinh, trường lớp.
+          Các ca bạn đã làm và đánh giá của quán nằm hết ở đây, đi xin việc thì bạn gửi link này. Người xem{' '}
+          <b>không thấy</b> số điện thoại, ngày sinh hay trường lớp của bạn.
         </p>
         {wp.share_enabled ? (
           <div className="mt-4 space-y-4">
@@ -198,7 +198,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
         ) : (
           <div className="mt-2">
             <Link href={`/p/${wp.public_slug}`} className={btn('secondary')}>Xem trước</Link>
-            <p className="mt-2 text-base text-ink-soft">Khi đang tắt, chỉ mình bạn xem được.</p>
+            <p className="mt-2 text-base text-ink-soft">Đang tắt nên chỉ mình bạn xem được.</p>
           </div>
         )}
         <ActionForm action={setSharing} className="mt-4 space-y-4">
@@ -223,7 +223,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
             <dd className={`tabular font-num text-6xl font-extrabold leading-tight ${noShows ? 'text-danger' : 'text-ink'}`}>{noShows}</dd>
           </div>
         </dl>
-        <p className="mt-4 text-base text-ink-soft">Hủy khi còn dưới 2 tiếng trước ca được tính là hủy sát giờ.</p>
+        <p className="mt-4 text-base text-ink-soft">Còn dưới 2 tiếng là vào ca mà hủy thì tính là hủy sát giờ.</p>
       </Card>
 
       <Card>
@@ -232,7 +232,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
           <div className="flex gap-2"><dt className="text-ink-soft">Họ tên:</dt><dd className="font-semibold">{profile.full_name}</dd></div>
           <div className="flex gap-2"><dt className="text-ink-soft">Ngày sinh:</dt><dd className="font-semibold">{fmtPlainDate(wp.date_of_birth)}</dd></div>
         </dl>
-        <p className="mb-4 mt-2 text-base text-ink-soft">Muốn đổi họ tên hoặc ngày sinh, hãy liên hệ nhóm vận hành.</p>
+        <p className="mb-4 mt-2 text-base text-ink-soft">Muốn đổi họ tên hoặc ngày sinh thì bạn liên hệ nhóm vận hành.</p>
         <ActionForm action={updateWorkerProfile}>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Trường đang học">

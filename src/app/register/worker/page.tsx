@@ -22,8 +22,8 @@ export default async function RegisterWorkerPage() {
       <Alert tone="blue">
         <ul className="list-disc space-y-2 pl-6">
           <li>Bạn cần đủ <b>15 tuổi</b> trở lên.</li>
-          <li>Nếu bạn 15–17 tuổi: ở bước sau bạn sẽ nhận một link để gửi cho phụ huynh bấm đồng ý.</li>
-          <li>Chúng tôi chỉ hỏi những thông tin cần thiết. <b>Không</b> thu căn cước (CCCD), ảnh hay địa chỉ nhà.</li>
+          <li>Nếu bạn 15–17 tuổi, đăng ký xong bạn sẽ có một link để gửi cho phụ huynh bấm đồng ý.</li>
+          <li>Chúng tôi <b>không</b> hỏi căn cước (CCCD), ảnh hay địa chỉ nhà.</li>
         </ul>
       </Alert>
       <ActionForm action={registerWorker}>
@@ -31,7 +31,7 @@ export default async function RegisterWorkerPage() {
           <Field label="Họ và tên">
             <input name="full_name" required minLength={2} maxLength={80} autoComplete="name" className={inputCls} placeholder="Nguyễn Văn An" />
           </Field>
-          <Field label="Ngày sinh" hint="Ghi đúng ngày sinh thật. Ngày sinh không hiện cho chủ quán.">
+          <Field label="Ngày sinh" hint="Bạn ghi đúng ngày sinh thật nhé. Chủ quán không thấy ngày sinh của bạn.">
             <input type="date" name="dob" required max={vnDateInput()} className={inputCls} />
           </Field>
           <Field label="Trường đang học">

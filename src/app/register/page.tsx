@@ -13,7 +13,7 @@ export default async function RegisterPage() {
   if (profile) redirect(profile.status === 'locked' ? '/account' : homeFor(profile.role));
   return (
     <div className="space-y-4">
-      <PageTitle sub="Chọn đúng một trong hai. Sau này muốn đổi thì liên hệ nhóm vận hành.">Bạn là ai?</PageTitle>
+      <PageTitle sub="Bạn chọn kỹ nhé, sau này muốn đổi phải nhờ nhóm vận hành.">Bạn là ai?</PageTitle>
       <div className="grid gap-4 sm:grid-cols-2">
         <Link href="/register/worker" className={`${btn('primary')} min-h-[5rem] gap-4 text-center text-xl`}>
           <GraduationCap className="h-8 w-8 shrink-0" aria-hidden="true" />
@@ -25,7 +25,7 @@ export default async function RegisterPage() {
         </Link>
       </div>
       <Alert tone="green">
-        Đăng ký và sử dụng hoàn toàn miễn phí. {NO_FEE} Không đặt cọc, không giữ giấy tờ.
+        Đăng ký và dùng đều miễn phí. {NO_FEE} Quán cũng không được bắt đặt cọc hay giữ giấy tờ.
       </Alert>
     </div>
   );

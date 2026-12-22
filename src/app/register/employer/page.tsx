@@ -19,7 +19,7 @@ export default async function RegisterEmployerPage() {
     <div className="space-y-4">
       <PageTitle sub="Dành cho quán cà phê, nhà hàng, homestay, khách sạn nhỏ ở Vũng Tàu.">Đăng ký cơ sở</PageTitle>
       <Alert tone="blue">
-        Sau khi đăng ký, nhóm vận hành sẽ <b>đến tận nơi xác minh</b> cơ sở. Xác minh xong anh/chị mới đăng ca được. Không thu phí.
+        Anh/chị đăng ký xong, nhóm vận hành sẽ <b>đến tận nơi xác minh</b> quán rồi mới mở cho đăng ca. Không mất phí gì.
       </Alert>
       <ActionForm action={registerEmployer}>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -54,7 +54,7 @@ export default async function RegisterEmployerPage() {
           </Field>
         </div>
         <Check name="not_prohibited" required>
-          Cơ sở của tôi <b>KHÔNG</b> thuộc: {PROHIBITED_TEXT}.
+          Cơ sở của tôi <b>không</b> thuộc: {PROHIBITED_TEXT}.
         </Check>
         <Check name="consent" required>
           Tôi đồng ý cho SafeShift xử lý dữ liệu cá nhân của tôi để kết nối ca làm, theo{' '}

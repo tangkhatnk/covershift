@@ -55,9 +55,9 @@ export default async function ShiftDetailPage({ params }: { params: Promise<{ id
       if (wp?.approval === 'rejected') {
         claimBlocker = 'Hồ sơ của bạn bị từ chối nên chưa nhận ca được.';
       } else if (!wp || wp.approval !== 'approved') {
-        claimBlocker = 'Hồ sơ của bạn chưa được nhóm vận hành duyệt nên chưa nhận ca được.';
+        claimBlocker = 'Nhóm vận hành chưa duyệt hồ sơ của bạn nên bạn chưa nhận ca được.';
       } else if (ageOn(wp.date_of_birth, vnDateInput(s.starts_at)) < 18 && consentRes.data?.status !== 'approved') {
-        claimBlocker = 'Bạn dưới 18 tuổi: cần phụ huynh đồng ý và nhóm vận hành duyệt trước khi nhận ca.';
+        claimBlocker = 'Bạn chưa đủ 18 tuổi nên phải có phụ huynh đồng ý và nhóm vận hành duyệt thì mới nhận ca được.';
       }
     }
   }
@@ -127,7 +127,7 @@ export default async function ShiftDetailPage({ params }: { params: Promise<{ id
   const share = (
     <Card className="max-lg:order-3">
       <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Chia sẻ ca</h2>
-      <p className="mb-4 mt-2 text-base text-ink-soft">Ai mở link cũng xem được ca này, không cần đăng nhập.</p>
+      <p className="mb-4 mt-2 text-base text-ink-soft">Gửi link cho bạn bè, ai mở cũng xem được, không cần đăng nhập.</p>
       <ShareButton path={`/s/${s.id}`} title={`${JOB_LABEL[s.job_type]} tại ${s.facility_name}`} />
     </Card>
   );
@@ -136,7 +136,7 @@ export default async function ShiftDetailPage({ params }: { params: Promise<{ id
     <div className="space-y-4">
       <PageTitle back={{ href: '/shifts', label: 'Tất cả ca' }} sub={`${s.facility_name} · ${AREA_LABEL[s.area]}`}>{JOB_LABEL[s.job_type]}</PageTitle>
 
-      {s.status === 'cancelled' ? <Alert tone="red">Ca này đã bị hủy. Bạn không cần đến.</Alert> : null}
+      {s.status === 'cancelled' ? <Alert tone="red">Ca này đã bị hủy, bạn không cần đến nữa.</Alert> : null}
 
       {/* Điện thoại: một cột theo thứ tự (ngày, giờ, lương; việc cần làm; chỗ còn trống; mô tả; nơi làm kèm bản đồ; lưu ý; "Chia sẻ ca" cuối).
           Các khối con của hai wrapper là `contents` nên tự xếp vào lưới theo thứ tự DOM và `max-lg:order-*`.
@@ -164,9 +164,9 @@ export default async function ShiftDetailPage({ params }: { params: Promise<{ id
                 <Card>
                   <p className="mb-4 text-base text-ink">
                     {primaryLeft > 0 ? (
-                      <>Nếu nhận bây giờ, bạn sẽ là <b>người chính</b>: bạn là người đi làm ca này.</>
+                      <>Nhận bây giờ thì bạn là <b>người chính</b>, tức là bạn sẽ đi làm ca này.</>
                     ) : (
-                      <>Ca đã đủ người chính. Nếu nhận bây giờ, bạn sẽ là <b>người dự phòng</b>: chỉ đi làm khi người chính hủy.</>
+                      <>Ca đã đủ người chính. Nhận bây giờ thì bạn là <b>người dự phòng</b>, chỉ đi làm khi người chính hủy.</>
                     )}
                   </p>
                   <ActionForm action={claimShift}>
@@ -186,7 +186,7 @@ export default async function ShiftDetailPage({ params }: { params: Promise<{ id
                   {claim.role === 'primary' ? 'Bạn là người chính của ca này' : 'Bạn là người dự phòng'}
                 </h2>
                 {claim.role === 'backup' && upcoming ? (
-                  <p className="mt-2 text-base text-ink">Nếu người chính hủy, bạn sẽ được lên thay. Hãy để ý điện thoại.</p>
+                  <p className="mt-2 text-base text-ink">Người chính mà hủy thì bạn lên thay, nên bạn để ý điện thoại nhé.</p>
                 ) : null}
                 {contact ? (
                   <div className="mt-4">
@@ -199,11 +199,11 @@ export default async function ShiftDetailPage({ params }: { params: Promise<{ id
                   <div className="mt-4 space-y-4 border-t border-rule pt-4">
                     {lateWindow ? (
                       <Alert tone="red">
-                        Còn dưới 2 tiếng nữa là ca bắt đầu. Nếu hủy bây giờ, bạn sẽ bị ghi <b>&quot;hủy sát giờ&quot;</b> vào lịch sử.
+                        Còn chưa đầy 2 tiếng là vào ca. Hủy lúc này sẽ bị ghi <b>&quot;hủy sát giờ&quot;</b> vào lịch sử của bạn.
                       </Alert>
                     ) : (
                       <p className="text-base text-ink-soft">
-                        Bận không đi được? Hãy hủy sớm. Hủy khi còn dưới 2 tiếng sẽ bị ghi &quot;hủy sát giờ&quot; vào lịch sử.
+                        Bận thì bạn hủy sớm giúp quán nhé. Đợi tới lúc còn dưới 2 tiếng mới hủy thì bị ghi &quot;hủy sát giờ&quot; vào lịch sử.
                       </p>
                     )}
                     <ActionForm action={cancelClaim}>
@@ -211,7 +211,7 @@ export default async function ShiftDetailPage({ params }: { params: Promise<{ id
                       <SubmitButton
                         variant="danger"
                         confirm={lateWindow
-                          ? 'Còn dưới 2 tiếng. Hủy bây giờ sẽ bị ghi "hủy sát giờ" vào lịch sử. Bạn chắc chắn hủy?'
+                          ? 'Còn chưa đầy 2 tiếng là vào ca. Hủy bây giờ sẽ bị ghi "hủy sát giờ" vào lịch sử. Bạn vẫn muốn hủy?'
                           : 'Bạn chắc chắn muốn hủy suất ở ca này?'}
                       >
                         Hủy suất của tôi
@@ -233,7 +233,7 @@ export default async function ShiftDetailPage({ params }: { params: Promise<{ id
                   </p>
                 ) : (
                   <div className="mt-4 space-y-4">
-                    <p className="text-base text-ink-soft">Câu trả lời chỉ nhóm vận hành thấy, quán không thấy.</p>
+                    <p className="text-base text-ink-soft">Bạn cứ trả lời thật. Chỉ nhóm vận hành đọc được, quán không thấy.</p>
                     {(Object.keys(PAYMENT_LABEL) as PaymentAnswer[]).map((a) => (
                       <ActionForm key={a} action={submitPayment}>
                         <input type="hidden" name="shift_id" value={s.id} />
@@ -288,8 +288,8 @@ export default async function ShiftDetailPage({ params }: { params: Promise<{ id
           {placeRight ? null : place}
 
           <Alert tone="gray" className="max-lg:order-2">
-            Lương và điều kiện làm việc do bạn và quán tự thỏa thuận. Quán <b>không được</b> thu phí, đặt cọc hay giữ giấy tờ của bạn.
-            Nếu bị đòi, hãy báo ngay cho nhóm vận hành ở cuối trang.
+            Lương và điều kiện làm việc do bạn và quán tự thỏa thuận. Quán <b>không được</b> thu phí, bắt đặt cọc hay giữ giấy tờ của bạn.
+            Bị đòi thì bạn báo ngay cho nhóm vận hành ở cuối trang này.
           </Alert>
 
           {upcoming && shareLeft ? share : null}
@@ -303,7 +303,7 @@ export default async function ShiftDetailPage({ params }: { params: Promise<{ id
         </summary>
         <div className="border-t border-rule p-4">
           <p className="mb-4 text-base text-ink-soft">
-            Ví dụ: bị đòi đặt cọc, bị giữ giấy tờ, không được trả tiền, việc khác với mô tả, thấy không an toàn.
+            Bị đòi đặt cọc, bị giữ giấy tờ, không được trả tiền, việc khác với mô tả hay thấy không an toàn thì bạn cứ viết ở đây.
           </p>
           <ActionForm action={createReport} resetOnOk>
             <input type="hidden" name="shift_id" value={s.id} />

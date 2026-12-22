@@ -24,7 +24,7 @@ export default async function JobsPage({ searchParams }: {
 
   return (
     <div className="space-y-4">
-      <PageTitle sub="Việc làm đều đặn hằng tuần ở quán đã được xác minh. Hiện chỉ dành cho bạn từ 18 tuổi.">Việc làm lâu dài</PageTitle>
+      <PageTitle sub="Việc làm đều mỗi tuần ở các quán đã xác minh. Hiện chỉ nhận người từ 18 tuổi.">Việc làm lâu dài</PageTitle>
 
       <Link href="/my-applications" className={`${btn('secondary')} sm:w-auto`}>
         <ClipboardList className="h-5 w-5" aria-hidden="true" />
