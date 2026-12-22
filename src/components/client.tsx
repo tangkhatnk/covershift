@@ -5,10 +5,10 @@ import { usePathname } from 'next/navigation';
 import { useActionState, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useFormStatus } from 'react-dom';
 import {
-  Bell, Briefcase, Building2, CalendarCheck, ChartColumn, Check, CircleUser, CirclePlus, Copy, Ellipsis, Flag, LayoutDashboard,
-  LoaderCircle, LogOut, Palette, Printer, ScrollText, Search, Settings, Share2, Star, Store, UserPlus, UserRound, Users, type LucideIcon,
+  Bell, Briefcase, Building2, CalendarCheck, ChartColumn, ChartGantt, Check, CircleUser, CirclePlus, Columns3, Copy, Ellipsis, Flag, LayoutDashboard, LayoutGrid,
+  LoaderCircle, LogOut, Palette, Printer, Rows3, ScrollText, Search, Settings, Share2, Star, Store, Table2, UserPlus, UserRound, Users, type LucideIcon,
 } from 'lucide-react';
-import { SITE_URL } from '@/lib/constants';
+import { SITE_URL, VIEW_LABEL, viewCookie, type View } from '@/lib/constants';
 import type { ActionState, Role } from '@/lib/types';
 import { Alert, btn, type BtnVariant, type Tone } from './ui';
 
@@ -482,6 +482,33 @@ export function AppShell({ role, signedIn, unread, userName, homeHref, footer, c
         </>
       ) : null}
     </>
+  );
+}
+
+const VIEW_ICON: Record<View, LucideIcon> = { khung: LayoutGrid, dong: Rows3, cot: Columns3, gio: ChartGantt, bang: Table2 };
+
+/**
+ * Chọn kiểu xem danh sách. Link thật (`?xem=`), server dựng lại trang; bấm thì nhớ thêm vào cookie để lần sau mở trang vẫn giữ.
+ * `params`: tham số đang có cần giữ (bộ lọc, tìm kiếm). Bảng chỉ mời từ `xl` vì cần bề ngang; dưới đó nó hiện như Dòng nên nút Dòng sáng.
+ */
+export function ViewSwitch({ base, view, options, params = {} }: { base: string; view: View; options: readonly View[]; params?: Record<string, string> }) {
+  return (
+    <nav aria-label="Kiểu xem" className="flex w-full gap-1 rounded-ui border border-rule bg-white p-1 sm:w-fit">
+      {options.map((v) => {
+        const Icon = VIEW_ICON[v];
+        const on = v === view;
+        const tone = on ? 'bg-brand text-white' : v === 'dong' && view === 'bang' ? 'max-xl:bg-brand max-xl:text-white xl:text-ink xl:hover:bg-brand-tint' : 'text-ink hover:bg-brand-tint';
+        return (
+          <Link key={v} href={`${base}?${new URLSearchParams([...Object.entries(params).filter(([, x]) => x), ['xem', v]])}`} scroll={false}
+            aria-current={on ? 'true' : undefined}
+            onClick={() => { document.cookie = `${viewCookie(base)}=${v}; path=/; max-age=31536000; samesite=lax`; }}
+            className={`min-h-[3rem] flex-1 flex-col items-center justify-center gap-1 whitespace-nowrap rounded-ui px-2 text-sm font-semibold sm:flex-row sm:gap-2 sm:px-4 sm:text-base ${v === 'bang' ? 'hidden xl:flex' : 'flex'} ${tone}`}>
+            <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+            {VIEW_LABEL[v]}
+          </Link>
+        );
+      })}
+    </nav>
   );
 }
 

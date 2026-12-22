@@ -89,3 +89,12 @@ export const AUDIT_ACTION_LABEL: Record<string, string> = {
   cancel_shift: 'Hủy ca',
   swap_roles: 'Đổi thứ tự chính/dự phòng',
 };
+
+// Kiểu xem danh sách (`ViewSwitch`, `ItemView`). `khung` là thẻ đầy đủ, luôn là mặc định.
+export const VIEW_LABEL = { khung: 'Khung', dong: 'Dòng', cot: 'Cột', gio: 'Theo giờ', bang: 'Bảng' } as const;
+export type View = keyof typeof VIEW_LABEL;
+export const SHIFT_VIEWS = ['khung', 'dong', 'cot', 'gio', 'bang'] as const satisfies readonly View[];
+export const JOB_VIEWS = ['khung', 'dong', 'cot', 'bang'] as const satisfies readonly View[];
+export const ADMIN_VIEWS = ['khung', 'dong', 'bang'] as const satisfies readonly View[];
+/** Tên cookie nhớ kiểu xem của một trang (chỉ là sở thích giao diện). */
+export const viewCookie = (base: string) => `xem${base.replaceAll('/', '-')}`;
