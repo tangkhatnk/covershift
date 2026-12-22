@@ -245,7 +245,7 @@ const ADMIN_MORE: NavItem[] = [
 
 const BARE = /^\/(confirm|consent|p|f|s)(\/|$)/; // trang token / công khai (hồ sơ, quán, ca chia sẻ): không có nav chính
 const SELF_LAID_OUT = /^\/(f|s|login)(\/|$)/; // có khối màu tràn mép: trang tự dựng bố cục như '/'
-const WIDE_EXACT = new Set(['/terms', '/privacy', '/shifts', '/my-shifts', '/employer', '/jobs', '/my-applications', '/employer/jobs']);
+const WIDE_EXACT = new Set(['/terms', '/privacy', '/shifts', '/my-shifts', '/employer', '/jobs', '/my-applications', '/employer/jobs', '/profile']);
 
 /**
  * Bề rộng nội dung theo đường dẫn: trang rộng (nhiều cột, bảng, danh sách + bản đồ) dùng max-w-6xl, còn lại max-w-3xl;
