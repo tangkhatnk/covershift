@@ -164,7 +164,7 @@ Khung do `AppShell` (`src/components/client.tsx`) dựng; `layout.tsx` chỉ tru
 | Chân trang | nền `brand-deep`, chứa `NO_FEE` và `DISCLAIMER`; có nav thì thêm padding đáy bằng `--chrome-bottom` | giống |
 | Nội dung | `mx-auto w-full px-4 py-6` | `lg:px-8 lg:py-8` |
 
-Bề rộng nội dung do `contentWidth(pathname)`: `/`, `/login`, `/f/[slug]` và `/s/[id]` tự dựng bố cục (không bị khung bao); `max-w-6xl` (72rem) cho `/terms`, `/privacy`, `/shifts`, `/shifts/[id]`, `/my-shifts`, `/jobs`, `/my-applications`, `/employer`, `/employer/jobs`, `/admin` và `/admin/*`; `max-w-3xl` (48rem) cho mọi trang còn lại. Trang token và công khai (`/confirm`, `/consent`, `/p`, `/f`, `/s`) và khi chưa đăng nhập, chưa đăng ký hoặc bị khóa: không có nav chính, chỉ thanh trên. Nhóm `lg:grid` hai cột cho danh sách ca + bản đồ (`ShiftExplorer`) và các lưới `md:grid-cols-2/3`. Breakpoint dùng: `sm` 640, `md` 768, `lg` 1024 (mặc định Tailwind, không khai lại). Tờ đọc `Doc`: cột 40rem căn giữa, mục lục dính bên phải `w-56` ở `lg`, trong `<details>` ở điện thoại.
+Bề rộng nội dung do `contentWidth(pathname)`: `/`, `/login`, `/f/[slug]` và `/s/[id]` tự dựng bố cục (không bị khung bao); `max-w-6xl` (72rem) cho `/terms`, `/privacy`, `/shifts`, `/shifts/[id]`, `/my-shifts`, `/profile`, `/jobs`, `/my-applications`, `/employer`, `/employer/jobs`, `/admin` và `/admin/*`; `max-w-3xl` (48rem) cho mọi trang còn lại. Trang token và công khai (`/confirm`, `/consent`, `/p`, `/f`, `/s`) và khi chưa đăng nhập, chưa đăng ký hoặc bị khóa: không có nav chính, chỉ thanh trên. Nhóm `lg:grid` hai cột cho danh sách ca + bản đồ (`ShiftExplorer`) và các lưới `md:grid-cols-2/3`. Breakpoint dùng: `sm` 640, `md` 768, `lg` 1024 (mặc định Tailwind, không khai lại). Tờ đọc `Doc`: cột 40rem căn giữa, mục lục dính bên phải `w-56` ở `lg`, trong `<details>` ở điện thoại.
 
 Khoảng cách luôn là bội của `0.5rem` (9px ở cỡ gốc): `gap-2`, `p-4`, `py-6`, `lg:py-8`. Nút và ô nhập cao tối thiểu `3rem` (54px). `scroll-padding` của `<html>` theo `--chrome-top`/`--chrome-bottom`. In (`@media print`): ẩn mọi phần có `data-chrome`, bỏ padding và giới hạn bề rộng của `main`, nền trắng.
 
@@ -318,13 +318,14 @@ CSS, trừ một chỗ có JS là `DayStory` ở trang chủ (đọc vị trí c
 | Đăng nhập | `/login` | dải tiêu đề rồi ba ô màu tràn mép, mỗi vai một ô đúng màu của vai: tím, vàng, mực đậm. |
 | Public | `/f/[slug]` (trang quán), `/s/[id]` (ca chia sẻ) | không nav chính; tự dựng bố cục (`SELF_LAID_OUT`). Dải đầu `PublicBand` nền `brand-deep` nối liền thanh trên: tên quán hoặc loại việc trắng khổ lớn như `PageTitle`, phụ đề `brand-tint`; thân `PublicBody` `max-w-3xl`; thẻ ca có thước giờ. Không SĐT, không chuyển động; mở trong trình duyệt nhúng của Zalo. Người làm đang hoạt động mở `/s/[id]` thấy nút "Mở ca trong ứng dụng"; người khác thấy "Đăng nhập để nhận ca". |
 | Operate | mọi trang trong app (người làm, chủ quán, nhóm vận hành, gồm `/jobs`, `/my-applications`, `/notifications`), trang token `/confirm`, `/consent` | `PageTitle` (dải màu của vai) rồi các mô-đun xếp dọc, ca là `ShiftSlab`; một hành động chính nổi bật; trang rộng (`max-w-6xl`) dùng nhiều cột và bảng thật. |
+| Portfolio | `/profile` (chính chủ), `/p/[slug]` (trang chia sẻ, có bản in) | thân dùng chung `Portfolio` (`src/components/portfolio.tsx`): bốn số liệu, việc đã làm kèm số ca, các ca với ngày khổ lớn và nhận xét của quán. `/profile`: `PageTitle` là tên người làm, cột trái là portfolio và bảng giờ rảnh, cột phải là phần riêng tư (chia sẻ, giờ tuần này, lịch sử), form sửa thông tin nằm trong `Disclosure` cuối trang. Danh sách hoàn thiện hồ sơ chỉ hiện khi chưa đủ 4/4, thẻ phụ huynh chỉ hiện khi chưa duyệt. Ca chờ quán xác nhận chỉ có ở `/profile`. |
 | Read | `/terms`, `/privacy` | `Doc`: cột đọc 40rem, mục lục, `leading-relaxed`. |
 
 ## Known gaps
 
 Ghi nhận hiện trạng, không phải quy tắc cho trang mới. Mục (a)-(e) do người rà soát giao diện nêu; tài liệu này chưa tự kiểm lại bằng trình duyệt.
 
-- (a) Ô số liệu lớn ở `/p/[slug]`, `/profile`, `/admin/workers` còn là hạng mục chưa làm lại (theo người rà soát; chưa tự kiểm).
+- (a) Ô số liệu lớn ở `/admin/workers` còn là hạng mục chưa làm lại (theo người rà soát; chưa tự kiểm).
 - (b) Nhãn nav dưới của nhóm vận hành (4 mục + "Thêm") vừa vặn ở 360px nhưng sát lề trái/phải; không còn xuống 2 dòng.
 - (d) Pin dạng số ở bản đồ cơ sở (`/admin/facilities`) chưa có chú giải.
 - (e) Chưa thử trong trình duyệt nhúng thật của Zalo/Facebook.
