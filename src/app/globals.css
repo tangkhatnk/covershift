@@ -115,6 +115,13 @@ a {
 .slab { container-type: inline-size; }
 .slab-time { font-size: 3rem; font-size: clamp(2.25rem, 22cqw, 7rem); line-height: 1.15; letter-spacing: -0.02em; }
 
+/* Chấm sao: tô từ sao đầu tới sao đang chọn. `~` nhìn về phía sau nên DOM vẫn đúng thứ tự 1 đến 5 (phím mũi tên không bị ngược).
+   Rê chuột khi chưa chọn thì xem trước mức đó, nhạt hơn. */
+.star-pick label:has(:checked) svg, .star-pick label:has(~ label :checked) svg { fill: rgb(var(--c-accent)); stroke: rgb(var(--c-brand-deep)); }
+@media (hover: hover) and (pointer: fine) {
+  .star-pick:not(:has(:checked)) label:hover svg, .star-pick:not(:has(:checked)) label:has(~ label:hover) svg { fill: rgb(var(--c-accent-tint)); stroke: rgb(var(--c-brand-deep)); }
+}
+
 /* <details> dùng làm menu "Thêm": bỏ mũi tên mặc định của trình duyệt. */
 summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
