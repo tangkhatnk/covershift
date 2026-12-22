@@ -1,7 +1,7 @@
 -- =====================================================================
 -- SafeShift — seed demo. Chạy lại bao nhiêu lần cũng được (tự xóa dữ liệu demo cũ).
 -- 1 admin, 9 chủ quán (mỗi chủ một quán; 9 quán thật ở Vũng Tàu, chỉ dùng tên, địa chỉ và hotline công khai của quán,
--- theo chỉ thị chủ dự án 19/11/2026; tên chủ quán là tên giả), 10 người làm (3 người dưới 18), 12 ca đủ trạng thái,
+-- theo chỉ thị chủ dự án 19/11/2026; tên chủ quán là tên giả), 10 người làm (3 người dưới 18), 15 ca đủ trạng thái,
 -- 6 tin tuyển dụng lâu dài và 7 đơn ứng tuyển (cần migration 0003), 6 thông báo, 2 đánh giá quán và mã trang quán
 -- (cần migration 0004). CẦN 0004 ĐÃ ÁP trước khi chạy seed này: hotline 8 và 11 chữ số của 3 quán chỉ qua được ràng buộc
 -- SĐT đã nới ở 0004, và cột `public_slug`, bảng `notifications`, `facility_reviews` cũng có từ 0004.
@@ -11,6 +11,6 @@
 -- Chạy lại seed để khôi phục dữ liệu mẫu. Không xóa user demo bằng tay (lỗi khóa ngoại 23503);
 -- nếu cần dọn, dùng supabase/xoa_du_lieu_demo.sql.
 -- Từ migration 0005, dữ liệu mẫu nằm trong hàm public._reset_demo() (Supabase cũng tự chạy hàm này lúc 03:00 giờ Việt Nam
--- bằng pg_cron). CẦN 0005 ĐÃ ÁP trước khi chạy file này; chưa áp thì lỗi "function public._reset_demo() does not exist".
+-- bằng pg_cron); bản mới nhất của hàm ở migration 0006. CẦN 0005 ĐÃ ÁP trước khi chạy file này; chưa áp thì lỗi "function public._reset_demo() does not exist".
 -- =====================================================================
 select public._reset_demo();

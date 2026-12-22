@@ -216,8 +216,8 @@ select pg_temp.t_err('5i. anon không đọc được bảng token', null,
   $$select count(*) from shift_confirmation_tokens$$, '%permission denied%', 'anon');
 select pg_temp.t_err('5j. Người đăng nhập cũng không đọc được bảng token', 'a0000000-0000-4000-a000-000000000001',
   $$select count(*) from shift_confirmation_tokens$$, '%permission denied%', 'authenticated');
-select pg_temp.t_true('5k. Ca đã xác nhận xuất hiện trong hồ sơ ca làm', 'a0000000-0000-4000-a000-000000000001',
-  $$select (get_public_profile('demo-minh-anh') ->> 'confirmed_shifts')::int = 1$$);
+select pg_temp.t_true('5k. Ca đã xác nhận xuất hiện trong hồ sơ ca làm (3 ca mẫu của seed + ca vừa xác nhận ở 5c)', 'a0000000-0000-4000-a000-000000000001',
+  $$select (get_public_profile('demo-minh-anh') ->> 'confirmed_shifts')::int = 4$$);
 
 -- ---------------------------------------------------------------
 -- 6. Nhận ca / chỗ cuối cùng (kiểm tra tuần tự; chạy đua thật: `npm run race` trong db-test)
