@@ -1,17 +1,21 @@
 import Link from 'next/link';
 import { resolveReport } from '@/app/actions';
-import { ActionForm, SubmitButton } from '@/components/client';
+import { ActionForm, SubmitButton, ViewSwitch } from '@/components/client';
 import { Alert, Badge, Card, DemoPhoneNote, Empty, Field, PageTitle, Tel, inputCls } from '@/components/ui';
+import { ItemView, type Item } from '@/components/views';
 import { requireRole } from '@/lib/auth';
 import { friendlyError } from '@/lib/errors';
-import { REPORT_KIND_LABEL } from '@/lib/constants';
+import { ADMIN_VIEWS, REPORT_KIND_LABEL } from '@/lib/constants';
 import { fmtDateTime } from '@/lib/format';
+import { getView } from '@/lib/view';
 import type { AdminReport } from '@/lib/types';
 import { Pager, pageOf } from '../pager';
 
 export const metadata = { title: 'Hộp báo cáo' };
 
-const PAGE_SIZE = 8;
+const PAGE_SIZE = 8; // thẻ đầy đủ
+const PAGE_SIZE_COMPACT = 20;
+const HEADS = ['Nội dung', 'Lúc', 'Quán', 'Người gửi', 'Trạng thái'];
 
 function Kind({ r }: { r: AdminReport }) {
   const open = r.status === 'open';
@@ -76,9 +80,11 @@ function Resolve({ r }: { r: AdminReport }) {
   );
 }
 
-export default async function ReportsPage({ searchParams }: { searchParams: Promise<{ trang?: string | string[] }> }) {
+export default async function ReportsPage({ searchParams }: { searchParams: Promise<{ trang?: string | string[]; xem?: string | string[]; mo?: string | string[] }> }) {
   const { supabase } = await requireRole('admin');
   const sp = await searchParams;
+  const view = await getView('/admin/reports', sp.xem, ADMIN_VIEWS);
+  const size = view === 'khung' ? PAGE_SIZE : PAGE_SIZE_COMPACT;
   const { data, error } = await supabase.rpc('admin_list_reports');
   if (error) {
     return (
@@ -90,8 +96,25 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   }
   const list = (data ?? []) as AdminReport[];
   const openCount = list.filter((r) => r.status === 'open').length;
-  const { page, pages } = pageOf(sp.trang, list.length, PAGE_SIZE);
-  const shown = list.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const { page, pages } = pageOf(sp.trang, list.length, size);
+  const shown = list.slice((page - 1) * size, page * size);
+  const body = (r: AdminReport) => (
+    <div className="space-y-4">
+      <div className="grid gap-4 lg:grid-cols-2 lg:gap-8">
+        <Body r={r} />
+        <Related r={r} />
+      </div>
+      {r.status === 'open' ? <Resolve r={r} /> : null}
+    </div>
+  );
+  const items = (): Item[] => shown.map((r) => {
+    const title = r.body.length > 90 ? `${r.body.slice(0, 90)}…` : r.body;
+    return {
+      id: r.id, open: sp.mo === r.id, detail: body(r), href: `/admin/reports?trang=${page}&xem=dong&mo=${r.id}#ca-${r.id}`,
+      media: null, title, sub: [fmtDateTime(r.created_at), r.facility_name, r.reporter_name].filter(Boolean).join(' · '), badges: <Kind r={r} />,
+      cells: [fmtDateTime(r.created_at), r.facility_name ?? '—', r.reporter_name ?? '—', <Kind key="k" r={r} />],
+    };
+  });
   return (
     <div className="space-y-6">
       <PageTitle sub="Hiện tối đa 300 báo cáo gần nhất.">Hộp báo cáo</PageTitle>
@@ -102,20 +125,15 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
         <Empty>Chưa có báo cáo nào.</Empty>
       ) : (
         <>
-          {/* Một thẻ cho mỗi báo cáo ở mọi bề rộng; từ 1024px nội dung và người liên quan chia hai cột. */}
-          <div className="space-y-4">
-            {shown.map((r) => (
-              <Card key={r.id} tab={<><Kind r={r} /><span className="text-base text-ink-soft">{fmtDateTime(r.created_at)}</span></>}>
-                <div className="space-y-4">
-                  <div className="grid gap-4 lg:grid-cols-2 lg:gap-8">
-                    <Body r={r} />
-                    <Related r={r} />
-                  </div>
-                  {r.status === 'open' ? <Resolve r={r} /> : null}
-                </div>
-              </Card>
-            ))}
-          </div>
+          <ViewSwitch base="/admin/reports" view={view} options={ADMIN_VIEWS} />
+          {/* Khung: một thẻ cho mỗi báo cáo; từ 1024px nội dung và người liên quan chia hai cột. */}
+          {view === 'khung' ? (
+            <div className="space-y-4">
+              {shown.map((r) => (
+                <Card key={r.id} tab={<><Kind r={r} /><span className="text-base text-ink-soft">{fmtDateTime(r.created_at)}</span></>}>{body(r)}</Card>
+              ))}
+            </div>
+          ) : <ItemView view={view} items={items()} heads={HEADS} />}
           <Pager base="/admin/reports" page={page} pages={pages} />
         </>
       )}

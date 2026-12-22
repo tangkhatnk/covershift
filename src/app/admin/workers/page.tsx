@@ -1,20 +1,24 @@
 import Link from 'next/link';
 import { reviewWorker, setAccountStatus } from '@/app/actions';
-import { ActionForm, SubmitButton } from '@/components/client';
+import { ActionForm, SubmitButton, ViewSwitch } from '@/components/client';
 import { Search } from 'lucide-react';
 import { Alert, Badge, Card, Disclosure, Empty, Field, PageTitle, Tel, btn, inputCls } from '@/components/ui';
 import { PixelAvatar } from '@/components/pixel';
+import { ItemView, type Item } from '@/components/views';
 import { Pager, pageOf } from '../pager';
 import { requireRole } from '@/lib/auth';
 import { friendlyError } from '@/lib/errors';
-import { APPROVAL_LABEL, AREA_LABEL, AVAILABILITY_LABEL, CONSENT_LABEL } from '@/lib/constants';
+import { ADMIN_VIEWS, APPROVAL_LABEL, AREA_LABEL, AVAILABILITY_LABEL, CONSENT_LABEL } from '@/lib/constants';
 import { fmtDateTime, fmtPlainDate } from '@/lib/format';
+import { getView } from '@/lib/view';
 import type { AdminWorker } from '@/lib/types';
 
 export const metadata = { title: 'Duyệt người làm' };
 
 const APPROVAL_TONE = { pending: 'amber', approved: 'green', rejected: 'gray' } as const;
-const PAGE_SIZE = 4;
+const PAGE_SIZE = 4; // thẻ đầy đủ
+const PAGE_SIZE_COMPACT = 20;
+const HEADS = ['Người làm', 'Tuổi', 'Trường, lớp', 'Khu vực', 'Ca đã xác nhận', 'Hủy sát giờ', 'Không đến', 'Trạng thái'];
 
 // Bỏ dấu để gõ "nguyen" vẫn ra "Nguyễn". Chỉ tìm theo tên, trường, lớp: không tìm theo SĐT (tránh đưa SĐT lên URL).
 const fold = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
@@ -156,9 +160,11 @@ function Actions({ w }: { w: AdminWorker }) {
   );
 }
 
-export default async function WorkersPage({ searchParams }: { searchParams: Promise<{ loc?: string | string[]; q?: string | string[]; trang?: string | string[] }> }) {
+export default async function WorkersPage({ searchParams }: { searchParams: Promise<{ loc?: string | string[]; q?: string | string[]; trang?: string | string[]; xem?: string | string[]; mo?: string | string[] }> }) {
   const { supabase } = await requireRole('admin');
   const sp = await searchParams;
+  const view = await getView('/admin/workers', sp.xem, ADMIN_VIEWS);
+  const size = view === 'khung' ? PAGE_SIZE : PAGE_SIZE_COMPACT;
   const raw = Array.isArray(sp.loc) ? sp.loc[0] : sp.loc;
   const q = (Array.isArray(sp.q) ? sp.q[0] : sp.q)?.trim().slice(0, 60) ?? '';
   const filter: Filter = FILTERS.includes(raw as Filter) ? (raw as Filter) : 'tat-ca';
@@ -184,13 +190,36 @@ export default async function WorkersPage({ searchParams }: { searchParams: Prom
     : all;
   const needle = fold(q);
   const matched = needle ? byFilter.filter((w) => fold(`${w.full_name} ${w.school} ${w.class_name ?? ''}`).includes(needle)) : byFilter;
-  const { page, pages } = pageOf(sp.trang, matched.length, PAGE_SIZE);
-  const list = matched.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const { page, pages } = pageOf(sp.trang, matched.length, size);
+  const list = matched.slice((page - 1) * size, page * size);
   const keep = { loc: filter === 'tat-ca' ? '' : filter, q };
   const qs = (p: Record<string, string>) => {
     const t = new URLSearchParams(Object.entries(p).filter(([, v]) => v)).toString();
     return t ? `/admin/workers?${t}` : '/admin/workers';
   };
+
+  const body = (w: AdminWorker) => (
+    <div className="space-y-4">
+      <div className="grid gap-4 lg:grid-cols-3 lg:gap-8">
+        <div><Identity w={w} /></div>
+        <Contact w={w} />
+        <Stats w={w} />
+      </div>
+      <Consent w={w} />
+      <div className="border-t border-rule pt-2"><Actions w={w} /></div>
+    </div>
+  );
+  const items = (): Item[] => list.map((w) => ({
+    id: w.user_id, open: sp.mo === w.user_id, detail: body(w),
+    href: `${qs({ ...keep, trang: String(page), xem: 'dong', mo: w.user_id })}#ca-${w.user_id}`,
+    media: <PixelAvatar name={w.full_name} />,
+    title: w.full_name,
+    sub: <>{w.age} tuổi · {w.school}{w.class_name ? ` · ${w.class_name}` : ''} · {w.confirmed} ca đã xác nhận</>,
+    badges: <Badges w={w} />,
+    cells: [w.age, `${w.school}${w.class_name ? ` · ${w.class_name}` : ''}`, AREA_LABEL[w.area], w.confirmed,
+      <span key="l" className={w.late_cancels ? 'font-bold text-danger' : ''}>{w.late_cancels}</span>,
+      <span key="n" className={w.no_shows ? 'font-bold text-danger' : ''}>{w.no_shows}</span>, <Badges key="b" w={w} />],
+  }));
 
   return (
     <div className="space-y-6">
@@ -222,24 +251,15 @@ export default async function WorkersPage({ searchParams }: { searchParams: Prom
       ) : (
         <>
           <p className="text-base text-ink-soft">
-            Hiện {(page - 1) * PAGE_SIZE + 1}–{(page - 1) * PAGE_SIZE + list.length} trong {matched.length} người.
+            Hiện {(page - 1) * size + 1}–{(page - 1) * size + list.length} trong {matched.length} người.
           </p>
-          {/* Một thẻ cho mỗi người ở mọi bề rộng; từ 1024px phần thông tin chia ba cột, thao tác trải hết bề ngang. */}
-          <div className="space-y-4">
-            {list.map((w) => (
-              <Card key={w.user_id} tab={<Badges w={w} />}>
-                <div className="space-y-4">
-                  <div className="grid gap-4 lg:grid-cols-3 lg:gap-8">
-                    <div><Identity w={w} /></div>
-                    <Contact w={w} />
-                    <Stats w={w} />
-                  </div>
-                  <Consent w={w} />
-                  <div className="border-t border-rule pt-2"><Actions w={w} /></div>
-                </div>
-              </Card>
-            ))}
-          </div>
+          <ViewSwitch base="/admin/workers" view={view} options={ADMIN_VIEWS} params={keep} />
+          {/* Khung: một thẻ cho mỗi người; từ 1024px phần thông tin chia ba cột, thao tác trải hết bề ngang. */}
+          {view === 'khung' ? (
+            <div className="space-y-4">
+              {list.map((w) => <Card key={w.user_id} tab={<Badges w={w} />}>{body(w)}</Card>)}
+            </div>
+          ) : <ItemView view={view} items={items()} heads={HEADS} />}
           <Pager base="/admin/workers" params={keep} page={page} pages={pages} />
         </>
       )}
