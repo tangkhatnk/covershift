@@ -76,11 +76,11 @@ export default async function EmployerJobPage({ params }: { params: Promise<{ id
         </p>
         {isOwner && j.status === 'open' ? (
           <div className="mt-4 border-t border-rule pt-4">
-            <p className="mb-4 text-base text-ink-soft">Đóng tin khi đã đủ người hoặc không cần tuyển nữa. Tin đã đóng không mở lại được, chỉ đăng tin mới.</p>
+            <p className="mb-4 text-base text-ink-soft">Đủ người hoặc không tuyển nữa thì anh/chị đóng tin. Đóng rồi không mở lại được, muốn tuyển tiếp phải đăng tin mới.</p>
             <ActionForm action={closeJobPost}>
               <input type="hidden" name="job_id" value={j.id} />
               <div className="sm:max-w-xs">
-                <SubmitButton variant="danger" confirm="Đóng tin này? Người làm sẽ không nộp đơn mới được nữa.">Đóng tin</SubmitButton>
+                <SubmitButton variant="danger" confirm="Đóng tin này? Sẽ không ai nộp đơn được nữa.">Đóng tin</SubmitButton>
               </div>
             </ActionForm>
           </div>
@@ -122,7 +122,7 @@ export default async function EmployerJobPage({ params }: { params: Promise<{ id
         )}
         {isOwner ? (
           <p className="text-base text-ink-soft">
-            Số điện thoại chỉ hiện sau khi anh/chị chọn người vào vòng tiếp theo. Anh/chị tự thỏa thuận lương và điều kiện với người làm; không thu phí, đặt cọc hay giữ giấy tờ.
+            Anh/chị chọn ai vào vòng tiếp theo thì mới thấy số điện thoại của người đó. Lương và điều kiện làm việc do hai bên tự thỏa thuận. Anh/chị không được thu phí, bắt đặt cọc hay giữ giấy tờ.
           </p>
         ) : null}
       </section>

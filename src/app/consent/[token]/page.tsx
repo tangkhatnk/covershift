@@ -33,7 +33,7 @@ export default async function ParentalConsentPage({ params }: { params: Promise<
         <PageTitle>{TITLE}</PageTitle>
         {v.state === 'submitted' ? (
           <Alert tone="green">
-            <span className="text-lg font-semibold">Phiếu đồng ý đã được gửi. Cảm ơn anh/chị.</span>
+            <span className="text-lg font-semibold">Đã nhận được phiếu đồng ý. Cảm ơn anh/chị.</span>
             <span className="mt-2 block">Nhóm vận hành sẽ xem và duyệt hồ sơ của con. Anh/chị không cần làm gì thêm.</span>
           </Alert>
         ) : v.state === 'expired' ? (
@@ -46,7 +46,7 @@ export default async function ParentalConsentPage({ params }: { params: Promise<
               <span className="text-lg">Link không hợp lệ. Anh/chị nhờ con gửi lại link trong mục Hồ sơ.</span>
             </Alert>
             <p className="text-base text-ink">
-              Link có thể bị sai, đã dùng hoặc đã hết hạn. Nếu con cũng không lấy lại được link, anh/chị liên hệ nhóm vận hành
+              Có thể link bị chép thiếu, đã dùng hoặc đã hết hạn. Nếu con cũng không lấy lại được link, anh/chị liên hệ nhóm vận hành
               qua kênh đã được thông báo khi đăng ký.
             </p>
           </>
@@ -69,9 +69,9 @@ export default async function ParentalConsentPage({ params }: { params: Promise<
           <li>{DISCLAIMER}</li>
           <li>Con chỉ nhận được ca <b>trong khung 06:00–22:00</b>, tối đa <b>8 giờ một ca</b> và <b>40 giờ một tuần</b>.</li>
           <li>Chỉ có 7 loại việc nhẹ: {jobs}. Không có việc liên quan đến: {PROHIBITED_TEXT}.</li>
-          <li>Nơi thuê đã được nhóm vận hành đến tận nơi xác minh.</li>
-          <li><b>{NO_FEE}</b> Không đặt cọc, không giữ giấy tờ.</li>
-          <li>Số điện thoại của anh/chị chỉ nhóm vận hành thấy, để liên hệ khi cần.</li>
+          <li>Nhóm vận hành đã đến tận nơi xác minh từng quán.</li>
+          <li><b>{NO_FEE}</b> Quán cũng không được bắt đặt cọc hay giữ giấy tờ.</li>
+          <li>Chỉ nhóm vận hành thấy số điện thoại của anh/chị, để liên hệ khi cần.</li>
         </ul>
       </Card>
 

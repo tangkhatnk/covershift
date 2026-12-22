@@ -23,7 +23,7 @@ export default async function NewJobPage() {
         <Alert tone={facility?.status === 'removed' ? 'red' : 'amber'}>
           {facility?.status === 'removed'
             ? 'Cơ sở của anh/chị đã bị gỡ khỏi SafeShift nên không đăng tin được.'
-            : 'Cơ sở đang chờ nhóm vận hành đến xác minh. Sau khi xác minh anh/chị mới đăng tin được.'}
+            : 'Nhóm vận hành chưa đến xác minh quán. Xác minh xong là anh/chị đăng tin được.'}
         </Alert>
         <Link href="/employer/jobs" className={`${btn('secondary')} sm:w-auto`}>Về tin tuyển dụng</Link>
       </div>
@@ -42,7 +42,7 @@ export default async function NewJobPage() {
 
   return (
     <div className="space-y-6">
-      <PageTitle sub="Điền xong bấm Đăng tin. Tin không sửa được, chỉ đóng và đăng lại.">Đăng tin tuyển dụng</PageTitle>
+      <PageTitle sub="Đăng rồi không sửa được, muốn sửa phải đóng tin và đăng lại.">Đăng tin tuyển dụng</PageTitle>
 
       <ActionForm action={createJobPost} resetOnOk>
         <div className="grid grid-cols-2 gap-4">
@@ -101,7 +101,7 @@ export default async function NewJobPage() {
             </Field>
           </div>
           <div className="col-span-2">
-            <Field label="Mô tả công việc (không bắt buộc)" hint="Tối đa 2000 ký tự. Người làm đã được duyệt đều đọc được mô tả này, nên đừng ghi số điện thoại cá nhân vào đây.">
+            <Field label="Mô tả công việc (không bắt buộc)" hint="Người làm đã duyệt đều đọc được mô tả này, nên đừng ghi số điện thoại cá nhân. Tối đa 2000 ký tự.">
               <textarea name="description" rows={5} maxLength={2000} className={inputCls} />
             </Field>
           </div>

@@ -113,7 +113,7 @@ export function ConfirmForm({ token, workers }: { token: string; workers: Worker
 
                 <fieldset className="min-w-0">
                   <legend className="mb-2 text-base font-semibold text-ink">
-                    Chấm điểm {a.rating ? <span className="font-normal text-ink-soft">— {a.rating}/5 sao</span> : null}
+                    Chấm điểm {a.rating ? <span className="font-normal text-ink-soft">{a.rating}/5 sao</span> : null}
                   </legend>
                   <div className="grid grid-cols-5 gap-2">
                     {[1, 2, 3, 4, 5].map((n) => (
@@ -134,7 +134,7 @@ export function ConfirmForm({ token, workers }: { token: string; workers: Worker
                     className={inputCls}
                   />
                   <span className="mt-2 block text-base text-ink-soft">
-                    Tối đa 500 ký tự. Nhận xét sẽ hiện trên hồ sơ ca làm công khai của người làm.
+                    Nhận xét hiện trên hồ sơ ca làm công khai của bạn này. Tối đa 500 ký tự.
                   </span>
                 </label>
               </>
@@ -142,7 +142,7 @@ export function ConfirmForm({ token, workers }: { token: string; workers: Worker
 
             {a.attended === 'no' ? (
               <p className="rounded-ui bg-danger-tint px-4 py-2 text-base text-danger">
-                Nhóm vận hành sẽ được báo là bạn này không đến ca.
+                Nhóm vận hành sẽ biết là bạn này không đến ca.
               </p>
             ) : null}
           </fieldset>
@@ -158,7 +158,7 @@ export function ConfirmForm({ token, workers }: { token: string; workers: Worker
       ) : null}
       {/* Không dùng window.confirm: chủ quán thường mở link này trong Zalo, trình duyệt nhúng có thể bỏ qua hộp thoại
           và trả "không" ngay — nút sẽ như bị liệt. Thay bằng câu nhắc cố định ngay trên nút. */}
-      <p className="text-base font-medium text-ink">Kiểm tra lại các lựa chọn. Sau khi gửi sẽ không sửa lại được.</p>
+      <p className="text-base font-medium text-ink">Anh/chị xem lại một lượt nhé, gửi rồi là không sửa được.</p>
       {/* Nút gửi to hơn nút thường: việc duy nhất của trang. SubmitButton không nhận className nên chỉnh qua phần tử bao. */}
       <div className="[&_button]:!min-h-[4rem] [&_button]:!text-xl">
         <SubmitButton>Gửi xác nhận</SubmitButton>

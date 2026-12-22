@@ -34,7 +34,7 @@ export default async function NewShiftPage({ searchParams }: { searchParams: Pro
         <Alert tone={facility?.status === 'removed' ? 'red' : 'amber'}>
           {facility?.status === 'removed'
             ? 'Cơ sở của anh/chị đã bị gỡ khỏi SafeShift nên không đăng ca được.'
-            : 'Cơ sở đang chờ nhóm vận hành đến xác minh. Sau khi xác minh anh/chị mới đăng ca được.'}
+            : 'Nhóm vận hành chưa đến xác minh quán. Xác minh xong là anh/chị đăng ca được.'}
         </Alert>
         <Link href="/employer" className={`${btn('secondary')} sm:w-auto`}>Về trang ca của quán</Link>
       </div>
@@ -53,15 +53,15 @@ export default async function NewShiftPage({ searchParams }: { searchParams: Pro
 
   return (
     <div className="space-y-6">
-      <PageTitle sub="Điền xong bấm Đăng ca. Chỉ mất khoảng 1 phút.">Đăng ca mới</PageTitle>
+      <PageTitle sub="Anh/chị điền chừng 1 phút là xong.">Đăng ca mới</PageTitle>
 
       {src ? (
         <Alert tone="blue">
-          Đang đăng lại ca cũ. Ngày làm đã đặt sang ngày mai, anh/chị kiểm lại ngày và giờ rồi tick cam kết.{' '}
+          Thông tin bên dưới lấy từ ca cũ, ngày làm đổi sang ngày mai. Anh/chị xem lại ngày giờ rồi tick ô cam kết nhé.{' '}
           <Link href="/employer/new-shift" className="inline-flex min-h-[3rem] items-center font-semibold underline underline-offset-4">Đăng ca trống</Link>
         </Alert>
       ) : raw ? (
-        <Alert tone="amber">Không tìm thấy ca cũ để đăng lại. Anh/chị điền ca mới bên dưới.</Alert>
+        <Alert tone="amber">Không tìm thấy ca cũ để đăng lại. Anh/chị điền ca mới bên dưới nhé.</Alert>
       ) : null}
 
       <ActionForm action={createShift}>
@@ -110,7 +110,7 @@ export default async function NewShiftPage({ searchParams }: { searchParams: Pro
           </div>
 
           <div className="col-span-full">
-            <Field label="Mô tả công việc (không bắt buộc)" hint="Ví dụ: bưng bê, dọn bàn; mặc áo tối màu. Mô tả hiện công khai khi ca được chia sẻ: đừng ghi số điện thoại cá nhân.">
+            <Field label="Mô tả công việc (không bắt buộc)" hint="Ví dụ: bưng bê, dọn bàn, mặc áo tối màu. Ai có link ca cũng đọc được, nên đừng ghi số điện thoại cá nhân.">
               <textarea name="description" rows={3} maxLength={500} defaultValue={src?.description ?? ''} className={inputCls} />
             </Field>
           </div>
@@ -118,7 +118,7 @@ export default async function NewShiftPage({ searchParams }: { searchParams: Pro
 
         <div className="space-y-4">
           <Check name="urgent" defaultChecked={src?.urgent}>
-            <b>Ca gấp</b>: cần người ngay, ca sẽ được đánh dấu GẤP.
+            <b>Ca gấp</b>, cần người ngay. Thẻ ca sẽ có chữ GẤP.
           </Check>
           <Check name="allow_minor" defaultChecked={src?.allow_minor}>
             <b>Nhận người dưới 18 tuổi</b>
@@ -137,7 +137,7 @@ export default async function NewShiftPage({ searchParams }: { searchParams: Pro
       {!from && recent.length ? (
         <Card>
           <Disclosure summary={<span>Đăng lại ca cũ ({recent.length})</span>}>
-            <p className="mt-2 text-base text-ink-soft">Bấm vào một ca để dùng lại. Anh/chị chỉ cần kiểm lại ngày.</p>
+            <p className="mt-2 text-base text-ink-soft">Anh/chị bấm vào ca muốn dùng lại rồi xem lại ngày là được.</p>
             <ul className="mt-2 divide-y divide-rule">
               {recent.map((s) => (
                 <li key={s.id}>
