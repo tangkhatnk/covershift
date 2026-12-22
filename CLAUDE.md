@@ -33,6 +33,15 @@ Hiện trạng (quyết định 17/11/2026): app là **bản mô phỏng**, ch�
 - Next 15: `params` / `searchParams` là `Promise`.
 - Không chạy `next dev` và `next build` cùng lúc (chung thư mục `.next`).
 
+## Thư viện chuyển động (chủ dự án duyệt ngày 27/11/2026)
+Được dùng `gsap`, `lenis` và component React Bits. Phần này được ưu tiên khi mâu thuẫn với quy định "chỉ CSS" trong `DESIGN.md`; các quy tắc khác giữ nguyên (bảng màu, `rounded-ui`, không gradient, không đổ bóng). Mặc định vẫn là CSS.
+- Cài `gsap`, `lenis` bằng `--save-exact`, commit kèm `package-lock.json`. Thư viện khác (`motion`, `three`, `ogl`...) phải được duyệt riêng.
+- React Bits: chép mã bản TypeScript + Tailwind của từng component cần dùng vào `src/components/`, không chạy `shadcn init`. Component cần thư viện ngoài `gsap` thì hỏi trước.
+- Chỉ import trong Client Component có dùng đến, không đưa vào bundle của trang không dùng. Thêm file `'use client'` mới thì cập nhật danh sách ở mục "Cách làm việc".
+- Không dùng ở `/confirm`, `/consent`, `/p`, `/f`, `/s` (mở từ trình duyệt nhúng của Zalo/Facebook).
+- Khi `prefers-reduced-motion: reduce`: bỏ trượt, co giãn và cuộn mượt của Lenis.
+- Trước khi merge: `npx tsc --noEmit`, `next build`, xem trên trình duyệt ở 360, 390, 414px.
+
 ## Subagent
 Mặc định mở `claude` là phiên thường, không tự chạy subagent (đã tắt ngày 22/11/2026; `.claude/settings.json` không còn khóa `agent`). Muốn chạy quy trình này thì mở bằng `claude --agent safeshift-lead`. Agent `safeshift-lead` chỉ điều phối, thiết kế và review cuối, không viết mã hay chạy test. Việc chạy qua `execution-manager` và tối đa 2 `worker`, cả hai chạy Sonnet 5.5, effort `high`.
 
