@@ -449,7 +449,12 @@ export function LiveRefresh({ intervalMs = 30000 }: { intervalMs?: number }) {
   const [pending, start] = useTransition();
   const [last, setLast] = useState<number | null>(null);
   // router.refresh() không cho biết khi nào xong, nên ghi mốc ngay lúc yêu cầu làm mới.
-  const run = () => { setLast(Date.now()); start(() => router.refresh()); };
+  // Chỉ lần bấm tay mới qua `start`: tự làm mới chạy ngầm, nút không mờ và không quay.
+  const run = (manual = false) => {
+    setLast(Date.now());
+    if (manual) start(() => router.refresh());
+    else router.refresh();
+  };
   const runRef = useRef(run);
   runRef.current = run;
   useEffect(() => setLast(Date.now()), []);
@@ -471,7 +476,7 @@ export function LiveRefresh({ intervalMs = 30000 }: { intervalMs?: number }) {
         <span className="whitespace-nowrap">Tự cập nhật</span> <span aria-hidden="true" className="max-sm:hidden">·</span>{' '}
         <span className="tabular max-sm:block">{last ? fmtTime(new Date(last).toISOString()) : '--:--'}</span>
       </p>
-      <button type="button" onClick={run} disabled={pending} className={`${btn('ghost', false)} !px-2`}>
+      <button type="button" onClick={() => run(true)} disabled={pending} className={`${btn('ghost', false)} !px-2`}>
         <RefreshCw className={`h-5 w-5 ${pending ? 'motion-safe:animate-spin' : ''}`} aria-hidden="true" />
         Làm mới
       </button>
