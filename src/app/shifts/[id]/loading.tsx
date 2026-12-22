@@ -7,7 +7,7 @@ export default function Loading() {
     <PageSkeleton
       lead="back"
       equal
-      boxes={['h-[14.75rem] lg:h-[12.25rem]', 'h-[6.5rem]', 'h-24 lg:h-[15rem]', 'h-[27rem] lg:h-[8.5rem]']}
+      boxes={['h-[20.75rem] lg:h-[17.25rem]', 'h-[6.5rem]', 'h-24 lg:h-[15rem]', 'h-[27rem] lg:h-[8.5rem]']}
       side="h-40 lg:h-[50.5rem]"
     />
   );

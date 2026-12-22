@@ -1,6 +1,4 @@
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ChevronLeft } from 'lucide-react';
 import { closeJobPost, setApplicationStatus } from '@/app/actions';
 import { ActionForm, SubmitButton } from '@/components/client';
 import { Alert, Badge, Card, Disclosure, Empty, PageTitle, Stars } from '@/components/ui';
@@ -68,14 +66,10 @@ export default async function EmployerJobPage({ params }: { params: Promise<{ id
 
   return (
     <div className="space-y-6">
-      <Link href={back} className="inline-flex min-h-[3rem] items-center gap-2 rounded-ui font-semibold text-brand underline underline-offset-4">
-        <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-        {isOwner ? 'Tất cả tin tuyển dụng' : 'Tin tuyển dụng'}
-      </Link>
-      <PageTitle sub={`${j.facility_name} · ${JOB_LABEL[j.job_type]}`}>{j.title}</PageTitle>
+      <PageTitle back={{ href: back, label: isOwner ? 'Tất cả tin tuyển dụng' : 'Tin tuyển dụng' }} sub={`${j.facility_name} · ${JOB_LABEL[j.job_type]}`}>{j.title}</PageTitle>
 
       <Card tab={<>{jobClosedBadge(j) ?? <Badge tone="green">Đang tuyển</Badge>}</>}>
-        <p className="text-lg font-semibold text-brand">{fmtWageRange(j)}</p>
+        <p className="font-num text-4xl font-extrabold text-brand">{fmtWageRange(j)}</p>
         <p className="mt-2 text-base text-ink-soft">
           {j.hours_per_week} giờ/tuần · cần {j.openings} người · đã nhận {j.hired_count}
           {live ? ` · nhận đơn đến ${fmtDate(j.expires_at)}` : ''}
@@ -94,7 +88,7 @@ export default async function EmployerJobPage({ params }: { params: Promise<{ id
       </Card>
 
       <section className="space-y-4">
-        <h2 className="text-xl font-bold text-ink">Người ứng tuyển <span className="font-normal text-ink-soft">({applicants.length})</span></h2>
+        <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Người ứng tuyển <span className="font-normal text-ink-soft">({applicants.length})</span></h2>
         {applicants.length === 0 ? (
           <Empty>Chưa có ai ứng tuyển tin này.</Empty>
         ) : (

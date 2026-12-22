@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { ShieldCheck } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { DayStory } from '@/components/day-story';
 import { ShiftMap, type MapPoint } from '@/components/map';
-import { Alert, Card, ShiftCard, SlotStrip, btn } from '@/components/ui';
+import { Alert, ShiftCard, btn } from '@/components/ui';
 import { getContext, homeFor } from '@/lib/auth';
 import { APP_NAME, JOB_LABEL, NO_FEE } from '@/lib/constants';
 import { fmtTime, vnDateInput } from '@/lib/format';
@@ -23,15 +23,6 @@ function demoShifts(now: number): Shift[] {
   ];
 }
 
-const STEPS: { title: string; text: string }[] = [
-  { title: 'Xác minh quán tận nơi', text: 'Nhóm vận hành đến quán, kiểm tra địa chỉ và người liên hệ. Chưa xác minh thì chưa đăng được ca.' },
-  { title: 'Quán đăng ca', text: 'Chọn loại việc, giờ làm, số người và mức lương. Quán tick cam kết không thu phí, không đặt cọc, không giữ giấy tờ.' },
-  { title: 'Người làm nhận ca', text: 'Người nhận đầu tiên là người chính. Hết chỗ chính thì người nhận kế là người dự phòng.' },
-  { title: 'Trước ca', text: 'Người chính hủy thì người dự phòng tự lên thay. Quán không phải đăng lại ca.' },
-  { title: 'Sau ca', text: 'Chủ quán xác nhận bằng một link, không cần đăng nhập. Link dùng một lần, trong 72 giờ sau khi ca kết thúc.' },
-  { title: 'Hồ sơ ca làm', text: 'Ca đã xác nhận vào hồ sơ ca làm của người làm. Hồ sơ chỉ chia sẻ khi người làm bật.' },
-];
-
 // Tuần mẫu của một người làm 17 tuổi (dữ liệu mẫu): sáng đi học, ca nằm vào giờ trống. Giờ tính theo số thập phân (13.5 = 13:30).
 // Mọi ca nằm trong 06:00–22:00 và dài tối đa 8 giờ, đúng rào cho người dưới 18; cộng lại 18 giờ, dưới giới hạn 40 giờ/tuần.
 type Block = { from: number; to: number; kind: 'school' | 'shift'; label: string };
@@ -50,20 +41,24 @@ const hh = (h: number) => `${String(Math.floor(h)).padStart(2, '0')}:${h % 1 ? '
 const short = (h: number) => (h % 1 ? `${Math.floor(h)}:30` : `${h}`);
 const at = (h: number) => `${((h - T0) / (T1 - T0)) * 100}%`;
 
-// Khoảnh khắc chuyển động duy nhất của trang: các ca lần lượt được "tô" vào thời khóa biểu như nét bút dạ quang
-// (clip-path mở từ trái sang, 420ms, mỗi ca trễ thêm 160ms). Giảm chuyển động: chỉ mờ dần.
-const WEEK_CSS = `
+// Chữ cỡ áp phích chỉ có ở trang chủ nên nằm ở đây, không thành token. Đầu trang: bốn khối ca của tiêu đề lần lượt được "tô"
+// vào thước giờ (clip-path mở từ trái, 420ms, cách nhau 140ms). Giảm chuyển động: chỉ mờ dần.
+const HOME_CSS = `
 @keyframes tt-write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes tt-fade{from{opacity:0}}
-.tt-shift{animation:tt-write 420ms cubic-bezier(0.23,1,0.32,1) backwards}
-@media (prefers-reduced-motion:reduce){.tt-shift{animation-name:tt-fade}}`;
+.hero-word{font-size:clamp(3.25rem,18vw,8rem);line-height:1.36;font-variation-settings:'wdth' 75;letter-spacing:-0.02em;animation:tt-write 420ms cubic-bezier(0.23,1,0.32,1) backwards}
+.poster-num{font-size:clamp(4rem,19vw,8rem);line-height:1;letter-spacing:-0.03em}
+.poster-h{font-size:clamp(2.75rem,12vw,5.5rem);line-height:1.1}
+.day-story{height:calc(520vh - 3.5rem);height:calc(100svh - 3.5rem + 420svh)}
+.day-stage{height:calc(100vh - 3.5rem);height:calc(100svh - 3.5rem);min-height:32rem}
+.day-clock{font-size:min(44vw,34vh,24rem);font-size:min(44vw,34svh,24rem);line-height:.85;letter-spacing:-0.04em}
+@media (min-width:1024px){.hero-word{font-size:min(11.2vw,8.6rem,21svh)}.poster-num{font-size:7.5rem}}
+@media (prefers-reduced-motion:reduce){.hero-word{animation-name:tt-fade}}`;
 
 function Week() {
-  let n = 0;
   const total = WEEK.flatMap((d) => d.blocks).filter((b) => b.kind === 'shift').reduce((a, b) => a + b.to - b.from, 0);
   return (
     <figure className="overflow-hidden rounded-ui border border-rule bg-white text-ink">
-      <style>{WEEK_CSS}</style>
       <p className="border-b border-rule bg-brand-tint px-4 py-2 text-base font-bold">Một tuần của người làm 17 tuổi</p>
       <div className="p-4">
       <div className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-2" aria-hidden="true">
@@ -82,11 +77,10 @@ function Week() {
               {[10, 14, 18].map((h) => <div key={h} aria-hidden="true" className="absolute inset-y-0 w-px bg-rule-strong/40" style={{ left: at(h) }} />)}
               {d.blocks.map((b) => {
                 const shift = b.kind === 'shift';
-                const delay = shift ? 300 + n++ * 160 : 0;
                 return (
                   <div key={b.from}
-                    className={`absolute inset-y-0 flex items-center overflow-hidden px-2 ${shift ? 'tt-shift bg-brand text-white' : 'bg-rule text-ink-soft'}`}
-                    style={{ left: at(b.from), width: `calc(${at(b.to)} - ${at(b.from)})`, animationDelay: shift ? `${delay}ms` : undefined }}>
+                    className={`absolute inset-y-0 flex items-center overflow-hidden px-2 ${shift ? 'bg-brand text-white' : 'bg-rule text-ink-soft'}`}
+                    style={{ left: at(b.from), width: `calc(${at(b.to)} - ${at(b.from)})` }}>
                     <span className="sr-only">{shift ? `Ca ${b.label.toLowerCase()}` : 'Giờ học'}, {hh(b.from)}–{hh(b.to)}</span>
                     <span aria-hidden="true" className="tabular whitespace-nowrap font-num text-base font-semibold">
                       {shift ? null : <span className="font-sans text-sm sm:hidden">Học</span>}
@@ -113,18 +107,22 @@ function Week() {
   );
 }
 
-const h2 = 'font-display text-2xl font-bold leading-tight text-ink sm:text-3xl'; // cùng cỡ với PageTitle của các trang trong app
+const h2 = 'font-display poster-h font-bold text-ink';
 
-function Point({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div className="grid gap-2 p-4 lg:grid-cols-[16rem_1fr] lg:gap-8">
-      <h3 className="text-lg font-bold text-ink">{title}</h3>
-      <p className="text-base text-ink">{children}</p>
-    </div>
-  );
-}
+// Tiêu đề trang nằm trên thước 16 giờ (6h–22h) như bốn ca làm; ở điện thoại mỗi khối một hàng, lệch trái phải.
+const WORDS = [
+  { text: 'Ca gấp', at: 'lg:col-[1/8] lg:row-start-1', tone: 'bg-danger text-white' },
+  { text: 'có người.', at: 'justify-self-end lg:col-[8/17] lg:row-start-1', tone: 'bg-accent text-ink' },
+  { text: 'Đi làm', at: 'lg:col-[2/8] lg:row-start-2', tone: 'bg-brand text-white' },
+  { text: 'an toàn.', at: 'justify-self-end lg:col-[8/16] lg:row-start-2', tone: 'bg-white text-ink' },
+];
 
-const tab = (text: string) => <h3 className="text-base font-bold text-ink">{text}</h3>;
+const RULES: { num: string; title: string; text: string; tone: string }[] = [
+  { num: '0đ', title: 'Người làm không trả gì', text: 'Không thu phí, không đặt cọc, không giữ giấy tờ.', tone: 'bg-accent' },
+  { num: '22:00', title: 'Giờ muộn nhất cho người dưới 18', text: 'Chỉ thấy ca trong khung 06:00–22:00, và cần phụ huynh đồng ý.', tone: 'bg-white' },
+  { num: '8 giờ', title: 'Ca dài nhất cho người dưới 18', text: 'Ca dài hơn thì hệ thống không cho nhận.', tone: 'bg-white' },
+  { num: '40 giờ', title: 'Mức trần mỗi tuần', text: 'Áp dụng cho mọi người làm. Hai ca trùng giờ cũng bị chặn.', tone: 'bg-brand-tint' },
+];
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ 'da-xoa'?: string }> }) {
   const { user, profile } = await getContext();
@@ -138,108 +136,101 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   }));
   return (
     <div>
+      <style>{HOME_CSS}</style>
       {/* Dải đầu cùng nền với thanh trên và rail của app (như PublicBand ở /f, /s). */}
-      <section className="surface-dark bg-brand-deep text-white">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 pb-8 pt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-12 lg:px-8 lg:pb-12 lg:pt-8">
-          <div className="space-y-6">
-            {sp['da-xoa'] ? <Alert tone="green">Tài khoản và toàn bộ dữ liệu của bạn đã được xóa.</Alert> : null}
-            <h1 className="font-display text-4xl font-bold leading-tight lg:text-5xl lg:leading-tight">Ca gấp có người.<br />Đi làm an toàn.</h1>
-            <div className="max-w-[34rem] space-y-2 text-lg">
-              <p>{APP_NAME} kết nối quán đã xác minh tận nơi ở Vũng Tàu với học sinh từ 15 tuổi và sinh viên.</p>
-              <p className="text-brand-tint">Ca nằm vào giờ trống sau giờ học. Mỗi ca xong là một dòng kinh nghiệm thật.</p>
+      <section className="surface-dark flex min-h-[calc(100svh-3.5rem)] flex-col bg-brand-deep text-white">
+        <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between gap-8 px-4 pb-8 pt-4 lg:px-8 lg:pb-12">
+          {sp['da-xoa'] ? <Alert tone="green">Tài khoản và toàn bộ dữ liệu của bạn đã được xóa.</Alert> : null}
+          <div className="relative flex flex-1 flex-col pb-4 pt-10">
+            <div aria-hidden="true" className="tabular absolute inset-0 font-num text-base font-semibold text-brand-tint">
+              {[6, 8, 10, 12, 14, 16, 18, 20, 22].map((h) => (
+                <div key={h} className={`absolute inset-y-0 border-l border-white/25 ${h % 4 === 2 ? '' : 'hidden sm:block'}`} style={{ left: at(h) }}>
+                  <span className={`absolute top-0 ${h === T1 ? 'right-2' : 'left-2'}`}>{h}h</span>
+                </div>
+              ))}
             </div>
-            <p className="flex items-center gap-2 text-lg font-bold">
-              <ShieldCheck className="h-6 w-6 shrink-0 text-accent" aria-hidden="true" />
-              {NO_FEE}
-            </p>
-            <div className="sm:max-w-xs">
-              <Link href="/login" className={`${btn('primary')} !bg-accent !text-ink`}>Dùng thử bản mô phỏng</Link>
-            </div>
+            <h1 className="relative grid flex-1 content-center gap-2 font-display font-extrabold lg:grid-cols-[repeat(16,minmax(0,1fr))] lg:gap-y-4">
+              {WORDS.map((w, i) => (
+                <span key={w.text} className={`hero-word w-fit whitespace-nowrap rounded-ui px-4 lg:w-full lg:justify-self-stretch lg:text-center ${w.at} ${w.tone}`}
+                  style={{ animationDelay: `${150 + i * 140}ms` }}>{w.text} </span>
+              ))}
+            </h1>
           </div>
-          <Week />
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-end lg:gap-12">
+            <div className="space-y-4">
+              <p className="max-w-[40rem] text-lg lg:text-xl">{APP_NAME} kết nối quán đã xác minh tận nơi ở Vũng Tàu với học sinh từ 15 tuổi và sinh viên cần ca làm ngắn.</p>
+              <p className="flex items-center gap-2 text-lg font-bold">
+                <ShieldCheck className="h-6 w-6 shrink-0 text-accent" aria-hidden="true" />
+                {NO_FEE}
+              </p>
+            </div>
+            <Link href="/login" className={`${btn('primary')} !bg-accent !text-ink`}>Dùng thử bản mô phỏng</Link>
+          </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl space-y-12 px-4 py-8 lg:px-8 lg:py-12">
-        <section className="space-y-4">
-          <h2 className={h2}>Tìm ca gần nhà</h2>
-          <p className="text-base text-ink-soft">Mỗi thẻ là một ca: giờ làm, lương, quán và số chỗ còn lại. Hai ca dưới đây là dữ liệu mẫu.</p>
-          <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
+      <DayStory />
+
+      <section className="overflow-x-clip py-16 lg:py-24">
+        <div className="mx-auto max-w-6xl space-y-8 px-4 lg:px-8">
+          <div className="space-y-4">
+            <h2 className={h2}>Tìm ca gần nhà</h2>
+            <p className="max-w-[40rem] text-lg text-ink-soft">Giờ làm, lương, quán và số chỗ còn lại nằm trên cùng một thẻ. Hai ca dưới đây là dữ liệu mẫu.</p>
+          </div>
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-6">
             <ul className="space-y-4">
               {shifts.map((x) => <li key={x.id}><ShiftCard shift={x} now={now} /></li>)}
             </ul>
-            <ShiftMap points={pins} className="h-96 lg:h-[36rem]" caption="Bản đồ minh họa, dữ liệu mẫu" />
+            {/* Từ lg bản đồ chạy tới mép phải màn hình (trừ một lề). */}
+            <div className="min-w-0 lg:mr-[min(0px,calc((72rem-100vw)/2))]">
+              <ShiftMap points={pins} className="h-96 lg:h-[41rem]" caption="Bản đồ minh họa, dữ liệu mẫu" />
+            </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="space-y-4">
-          <h2 className={h2}>Cách hoạt động</h2>
-          <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {STEPS.map((x, i) => (
-              <li key={x.title} className="flex">
-                <Card className="w-full" tab={tab(`${i + 1}. ${x.title}`)}><p className="text-base text-ink">{x.text}</p></Card>
-              </li>
+      <section className="border-t border-rule bg-white py-16 lg:py-24">
+        <div className="mx-auto max-w-6xl space-y-8 px-4 lg:px-8">
+          <div className="space-y-4">
+            <h2 className={h2}>Luật an toàn chặn sẵn trong hệ thống</h2>
+            <p className="max-w-[40rem] text-lg text-ink-soft">Nhóm vận hành đến tận quán kiểm tra trước khi quán được đăng ca. Quán bar, pub, club, karaoke, mát xa không được nhận.</p>
+          </div>
+          <dl className="grid gap-px overflow-hidden rounded-ui border border-rule bg-rule md:grid-cols-2">
+            {RULES.map((r) => (
+              <div key={r.num} className={`flex flex-col gap-2 p-4 lg:p-8 ${r.tone}`}>
+                <dt className="order-2 text-xl font-bold text-ink">{r.title}</dt>
+                <dd className="poster-num tabular order-1 font-num font-extrabold text-ink">{r.num}</dd>
+                <dd className="order-3 text-base text-ink">{r.text}</dd>
+              </div>
             ))}
-          </ol>
-        </section>
-
-        <section className="space-y-4">
-          <h2 className={h2}>Người chính hủy, ca vẫn có người</h2>
-          <p className="text-base text-ink-soft">Ví dụ một ca cần 2 người, từ lúc nhận đến lúc có người hủy.</p>
-          <div className="grid gap-4 md:grid-cols-3">
-            <Card tab={tab('Ca còn chỗ')}><SlotStrip headcount={2} primary={1} backup={0} /></Card>
-            <Card tab={tab('Đủ người, có dự phòng')}><SlotStrip headcount={2} primary={2} backup={1} /></Card>
-            <Card tab={tab('Dự phòng lên thay')}><SlotStrip headcount={2} primary={2} backup={0} /></Card>
+          </dl>
+          <div className="grid gap-8 pt-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12">
+            <div className="space-y-4">
+              <h3 className="font-display text-3xl font-bold leading-tight text-ink lg:text-5xl lg:leading-tight">Ca làm nằm vào giờ trống</h3>
+              <p className="text-lg text-ink">Sáng đi học, chiều hoặc cuối tuần đi làm. Bốn ca trong tuần mẫu này đều nằm trong giới hạn của người dưới 18 tuổi.</p>
+            </div>
+            <Week />
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="space-y-4">
-          <h2 className={h2}>Những gì giữ cho ca làm an toàn</h2>
-          <div className="divide-y divide-rule rounded-ui border border-rule bg-white">
-            <Point title="Chỉ quán đã xác minh mới đăng ca">
-              Nhóm vận hành đến tận nơi kiểm tra địa chỉ và người liên hệ trước khi quán được đăng ca. Chỉ nhận quán cà phê,
-              nhà hàng, homestay và khách sạn nhỏ; cơ sở có tên bar, pub, club, karaoke hay mát xa bị chặn.
-            </Point>
-            <Point title="Rào an toàn cho người dưới 18 tuổi">
-              Người dưới 18 tuổi chỉ thấy và nhận được ca trong khoảng 06:00–22:00, dài tối đa 8 giờ, do quán cho phép nhận
-              người dưới 18 tuổi. Người làm cần phụ huynh đồng ý và nhóm vận hành duyệt. Các giới hạn này được chặn ngay trong
-              cơ sở dữ liệu, không chỉ trên màn hình.
-            </Point>
-            <Point title="Giới hạn cho mọi người làm">
-              Không nhận quá 40 giờ mỗi tuần và không nhận hai ca trùng giờ. Ca có mức lương thấp hơn mức tối thiểu bị từ chối
-              ngay khi quán đăng.
-            </Point>
-            <Point title="Không thu phí, không đặt cọc">
-              Mỗi ca đăng đều kèm cam kết của quán: không thu phí, không đặt cọc, không giữ giấy tờ của người làm.
-            </Point>
+      <section aria-label="Bắt đầu" className="grid lg:grid-cols-2">
+        <div className="surface-dark flex flex-col gap-6 bg-brand px-4 py-12 text-white lg:items-end lg:px-8 lg:py-24">
+          <div className="flex w-full flex-1 flex-col gap-6 lg:max-w-[34rem]">
+            <h2 className="poster-h font-display font-bold">Bạn cần ca làm</h2>
+            <p className="flex-1 text-lg">Phục vụ, pha chế, thu ngân, dọn phòng, lễ tân, phụ bếp nhẹ, hỗ trợ sự kiện. Mỗi ca xong được ghi vào hồ sơ, chỉ chia sẻ khi bạn bật.</p>
+            <Link href="/login" className={`${btn('primary')} !bg-white !text-brand sm:max-w-sm`}>Thử vai người làm</Link>
           </div>
-        </section>
-
-        <section className="grid gap-4 lg:grid-cols-2 lg:gap-6">
-          <Card tab={<h2 className="text-lg font-bold text-ink">Dành cho người làm</h2>}>
-            <ul className="list-disc space-y-2 pl-6 text-base text-ink marker:text-brand">
-              <li>Không đặt cọc, không giữ giấy tờ.</li>
-              <li>Chỉ có việc phù hợp: phục vụ, pha chế, thu ngân, dọn phòng, lễ tân, phụ bếp nhẹ, hỗ trợ sự kiện.</li>
-              <li>Dưới 18 tuổi: chỉ ca kết thúc trước 22:00, tối đa 8 giờ, có phụ huynh đồng ý.</li>
-              <li>Mỗi ca xong được ghi vào hồ sơ ca làm để bạn đi xin việc sau này.</li>
-            </ul>
-          </Card>
-          <Card tab={<h2 className="text-lg font-bold text-ink">Dành cho chủ quán</h2>}>
-            <ul className="list-disc space-y-2 pl-6 text-base text-ink marker:text-brand">
-              <li>Đăng ca bằng một biểu mẫu ngắn. Mỗi ca có người chính và người dự phòng.</li>
-              <li>Người làm đã được nhóm vận hành duyệt.</li>
-              <li>Sau ca chỉ cần bấm link xác nhận, không cần đăng nhập.</li>
-            </ul>
-          </Card>
-        </section>
-
-        <section className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-lg font-semibold text-ink">Đây là bản mô phỏng, chỉ có dữ liệu mẫu.</p>
-          <div className="sm:w-80">
-            <Link href="/login" className={btn('primary')}>Dùng thử bản mô phỏng</Link>
+        </div>
+        <div className="flex flex-col gap-6 bg-accent px-4 py-12 text-ink lg:px-8 lg:py-24">
+          <div className="flex w-full flex-1 flex-col gap-6 lg:max-w-[34rem]">
+            <h2 className="poster-h font-display font-bold">Quán cần người</h2>
+            <p className="flex-1 text-lg">Đăng ca bằng một biểu mẫu ngắn, người làm đã được nhóm vận hành duyệt. Link xác nhận sau ca dùng được trong 72 giờ.</p>
+            <Link href="/login" className={`${btn('primary')} !bg-ink sm:max-w-sm`}>Thử vai chủ quán</Link>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
+      <p className="bg-chalk px-4 py-6 text-center text-lg font-semibold text-ink">Đây là bản mô phỏng, chỉ có dữ liệu mẫu.</p>
     </div>
   );
 }

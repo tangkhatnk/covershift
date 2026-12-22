@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { primaryBusy } from '@/app/actions';
 import { ActionForm, CopyButton, Flash, SubmitButton } from '@/components/client';
 import { LiveRefresh, ShiftMap, type MapPoint } from '@/components/map';
-import { Alert, Badge, Card, DemoPhoneNote, Disclosure, Empty, Field, PageTitle, StateBadge, Tel, inputCls } from '@/components/ui';
+import { Alert, Badge, Card, DemoPhoneNote, Disclosure, Empty, Field, PageTitle, ShiftSlab, StateBadge, Tel, inputCls } from '@/components/ui';
 import { requireRole } from '@/lib/auth';
 import { JOB_LABEL, SITE_URL } from '@/lib/constants';
 import { friendlyError } from '@/lib/errors';
@@ -42,23 +42,24 @@ function UpcomingCard({ s, now }: { s: DispatchShift; now: number }) {
   const notEnded = new Date(s.ends_at).getTime() > now;
   return (
     <Card
-      className="space-y-4"
-      tab={
-        <>
-          <StateBadge state={state} />
-          <Badge tone="blue">{JOB_LABEL[s.job_type]}</Badge>
-          {s.urgent ? <Badge tone="red">GẤP</Badge> : null}
-          {missing > 0 ? <Badge tone="red">Thiếu {missing} người chính</Badge> : null}
-        </>
+      head={
+        <ShiftSlab
+          tone={missing > 0 ? 'urgent' : state}
+          starts={s.starts_at} ends={s.ends_at} date={fmtDate(s.starts_at)}
+          top={
+            <>
+              <span>{JOB_LABEL[s.job_type]}</span>
+              <StateBadge state={state} />
+              {s.urgent ? <Badge tone="red">GẤP</Badge> : null}
+              {missing > 0 ? <Badge tone="red">Thiếu {missing} người chính</Badge> : null}
+            </>
+          }
+        />
       }
     >
       <div className="space-y-4">
         <div>
-          <p className="text-base text-ink-soft">{fmtDate(s.starts_at)}</p>
-          <p className="tabular font-num text-3xl font-bold leading-tight text-ink">
-            {fmtTime(s.starts_at)}–{fmtTime(s.ends_at)}
-          </p>
-          <p className="mt-2 text-lg font-semibold text-ink">{s.facility_name}</p>
+          <p className="text-lg font-semibold text-ink">{s.facility_name}</p>
           <p className="text-base text-ink">{s.address}</p>
           <p className="text-base text-ink">
             Chủ quán: {s.owner_name} · <Tel phone={s.owner_phone} />
@@ -127,18 +128,23 @@ function UpcomingCard({ s, now }: { s: DispatchShift; now: number }) {
 function PendingCard({ s }: { s: PendingConfirmation }) {
   return (
     <Card
-      tab={
-        <>
-          <Badge tone="blue">{JOB_LABEL[s.job_type]}</Badge>
-          {s.expired ? <Badge tone="red">Quá hạn 72 giờ</Badge> : <Badge tone="amber">Chờ xác nhận</Badge>}
-          {s.primary_count === 0 ? <Badge tone="gray">Không có người nhận</Badge> : null}
-        </>
+      head={
+        <ShiftSlab
+          tone={s.expired ? 'expired' : 'awaiting_confirm'}
+          starts={s.starts_at} ends={s.ends_at} date={fmtDate(s.starts_at)}
+          top={
+            <>
+              <span>{JOB_LABEL[s.job_type]}</span>
+              {s.expired ? <Badge tone="red">Quá hạn 72 giờ</Badge> : <Badge tone="amber">Chờ xác nhận</Badge>}
+              {s.primary_count === 0 ? <Badge tone="gray">Không có người nhận</Badge> : null}
+            </>
+          }
+        />
       }
     >
       <div className="space-y-4">
         <div>
           <p className="text-lg font-semibold text-ink">{s.facility_name}</p>
-          <p className="text-base text-ink">{fmtRange(s.starts_at, s.ends_at)}</p>
           <p className="text-base text-ink">
             Chủ quán: {s.owner_name} · <Tel phone={s.owner_phone} />
           </p>
@@ -179,7 +185,7 @@ export default async function DispatchPage({ searchParams }: { searchParams: Pro
 
   return (
     <div className="space-y-6">
-      <PageTitle sub={`Cập nhật lúc ${fmtDateTime(new Date(now).toISOString())}.`}>
+      <PageTitle stat={{ n: short, label: 'ca thiếu' }} sub={`Cập nhật lúc ${fmtDateTime(new Date(now).toISOString())}.`}>
         Bảng điều phối
       </PageTitle>
       <LiveRefresh />
@@ -202,7 +208,7 @@ export default async function DispatchPage({ searchParams }: { searchParams: Pro
       {/* Hai cột từ 1024px: ca sắp diễn ra (việc gấp) bên trái, ca chờ xác nhận bên phải. */}
       <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
         <section className="space-y-4">
-          <h2 className="text-xl font-bold text-ink">Ca trong 24 giờ tới ({upcoming.length})</h2>
+          <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Ca trong 24 giờ tới ({upcoming.length})</h2>
           {short > 0 ? <Alert tone="red">Có {short} ca đang thiếu người chính.</Alert> : null}
           {upcoming.length === 0 ? (
             <Empty>Không có ca nào trong 24 giờ tới</Empty>
@@ -212,7 +218,7 @@ export default async function DispatchPage({ searchParams }: { searchParams: Pro
         </section>
 
         <section className="space-y-4">
-          <h2 className="text-xl font-bold text-ink">Ca chờ chủ quán xác nhận ({pending.length})</h2>
+          <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Ca chờ chủ quán xác nhận ({pending.length})</h2>
           {pending.length === 0 ? (
             <Empty>Không có ca nào đang chờ xác nhận</Empty>
           ) : (

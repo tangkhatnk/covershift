@@ -2,12 +2,12 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, CirclePlus, Hourglass } from 'lucide-react';
 import { ActionForm, SubmitButton } from '@/components/client';
-import { Alert, Badge, Card, DayRuler, DemoPhoneNote, Empty, PageTitle, SlotStrip, StateBadge, Stars, Tel, btn } from '@/components/ui';
+import { Alert, Badge, Card, DayRuler, DemoPhoneNote, Empty, PageTitle, ShiftSlab, SlotStrip, StateBadge, Stars, Tel, btn } from '@/components/ui';
 import { cancelShift, hideComment, swapRoles } from '@/app/actions';
 import { requireRole } from '@/lib/auth';
 import { AREA_LABEL, JOB_LABEL } from '@/lib/constants';
 import { friendlyError } from '@/lib/errors';
-import { fmtDate, fmtDateTime, fmtMoney, fmtTime, hoursBetween, shiftState } from '@/lib/format';
+import { fmtDate, fmtDateTime, hoursBetween, shiftState } from '@/lib/format';
 import type { Contacts, ShiftDetail } from '@/lib/types';
 
 export const metadata = { title: 'Chi tiết ca' };
@@ -70,14 +70,14 @@ export default async function EmployerShiftPage({
 
   return (
     <div className="space-y-6">
-      {sp.moi ? <Alert tone="green"><b>Đã đăng ca.</b> Khi có người nhận, tên và số điện thoại sẽ hiện ở trang này.</Alert> : null}
-
       <PageTitle sub={`${shift.facility_name} · ${AREA_LABEL[shift.area]}`}>Chi tiết ca</PageTitle>
+
+      {sp.moi ? <Alert tone="green"><b>Đã đăng ca.</b> Khi có người nhận, tên và số điện thoại sẽ hiện ở trang này.</Alert> : null}
 
       {/* Ca đã xong chờ xác nhận: việc cần làm đứng trước chi tiết ca để nút lọt trên thanh điều hướng dưới. */}
       {shift.confirm_token ? (
         <section className="space-y-4 rounded-ui border-2 border-rule-strong bg-accent-tint p-4">
-          <h2 className="flex items-center gap-2 text-xl font-bold text-ink">
+          <h2 className="flex items-center gap-2 font-display text-2xl font-extrabold leading-tight text-ink">
             <Hourglass className="h-6 w-6 shrink-0" aria-hidden="true" />
             Xác nhận sau ca
           </h2>
@@ -102,28 +102,24 @@ export default async function EmployerShiftPage({
       ) : null}
 
       <Card
-        tab={
-          <>
-            {/* Thứ tự khác ShiftCard: để dải đầu không rớt thêm hàng ở 360px. */}
-            {shift.urgent ? <Badge tone="red">GẤP</Badge> : null}
-            <StateBadge state={state} />
-            <span className="text-base font-bold text-ink">{JOB_LABEL[shift.job_type]}</span>
-            {shift.allow_minor ? <Badge tone="green">Hợp với người dưới 18</Badge> : null}
-          </>
+        head={
+          <ShiftSlab
+            tone={shift.urgent && (state === 'open' || state === 'filled') ? 'urgent' : state}
+            starts={shift.starts_at} ends={shift.ends_at} wage={shift.hourly_wage}
+            date={<>{fmtDate(shift.starts_at)} · {hoursBetween(shift.starts_at, shift.ends_at)} giờ</>}
+            top={
+              <>
+                <span>{JOB_LABEL[shift.job_type]}</span>
+                {shift.urgent ? <Badge tone="red">GẤP</Badge> : null}
+                <StateBadge state={state} />
+                {shift.allow_minor ? <Badge tone="green">Hợp với người dưới 18</Badge> : null}
+              </>
+            }
+          />
         }
       >
         <div className="space-y-2">
-          <div>
-            <p className="text-base text-ink-soft">{fmtDate(shift.starts_at)}</p>
-            <p className="tabular font-num text-4xl font-bold leading-tight text-ink">
-              {fmtTime(shift.starts_at)}–{fmtTime(shift.ends_at)}
-            </p>
-            <div className="mt-2"><DayRuler starts={shift.starts_at} ends={shift.ends_at} /></div>
-          </div>
-          <p className="text-lg font-semibold text-brand">
-            {fmtMoney(shift.hourly_wage)}/giờ{' '}
-            <span className="font-normal text-ink-soft">· {hoursBetween(shift.starts_at, shift.ends_at)} giờ</span>
-          </p>
+          <DayRuler starts={shift.starts_at} ends={shift.ends_at} />
           {state === 'open' || state === 'filled' ? (
             <SlotStrip headcount={shift.headcount} primary={shift.primary_count} backup={shift.backup_count} />
           ) : (
@@ -138,14 +134,14 @@ export default async function EmployerShiftPage({
 
       {shift.description ? (
         <Card>
-          <h2 className="text-xl font-bold text-ink">Mô tả công việc</h2>
+          <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Mô tả công việc</h2>
           <p className="mt-2 whitespace-pre-line break-words text-base text-ink">{shift.description}</p>
         </Card>
       ) : null}
 
       {results.length ? (
         <Card>
-          <h2 className="mb-2 text-xl font-bold text-ink">Kết quả đã xác nhận</h2>
+          <h2 className="mb-2 font-display text-2xl font-extrabold leading-tight text-ink">Kết quả đã xác nhận</h2>
           <ul className="divide-y divide-rule">
             {results.map((r) => (
               <li key={r.id} className="space-y-2 py-4 first:pt-0 last:pb-0">
@@ -179,7 +175,7 @@ export default async function EmployerShiftPage({
       ) : null}
 
       <section className="space-y-4">
-        <h2 className="text-xl font-bold text-ink">Người nhận ca</h2>
+        <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Người nhận ca</h2>
         {workers.length === 0 ? (
           shift.status === 'cancelled' ? (
             <Alert tone="gray">
@@ -242,7 +238,7 @@ export default async function EmployerShiftPage({
 
       {notStarted ? (
         <Card className="space-y-4">
-          <h2 className="text-xl font-bold text-ink">Hủy ca</h2>
+          <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Hủy ca</h2>
           {lateCancel ? (
             <Alert tone="red">
               Ca còn dưới 2 tiếng nữa là bắt đầu và đã có người nhận. Nếu hủy bây giờ sẽ bị ghi là <b>“hủy sát giờ”</b> và

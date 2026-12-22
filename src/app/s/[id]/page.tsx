@@ -63,7 +63,7 @@ export default async function PublicShiftPage({ params }: { params: Promise<{ id
         </div>
 
         <Card>
-          <h2 className="text-xl font-bold text-ink">Nơi làm</h2>
+          <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Nơi làm</h2>
           <p className="mt-2 break-words text-lg font-semibold text-ink">{s.facility_name}</p>
           <p className="text-base text-ink-soft">{FACILITY_TYPE_LABEL[s.facility_type]} · {AREA_LABEL[s.area]}</p>
           <p className="mt-2 break-words text-base text-ink">{s.address}</p>
@@ -80,7 +80,7 @@ export default async function PublicShiftPage({ params }: { params: Promise<{ id
           ) : null}
           {s.description ? (
             <div className="mt-4 border-t border-rule pt-4">
-              <h2 className="text-xl font-bold text-ink">Mô tả công việc</h2>
+              <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Mô tả công việc</h2>
               <p className="mt-2 whitespace-pre-line break-words text-base text-ink">{s.description}</p>
             </div>
           ) : null}

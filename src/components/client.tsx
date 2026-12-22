@@ -244,8 +244,8 @@ const ADMIN_MORE: NavItem[] = [
 ];
 
 const BARE = /^\/(confirm|consent|p|f|s)(\/|$)/; // trang token / công khai (hồ sơ, quán, ca chia sẻ): không có nav chính
-const SELF_LAID_OUT = /^\/(f|s)(\/|$)/; // công khai có dải đầu tràn mép: trang tự dựng bố cục như '/'
-const WIDE_EXACT = new Set(['/login', '/terms', '/privacy', '/shifts', '/my-shifts', '/employer', '/jobs', '/my-applications', '/employer/jobs']);
+const SELF_LAID_OUT = /^\/(f|s|login)(\/|$)/; // có khối màu tràn mép: trang tự dựng bố cục như '/'
+const WIDE_EXACT = new Set(['/terms', '/privacy', '/shifts', '/my-shifts', '/employer', '/jobs', '/my-applications', '/employer/jobs']);
 
 /**
  * Bề rộng nội dung theo đường dẫn: trang rộng (nhiều cột, bảng, danh sách + bản đồ) dùng max-w-6xl, còn lại max-w-3xl;
@@ -254,7 +254,7 @@ const WIDE_EXACT = new Set(['/login', '/terms', '/privacy', '/shifts', '/my-shif
 function contentWidth(pathname: string) {
   const p = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
   if (p === '/' || SELF_LAID_OUT.test(p)) return '';
-  const wide = WIDE_EXACT.has(p) || p === '/admin' || p.startsWith('/admin/');
+  const wide = WIDE_EXACT.has(p) || p === '/admin' || p.startsWith('/admin/') || p.startsWith('/shifts/');
   return `mx-auto w-full px-4 py-6 lg:px-8 lg:py-8 ${wide ? 'max-w-6xl' : 'max-w-3xl'}`;
 }
 
@@ -335,8 +335,8 @@ function MoreMenu({ items, pathname, active }: { items: NavItem[]; pathname: str
       }}
     >
       <summary
-        className={`flex h-full cursor-pointer flex-col items-center justify-start whitespace-nowrap border-t-4 px-1 pt-1 text-center text-sm font-semibold leading-tight ${
-          active ? 'border-accent text-accent' : 'border-transparent text-white'
+        className={`flex h-full cursor-pointer flex-col items-center justify-start whitespace-nowrap px-1 pt-2 text-center text-sm font-semibold leading-tight ${
+          active ? 'bg-accent text-ink' : 'text-white'
         }`}
       >
         <Ellipsis className="h-6 w-6" aria-hidden="true" />
@@ -384,7 +384,7 @@ export function AppShell({ role, signedIn, unread, userName, homeHref, footer, c
 
   return (
     <>
-      <div className={`flex min-h-dvh flex-col ${items ? 'shell-pad lg:pl-60' : ''}`}>
+      <div data-role={items ? role : undefined} className={`flex min-h-dvh flex-col ${items ? 'shell-pad lg:pl-60' : ''}`}>
         <header data-chrome className={`surface-dark sticky top-0 z-30 h-14 bg-brand-deep ${items ? 'lg:hidden' : ''}`}>
           <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-4 lg:px-8">
             {/* -ml-2 trừ phần đệm px-2 của link (vùng chạm), để chữ logo thẳng lề với nội dung bên dưới */}
@@ -463,8 +463,8 @@ export function AppShell({ role, signedIn, unread, userName, homeHref, footer, c
                   <Link
                     href={it.href}
                     aria-current={it.href === current ? 'page' : undefined}
-                    className={`flex h-full flex-col items-center justify-start whitespace-nowrap border-t-4 px-1 pt-1 text-center text-sm font-semibold leading-tight ${
-                      it.href === current ? 'border-accent text-accent' : 'border-transparent text-white'
+                    className={`flex h-full flex-col items-center justify-start whitespace-nowrap px-1 pt-2 text-center text-sm font-semibold leading-tight ${
+                      it.href === current ? 'bg-accent text-ink' : 'text-white'
                     }`}
                   >
                     <it.icon className="h-6 w-6" aria-hidden="true" />

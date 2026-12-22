@@ -32,7 +32,7 @@ function Stat({ label, value, extra }: { label: string; value: string; extra?: R
     <div className="flex flex-col-reverse justify-end rounded-ui border border-rule bg-white p-4 text-center">
       <dt className="mt-2 text-base font-semibold text-ink-soft">{label}</dt>
       <dd>
-        <span className="tabular font-num block text-4xl font-bold leading-tight text-ink">{value}</span>
+        <span className="tabular font-num block text-6xl font-extrabold leading-tight text-ink">{value}</span>
         {extra ? <span className="block" aria-hidden="true">{extra}</span> : null}
       </dd>
     </div>
@@ -69,7 +69,7 @@ export default async function PublicFacilityPage({ params }: { params: Promise<{
         </dl>
 
         <section className="space-y-2 rounded-ui border border-rule bg-white p-4">
-          <h2 className="text-xl font-bold text-ink">Địa chỉ</h2>
+          <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Địa chỉ</h2>
           <p className="break-words text-lg text-ink">{f.address}</p>
           <a href={mapsHref} target="_blank" rel="noopener noreferrer" className={btn('secondary', false)}>Xem bản đồ</a>
           {hasPin ? (
@@ -83,7 +83,7 @@ export default async function PublicFacilityPage({ params }: { params: Promise<{
         </section>
 
         <section className="space-y-4">
-          <h2 className="text-xl font-bold text-ink">Ca đang mở ({f.open_shifts.length})</h2>
+          <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Ca đang mở ({f.open_shifts.length})</h2>
           {f.open_shifts.length ? (
             <ul className="grid gap-4 sm:grid-cols-2">
               {f.open_shifts.map((s) => (

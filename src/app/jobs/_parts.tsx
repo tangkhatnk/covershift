@@ -18,17 +18,19 @@ export function jobClosedBadge(j: Pick<JobPost, 'status' | 'expired'>) {
 /** Thẻ tóm tắt một tin tuyển dụng. `href` có thì cả thẻ là link; `extra` hiện dưới cùng. */
 export function JobCard({ job, href, extra, tab }: { job: JobPost; href?: string; extra?: React.ReactNode; tab?: React.ReactNode }) {
   const body = (
-    <article className={`overflow-hidden rounded-ui border border-rule bg-white transition-colors ${href ? 'hover:border-brand' : ''}`}>
-      <div className="flex flex-wrap items-center gap-2 border-b border-rule bg-brand-tint px-4 py-2">
-        <span className="text-base font-bold text-ink">{JOB_LABEL[job.job_type]}</span>
-        <Badge tone="blue">{EMPLOYMENT_LABEL[job.employment]}</Badge>
-        {jobClosedBadge(job)}
-        {tab}
+    <article className={`overflow-hidden rounded-ui border border-rule bg-white transition-colors ${href ? 'hover:border-brand-deep' : ''}`}>
+      <div className={`px-4 pb-4 pt-3 ${job.status === 'open' && !job.expired ? 'bg-brand text-white' : 'bg-rule text-ink'}`}>
+        <div className="flex flex-wrap items-center gap-2 text-lg font-bold">
+          <span>{JOB_LABEL[job.job_type]}</span>
+          <Badge tone="blue">{EMPLOYMENT_LABEL[job.employment]}</Badge>
+          {jobClosedBadge(job)}
+          {tab}
+        </div>
+        <h2 className="mt-2 break-words font-display text-3xl font-extrabold leading-tight">{job.title}</h2>
       </div>
       <div className="space-y-2 p-4">
-        <h2 className="break-words text-xl font-bold leading-snug text-ink">{job.title}</h2>
         <p className="break-words text-base text-ink">{job.facility_name} · {AREA_LABEL[job.area]}</p>
-        <p className="text-lg font-semibold text-brand">{fmtWageRange(job)}</p>
+        <p className="font-num text-2xl font-bold text-brand">{fmtWageRange(job)}</p>
         <p className="text-base text-ink-soft">
           {job.hours_per_week} giờ/tuần · cần {job.openings} người · đã nhận {job.hired_count}
         </p>

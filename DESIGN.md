@@ -22,13 +22,13 @@ colors:
 typography:
   display:
     fontFamily: "Bricolage Grotesque, Lexend, system-ui, sans-serif"
-    fontSize: "3rem"
+    fontSize: "4rem"
     fontWeight: 800
-    lineHeight: 1.05
+    lineHeight: 1.15
   headline:
     fontFamily: "Bricolage Grotesque, Lexend, system-ui, sans-serif"
-    fontSize: "1.875rem"
-    fontWeight: 700
+    fontSize: "1.5rem"
+    fontWeight: 800
     lineHeight: 1.25
   body:
     fontFamily: "Lexend, system-ui, sans-serif"
@@ -47,9 +47,9 @@ typography:
     lineHeight: 1.25rem
   shift-hours:
     fontFamily: "Bricolage Grotesque (wdth 75), system-ui, sans-serif"
-    fontSize: "3rem"
-    fontWeight: 700
-    lineHeight: 1.25
+    fontSize: "clamp(2.25rem, 22cqw, 7rem)"
+    fontWeight: 800
+    lineHeight: 1.15
     fontFeature: "'tnum' 1"
 rounded:
   ui: "10px"
@@ -72,11 +72,11 @@ Tài liệu này **mô tả** hệ hình ảnh đang chạy trong mã (đọc t�
 
 Người làm là học sinh, sinh viên; ca làm phải xếp vừa giờ học. Nên giao diện lấy từ hộp bút và quyển vở: giấy trắng ngả xanh lạnh, dòng kẻ ô ly, mực tím, bút dạ quang, lề đỏ, bút bi xanh. Chủ quán lớn tuổi cũng từng cầm những thứ này, nên không cần học. Đơn vị của sản phẩm là **một khoảng giờ trong ngày**, và hình của nó là **thước giờ** (`DayRuler`): thanh 24 tiếng, đêm tô xám, khung 06:00–22:00 để trắng, ca là một khối mực tím. Rào giờ làm cho người dưới 18 vì vậy thấy được ngay trên mọi thẻ ca (nguyên tắc 1 của `PRODUCT.md`), còn chặn thật vẫn ở database.
 
-Trang chủ mở bằng **một tuần thời khóa biểu mẫu**: sáng là giờ học (khối xám), ca nằm vào giờ trống, cộng ra số giờ trong tuần so với giới hạn 40 giờ. Đó là khoảnh khắc chuyển động duy nhất của trang: các ca được "tô" vào lần lượt như nét dạ quang.
+Trang chủ mở bằng **bốn khối ca khổ áp phích** đặt trên lưới giờ 6h–22h, rồi kể **một ngày của một ca gấp** theo cuộn trang: đồng hồ khổng lồ chạy, cả màn đổi màu theo từng chặng. Tuần thời khóa biểu mẫu (giờ học khối xám, ca nằm vào giờ trống) nằm ở phần luật an toàn.
 
-Phần còn lại im lặng và kỷ luật: một nút chính mỗi màn hình, mô-đun viền hairline, khung chrome mực tím đậm, mục đang chọn tô dạ quang. Phẳng: không bóng (trừ pin bản đồ), không gradient, không kính mờ.
+**Khổ lớn và mỗi vai một màu** (chủ dự án yêu cầu làm bạo cả app, 22/12/2026): mọi trang mở bằng một dải màu tràn mép với tiêu đề rất to; người làm **mực tím**, chủ quán **vàng dạ quang**, nhóm vận hành và trang không có vai **mực đậm**. Thẻ ca là một khối màu theo trạng thái với giờ ca to hết bề ngang. Vẫn phẳng: không bóng (trừ pin bản đồ), không gradient nhìn thấy được, không kính mờ; vẫn một nút chính mỗi màn hình.
 
-Nhận ra được dù xóa hết chữ: rail mực tím có một mục tô vàng chanh, thẻ ca có thước giờ 0h–24h, ô ly có dấu tick, huy hiệu tròn như nhãn dán, tiêu đề Bricolage đậm.
+Nhận ra được dù xóa hết chữ: dải màu của vai, khối ca có giờ khổng lồ, thước giờ 0h–24h ngay bên dưới, rail mực tím có một mục tô vàng chanh, ô ly có dấu tick.
 
 ## Colors
 
@@ -87,10 +87,10 @@ Có **hai bộ màu cùng tên token**: "Thời khóa biểu" (mặc định, b�
 | `chalk` | `#F4F5FA` | giấy: nền của cả app, nền đường kẻ thời khóa biểu (không ngả kem) |
 | `white` | `#FFFFFF` | mô-đun, ô nhập |
 | `ink` / `ink-soft` | `#1C1631` / `#4F4A63` | mực: chữ chính / chữ phụ |
-| `brand` | `#5530B8` | mực tím: nút chính, liên kết, khối ca trên thước giờ, ô ly đã có người |
-| `brand-deep` | `#2B1766` | khung: thanh trên, rail, nav dưới, chân trang, dải đầu trang công khai |
-| `brand-tint` | `#EAE5FA` | dải đầu mô-đun (`Card tab`, `ShiftCard`, thẻ tin tuyển dụng), hover nhẹ, chip đang chọn |
-| `accent` | `#F5E35A` | bút dạ quang: **chỉ** làm nền sau chữ `ink`, hoặc làm chữ/nét trên `brand-deep` |
+| `brand` | `#5530B8` | mực tím: nút chính, liên kết, khối ca trên thước giờ, ô ly đã có người; dải tiêu đề của người làm; khối ca còn chỗ |
+| `brand-deep` | `#2B1766` | khung: thanh trên, rail, nav dưới, chân trang; dải tiêu đề của nhóm vận hành, trang công khai và trang token |
+| `brand-tint` | `#EAE5FA` | dải đầu mô-đun (`Card tab`), khối ca đã đủ người, hover nhẹ |
+| `accent` | `#F5E35A` | bút dạ quang: **chỉ** làm nền sau chữ `ink`, hoặc làm chữ/nét trên `brand-deep`; dải tiêu đề của chủ quán, khối ca chờ xác nhận, mục nav đang chọn |
 | `accent-tint` | `#FBF6CF` | cảnh báo nhẹ, thứ cần chú ý (`Alert amber`, thông báo mới, việc cần xác nhận) |
 | `danger` / `danger-tint` | `#C2283A` / `#FBE2E5` | lề đỏ: "GẤP", lỗi, hủy, nguy hiểm |
 | `info` / `info-tint` | `#1B5EA6` / `#E0EAF7` | bút bi xanh: thông tin |
@@ -128,7 +128,7 @@ Bộ này là bảng màu đã chạy từ 19/11 đến 09/12/2026; các cặp c
 | `accent` trên trắng (**không dùng** làm chữ/viền) | 1,31 |
 
 ### Named Rules
-**The Highlighter Rule.** Dạ quang (`accent`) là mực tô, không phải mực viết: chỉ nằm **sau** chữ `ink` (huy hiệu `amber`, mục rail đang chọn, nút "Đăng nhập", nút chính ở hero trang chủ, `::selection`) hoặc **trên** `brand-deep`. Không bao giờ là chữ, viền mảnh hay icon trên nền sáng.
+**The Highlighter Rule.** Dạ quang (`accent`) là mực tô, không phải mực viết: chỉ nằm **sau** chữ `ink` (huy hiệu `amber`, mục nav đang chọn, dải tiêu đề của chủ quán, khối ca chờ xác nhận, nút "Đăng nhập", nút chính ở hero trang chủ, `::selection`) hoặc **trên** `brand-deep`. Không bao giờ là chữ, viền mảnh hay icon trên nền sáng.
 
 **The Red Margin Rule.** `danger` chỉ cho "GẤP", lỗi, hủy, nguy hiểm. `info` chỉ cho thông tin, `ok` chỉ cho thành công.
 
@@ -145,13 +145,13 @@ Cả hai nạp bằng `next/font/google` (`display: 'swap'`, subsets `latin`, `v
 Cỡ chữ gốc `html { font-size: 18px }`: `text-base` = 18px, `text-lg` = 20,25px, `text-2xl` = 27px, `text-3xl` = 33,75px, `text-5xl` = 54px, `text-6xl` = 67,5px, `text-sm` = 15,75px.
 
 ### Hierarchy
-- **Display** (Bricolage 700, `text-4xl lg:text-5xl`, `leading-tight`, trắng trên `brand-deep`): tiêu đề trang chủ.
-- **Headline** (Bricolage 700, `text-2xl sm:text-3xl`, `leading-tight`): `PageTitle` và tiêu đề mục trang chủ.
+- **Áp phích** (Bricolage 800, chỉ trang chủ, trong `HOME_CSS`): `.hero-word`, `.poster-h`, `.poster-num`, đồng hồ `.day-clock`, co theo màn hình bằng `vw`/`svh`.
+- **Tiêu đề trang** (Bricolage 800, `text-[2.5rem] lg:text-[4rem]`, `leading-[1.15]`): `PageTitle`. **Tiêu đề mục** trong app: `font-display text-2xl font-extrabold leading-tight`.
 - **Body** (Lexend 400, `text-base`); **Body-strong** (Lexend 600, `text-lg`): nút, ô nhập, lương `…/giờ`.
 - **Label** (Lexend 600, `text-sm`): Badge, nhãn nav dưới, số trên thước giờ, chân trang.
-- **Shift-hours** (Bricolage 700 `wdth` 75, `text-5xl` trong `ShiftCard` và `/shifts/[id]`, `text-4xl` ở trang chủ quán, `tabular`).
+- **Shift-hours** (Bricolage 800 `wdth` 75, `tabular`, `.slab-time`: `clamp(2.25rem, 22cqw, 7rem)`): giờ ca trong `ShiftSlab`, co theo bề rộng thẻ và luôn vừa một dòng.
 
-Không dùng `text-xs` hay `text-[...]`. Không nhãn eyebrow, không chữ hoa cả câu (trừ "GẤP").
+Không dùng `text-xs`. `text-[...]` chỉ có ở `PageTitle` và `PublicBand`; cỡ áp phích của trang chủ nằm trong `HOME_CSS`. Không nhãn eyebrow, không chữ hoa cả câu (trừ "GẤP").
 
 ## Layout
 
@@ -160,11 +160,11 @@ Khung do `AppShell` (`src/components/client.tsx`) dựng; `layout.tsx` chỉ tru
 | Thành phần | Điện thoại (< 1024px) | Từ `lg` (1024px) |
 |---|---|---|
 | Thanh trên | dính, cao `3.5rem` (`--chrome-top`), nền `brand-deep` (mực tím đậm), nội dung trong `max-w-6xl` với `px-4` (`lg:px-8`, cùng lề với `main` và chân trang; logo lùi `-ml-2` để chữ thẳng lề nội dung, phần đệm chỉ nới vùng chạm); có nav chính thì ẩn ở `lg` | ẩn khi có rail; còn lại vẫn hiện |
-| Điều hướng | nav dưới cố định, cao `4.5rem` + `env(safe-area-inset-bottom)` (`--chrome-bottom`); mục `border-t-4` dạ quang và chữ dạ quang khi đang chọn; người làm 4 mục (Tìm ca, Ca của tôi, Việc làm, Hồ sơ), chủ quán 4 mục (Ca của quán, Đăng ca, Tuyển dụng, Tài khoản), nhóm vận hành 4 tab (Điều phối, Cơ sở, Người làm, Báo cáo) + "Thêm" (`<details>`) | rail trái cố định rộng `15rem` (`w-60`), nền `brand-deep`, đủ các mục, có Tài khoản và Đăng xuất; nội dung lùi `lg:pl-60` |
+| Điều hướng | nav dưới cố định, cao `4.5rem` + `env(safe-area-inset-bottom)` (`--chrome-bottom`); mục đang chọn là khối nền dạ quang chữ `ink`; người làm 4 mục (Tìm ca, Ca của tôi, Việc làm, Hồ sơ), chủ quán 4 mục (Ca của quán, Đăng ca, Tuyển dụng, Tài khoản), nhóm vận hành 4 tab (Điều phối, Cơ sở, Người làm, Báo cáo) + "Thêm" (`<details>`) | rail trái cố định rộng `15rem` (`w-60`), nền `brand-deep`, đủ các mục, có Tài khoản và Đăng xuất; nội dung lùi `lg:pl-60` |
 | Chân trang | nền `brand-deep`, chứa `NO_FEE` và `DISCLAIMER`; có nav thì thêm padding đáy bằng `--chrome-bottom` | giống |
 | Nội dung | `mx-auto w-full px-4 py-6` | `lg:px-8 lg:py-8` |
 
-Bề rộng nội dung do `contentWidth(pathname)`: `/`, `/f/[slug]` và `/s/[id]` tự dựng bố cục (không bị khung bao); `max-w-6xl` (72rem) cho `/login`, `/terms`, `/privacy`, `/shifts`, `/my-shifts`, `/jobs`, `/my-applications`, `/employer`, `/employer/jobs`, `/admin` và `/admin/*`; `max-w-3xl` (48rem) cho mọi trang còn lại. Trang token và công khai (`/confirm`, `/consent`, `/p`, `/f`, `/s`) và khi chưa đăng nhập, chưa đăng ký hoặc bị khóa: không có nav chính, chỉ thanh trên. Nhóm `lg:grid` hai cột cho danh sách ca + bản đồ (`ShiftExplorer`) và các lưới `md:grid-cols-2/3`. Breakpoint dùng: `sm` 640, `md` 768, `lg` 1024 (mặc định Tailwind, không khai lại). Tờ đọc `Doc`: cột 40rem căn giữa, mục lục dính bên phải `w-56` ở `lg`, trong `<details>` ở điện thoại.
+Bề rộng nội dung do `contentWidth(pathname)`: `/`, `/login`, `/f/[slug]` và `/s/[id]` tự dựng bố cục (không bị khung bao); `max-w-6xl` (72rem) cho `/terms`, `/privacy`, `/shifts`, `/shifts/[id]`, `/my-shifts`, `/jobs`, `/my-applications`, `/employer`, `/employer/jobs`, `/admin` và `/admin/*`; `max-w-3xl` (48rem) cho mọi trang còn lại. Trang token và công khai (`/confirm`, `/consent`, `/p`, `/f`, `/s`) và khi chưa đăng nhập, chưa đăng ký hoặc bị khóa: không có nav chính, chỉ thanh trên. Nhóm `lg:grid` hai cột cho danh sách ca + bản đồ (`ShiftExplorer`) và các lưới `md:grid-cols-2/3`. Breakpoint dùng: `sm` 640, `md` 768, `lg` 1024 (mặc định Tailwind, không khai lại). Tờ đọc `Doc`: cột 40rem căn giữa, mục lục dính bên phải `w-56` ở `lg`, trong `<details>` ở điện thoại.
 
 Khoảng cách luôn là bội của `0.5rem` (9px ở cỡ gốc): `gap-2`, `p-4`, `py-6`, `lg:py-8`. Nút và ô nhập cao tối thiểu `3rem` (54px). `scroll-padding` của `<html>` theo `--chrome-top`/`--chrome-bottom`. In (`@media print`): ẩn mọi phần có `data-chrome`, bỏ padding và giới hạn bề rộng của `main`, nền trắng.
 
@@ -172,7 +172,7 @@ Chuỗi dài (tên người, quán, địa chỉ) xuống dòng, không `truncat
 
 ## Elevation & Depth
 
-Phẳng hoàn toàn. Chiều sâu đến từ viền hairline (`border border-rule`), nền trắng trên nền giấy, dải đầu `brand-tint`, và khung chrome mực tím đậm. Không `box-shadow`, không gradient, không `backdrop-filter`, không viền trái màu.
+Phẳng hoàn toàn. Chiều sâu đến từ viền hairline (`border border-rule`), nền trắng trên nền giấy, khối màu đặc, và khung chrome mực tím đậm. Không `box-shadow`, không gradient, không `backdrop-filter`, không viền trái màu.
 
 Ngoại lệ duy nhất: pin trên bản đồ, để nổi khỏi nền bản đồ nhiều màu: `shadow-md` lúc thường, `shadow-lg` khi chọn hoặc sáng lên; chấm ghim của `LocationPicker` cũng `shadow-md`. Giá trị Tailwind mặc định, ghi ở sidecar.
 
@@ -202,8 +202,8 @@ Nút gửi form dùng `SubmitButton`: tự khóa và đổi nhãn "Đang gửi�
 - Lỗi/thành công của form do `ActionForm` hiện bằng `Alert`.
 
 ### Cards / Containers (`Card`, `PageTitle`, `Empty`, `Disclosure`)
-- **Card**: trắng, viền hairline `rule`, `rounded-ui`, `p-4`. Prop `tab` thêm dải đầu `brand-tint` (viền dưới `rule`, `px-4 py-2`) chứa **dữ liệu thật** của mô-đun (trạng thái, loại việc, "GẤP"), không phải nhãn trang trí.
-- **PageTitle**: không có khối nền, không gạch trang trí: `h1` `font-display text-2xl sm:text-3xl font-bold ink`, phụ đề `mt-2 text-base ink-soft`. Chiều cao: 33,75px (điện thoại) / 42,19px (từ `sm`) cộng 36px mỗi dòng phụ đề (đo ở 360px: phụ đề 2 dòng = 96,75px); `SKELETON_TITLE` của `PageSkeleton` khớp các số này (CLS 0).
+- **Card**: trắng, viền hairline `rule`, `rounded-ui`, `p-4`. Prop `tab` thêm dải đầu `brand-tint` chứa **dữ liệu thật** của mô-đun (trạng thái, loại việc), không phải nhãn trang trí; prop `head` thay dải đó bằng một khối tự dựng tràn mép (thường là `ShiftSlab`).
+- **PageTitle** (`.title-band`): dải màu tràn hết bề ngang, phải là **phần tử đầu tiên** của trang. Màu theo `data-role` do `AppShell` gắn: người làm `brand` chữ trắng, chủ quán `accent` chữ `ink`, còn lại `brand-deep` chữ trắng. `back`: link quay lại nằm trong dải; `sub`: dòng phụ; `stat`: một con số thật của trang (số ca, số ca thiếu). `SKELETON_TITLE` của `PageSkeleton` khớp chiều cao này khi tiêu đề nằm một dòng; tiêu đề dài phải xuống dòng (`/jobs` ở 360px, `/my-applications` ở điện thoại và 1024px) thì khung chờ thấp hơn thật một dòng.
 - **PageSkeleton** (`loading.tsx` của trang có dữ liệu): khung chờ nhấp nháy `motion-safe:animate-pulse`, cao tối thiểu một màn hình. Cấu hình theo trang thật bằng prop: `lead` (`back` cho link quay lại, `refresh` cho dòng `LiveRefresh`), `sub` (0/1/2 dòng phụ đề), `action`, `form`, `filter` (thanh "Bộ lọc" thu gọn, hàng chip ngày và, ở điện thoại, thanh Danh sách/Bản đồ của `/shifts`), `map`, `boxes` (chiều cao từng mô-đun) và `side` (mô-đun cột phải rộng `20rem` từ `lg`, xếp dưới cùng ở điện thoại).
 - **Empty**: viền nét đứt 2px `rule-strong`, `text-base ink-soft`, căn giữa.
 - **Disclosure**: `<details>`; dòng tóm tắt cao `3rem`, chữ `brand font-semibold`, mũi tên `ChevronDown` xoay khi mở; chạy bằng bàn phím.
@@ -225,15 +225,15 @@ Thanh `h-4 rounded-full`, viền 1px `rule-strong`, nền trắng; hai đoạn �
 Hàng ô ly SVG `h-8 w-8`: mỗi người chính một ô; đã có người = tô `brand` có dấu tick trắng; còn chỗ = ô trắng viền `rule-strong`; sau một vạch `rule` (`h-8 w-1 rounded-full`) là một ô dự phòng nét đứt `5 4` (tô khi đã có dự phòng) kèm chữ "Dự phòng" `text-sm`. Hình `aria-hidden`; luôn có câu chữ bên dưới ("2/3 người chính · chưa có dự phòng"). Không rút gọn chữ "Dự phòng".
 
 ### Shift card (`ShiftCard`)
-Mô-đun hairline (viền `danger` khi gấp và còn sắp diễn ra, `hover:border-brand` khi là link). Dải đầu `brand-tint`: nhãn "GẤP" đỏ, loại việc `text-base font-bold`, Badge xanh "Hợp với người dưới 18", `StateBadge` khi `showState`. Thân `p-4`: dòng "ngày · số giờ" `text-base ink-soft` (`fmtDateRel` khi có `now`); **giờ `font-num tabular text-5xl font-bold`** và lương `text-lg font-semibold brand` cùng một hàng (`flex-wrap`, hết chỗ thì lương xuống dòng); **thước giờ**; tên quán · khu vực; `SlotStrip` nếu ca sắp diễn ra; phần `extra`. Cả thẻ là `Link` khi có `href`.
+Đầu thẻ là **`ShiftSlab`**: khối màu theo trạng thái, cùng nghĩa với ghim bản đồ: `open` tím, `urgent` đỏ, `filled` tím nhạt, `in_progress` xanh lá, `awaiting_confirm` vàng, đã qua hoặc hủy xám. Trong khối: loại việc và huy hiệu, **giờ ca to hết bề ngang** (`.slab-time`), ngày · số giờ (`fmtDateRel` khi có `now`) và lương. Màu không bao giờ là tín hiệu duy nhất: luôn kèm huy hiệu hoặc chữ. Dưới khối: **thước giờ**; tên quán · khu vực; `SlotStrip` nếu ca sắp diễn ra; phần `extra`. Cả thẻ là `Link` khi có `href`. `ShiftSlab` cũng dùng ở chi tiết ca, bảng điều phối, trang chia sẻ và trang xác nhận.
 
 ### Chip ngày của Tìm ca
-Dưới khối "Bộ lọc" của `/shifts` có hai link "Hôm nay" và "Ngày mai" (`?ngay=YYYY-MM-DD` theo giờ Việt Nam, giữ `khu` và `viec` đang chọn), cao tối thiểu `3rem`, `text-base font-semibold`. Chip đang chọn nền `brand-tint`, viền `brand`, chữ `brand-deep`, mang `aria-current="date"`; bấm lại thì bỏ ngày. Ô chọn ngày vẫn nằm trong "Bộ lọc" cho ngày khác. Người làm dưới 18 tuổi (tính hôm nay theo giờ Việt Nam) thấy thêm một `Alert` xanh nói vì sao danh sách ít ca.
+Dưới khối "Bộ lọc" của `/shifts` có hai link "Hôm nay" và "Ngày mai" (`?ngay=YYYY-MM-DD` theo giờ Việt Nam, giữ `khu` và `viec` đang chọn), cao tối thiểu `3rem`, `text-base font-semibold`. Chip đang chọn nền `brand` chữ trắng, mang `aria-current="date"`; bấm lại thì bỏ ngày. Ô chọn ngày vẫn nằm trong "Bộ lọc" cho ngày khác. Người làm dưới 18 tuổi (tính hôm nay theo giờ Việt Nam) thấy thêm một `Alert` xanh nói vì sao danh sách ít ca.
 
 ### Navigation
 Nền `brand-deep`, chữ trắng, mục đang chọn mang `aria-current="page"`.
 - **Rail (lg)**: mục `min-h-[3rem] px-4 rounded-ui text-lg font-semibold`, icon `h-6 w-6`; đang chọn tô dạ quang (nền `accent`, chữ `ink`); hover `brand`. Người làm và chủ quán 4 mục như nav dưới; nhóm vận hành đủ 9 mục (4 tab + 5 mục của "Thêm"). Mục "Việc làm" của người làm cũng sáng ở `/my-applications`, "Tuyển dụng" của chủ quán sáng ở `/employer/jobs/*` (nhóm `also` trong `NAV`; mục đang chọn là đường dẫn khớp dài nhất). Dưới có chuông Thông báo, Tài khoản (nếu chưa nằm trong nav) và nút Đăng xuất.
-- **Nav dưới (điện thoại)**: ô cao `4.5rem`, icon `h-6 w-6` trên nhãn `text-sm leading-tight` căn giữa; đang chọn `border-t-4 border-accent text-accent`. Mục chia theo độ rộng nhãn (`flex-auto`, `whitespace-nowrap`) nên nhãn như "Điều phối", "Người làm" không xuống dòng ở 360–414px (4 mục + "Thêm" vừa vặn ở 360px, nhãn sát lề). Nav không có viền trên: chân trang cùng màu `brand-deep` nên khi vừa lộ ra phía trên nav hai khối liền nhau, không có đường kẻ. "Thêm" của nhóm vận hành là `<details>`: đóng bằng Esc, chạm ra ngoài hoặc khi đổi trang; danh sách thả `w-60` trắng viền hairline (Tin tuyển dụng, Đánh giá quán, KPI, Nhật ký, Tài khoản).
+- **Nav dưới (điện thoại)**: ô cao `4.5rem`, icon `h-6 w-6` trên nhãn `text-sm leading-tight` căn giữa; đang chọn cả ô thành nền `accent` chữ `ink` (như rail). Mục chia theo độ rộng nhãn (`flex-auto`, `whitespace-nowrap`) nên nhãn như "Điều phối", "Người làm" không xuống dòng ở 360–414px (4 mục + "Thêm" vừa vặn ở 360px, nhãn sát lề). Nav không có viền trên: chân trang cùng màu `brand-deep` nên khi vừa lộ ra phía trên nav hai khối liền nhau, không có đường kẻ. "Thêm" của nhóm vận hành là `<details>`: đóng bằng Esc, chạm ra ngoài hoặc khi đổi trang; danh sách thả `w-60` trắng viền hairline (Tin tuyển dụng, Đánh giá quán, KPI, Nhật ký, Tài khoản).
 - **Thanh trên**: logo `Mark` (ô trắng bo, tick `brand` trên nét tô `accent`; chữ "Safe" trắng + "Shift" `accent`, `font-display`) trong liên kết về trang chủ; bên phải chuông thông báo (khi có nav) và tên người dùng (tới `/account`), hoặc nút dạ quang "Đăng nhập" (ẩn ở chính `/login`). Ở trang token và công khai (`/confirm`, `/consent`, `/p`, `/f`, `/s`) chỉ còn logo.
 - **Chuông thông báo** (`BellLink`): ở điện thoại nằm trên thanh trên (`h-12 w-12`), ở desktop là một hàng trong rail ("Thông báo"); có thông báo chưa đọc thì hiện huy hiệu tròn `accent` chữ `ink` ở góc ("9+" khi quá 9; số là hình `aria-hidden`, nhãn của link nói đủ "Thông báo, N chưa đọc"). Số lấy từ `my_notifications` ở `layout.tsx`, 0 khi lỗi hay chưa đăng nhập. Đang ở `/notifications` thì chuông mang `aria-current="page"`.
 
@@ -268,7 +268,7 @@ Viền pin so với nền bản đồ: `brand` >= 6,24, `danger` >= 4,26, `brand
 
 ## Motion
 
-Chỉ CSS, không thư viện, không JS để chạy hiệu ứng. Hằng số: easing `cubic-bezier(0.23, 1, 0.32, 1)` (`--ease-out` trong `globals.css`, cũng là `transition` mặc định của Tailwind trong `tailwind.config.ts`); phản hồi giao diện <= 250ms, mặc định 150ms.
+CSS, trừ một chỗ có JS là `DayStory` ở trang chủ (đọc vị trí cuộn, không giữ cuộn, không thư viện). `gsap`, `lenis`, React Bits đã được duyệt trong `CLAUDE.md` nhưng chưa cài. Hằng số: easing `cubic-bezier(0.23, 1, 0.32, 1)` (`--ease-out` trong `globals.css`, cũng là `transition` mặc định của Tailwind trong `tailwind.config.ts`); phản hồi giao diện <= 250ms, mặc định 150ms.
 - **Vào trang** (`.page-enter` ở `<main>`, `key` theo đường dẫn nên chạy lại khi đổi trang): mờ dần + trượt lên 4px, 200ms. Không áp ở trang token và công khai (`/confirm`, `/consent`, `/p`, `/f`, `/s`): không thêm hiệu ứng ở trang mở trong trình duyệt nhúng của Zalo.
 - **Danh sách** (`.stagger` ở phần tử cha): sáu mục đầu vào lần lượt cách nhau 40ms, từ mục thứ bảy hiện luôn. Chỉ gắn cho danh sách tải một lần; không gắn cho thứ đổi qua lại (tab, bộ lọc) hay tự làm mới.
 - **Khối thu gọn** (`<details>`: `Disclosure`, mục lục `Doc`, "Báo cáo vấn đề", "Nhập tọa độ"): khi mở, phần dưới `<summary>` vào bằng `rise` 160ms (`.page-enter details[open] > :not(summary)`); đóng thì tức thì. Chỉ trong `.page-enter`, nên không có ở trang token và công khai.
@@ -277,7 +277,7 @@ Chỉ CSS, không thư viện, không JS để chạy hiệu ứng. Hằng số:
 - **Nhấn nút**: `scale(0.97)` trong 120ms, chỉ khi không giảm chuyển động và không khi nút bị khóa. Không animate nav dưới và hành động lặp nhiều lần.
 - **Không `transition: all`**: liệt kê thuộc tính (`color`, `background-color`, `border-color`, `opacity`, `transform`). `hover:` chỉ chạy trên thiết bị có con trỏ (`future.hoverOnlyWhenSupported` sinh `@media (hover: hover) and (pointer: fine)`, đã kiểm trong CSS build).
 - **Giảm chuyển động** (`prefers-reduced-motion: reduce`): giữ mờ dần và đổi màu, bỏ trượt và co giãn; cuộn mượt về `auto`. Khung chờ `PageSkeleton` nhấp nháy bằng `motion-safe:animate-pulse`. Không dùng chuyển động để che việc đang tải.
-- **Trang chủ**: không có `page-enter` (dải đầu tối sẽ nháy trắng); một khoảnh khắc chạy một lần: các khối ca của thời khóa biểu tuần mẫu được "tô" vào lần lượt (`clip-path: inset(0 100% 0 0)` về `inset(0)`, 420ms, trễ 300ms + 160ms mỗi ca, CSS trong `page.tsx`); giảm chuyển động thì chỉ mờ dần. Không còn nền WebGL (`HeroFx` và `public/fx/` đã bỏ).
+- **Trang chủ**: không có `page-enter` (dải đầu tối sẽ nháy trắng). Hai khoảnh khắc: (1) bốn khối ca ở hero được "tô" vào lần lượt khi tải (`tt-write`, 420ms, trễ 150ms + 140ms mỗi khối); (2) `DayStory` (`src/components/day-story.tsx`): sân khấu dính dưới thanh trên, cuộn thì đồng hồ chạy và màn đổi màu qua sáu chặng. Chữ của cả sáu chặng luôn có trong DOM. Giảm chuyển động: khối ca chỉ mờ dần, đồng hồ nhảy thẳng theo chặng.
 
 ## Do's and Don'ts
 
@@ -291,12 +291,12 @@ Chỉ CSS, không thư viện, không JS để chạy hiệu ứng. Hằng số:
 - **Do** thêm sắc mới vào `tailwind.config.ts`, kèm tính tỉ lệ tương phản (4,5:1 cho chữ thường) trước khi dùng.
 
 ### Don't:
-- **Don't** dùng gradient, kính mờ, bóng đổ (trừ pin bản đồ), viền trái màu, `dark:`, nền WebGL.
+- **Don't** dùng gradient (trừ `border-image` một màu của `.title-band`), kính mờ, bóng đổ (trừ pin bản đồ), viền trái màu, `dark:`, nền WebGL.
 - **Don't** dùng ký tự Unicode hoặc emoji làm icon; icon chỉ từ `lucide-react`, mỗi icon đi kèm chữ và `aria-hidden`.
 - **Don't** thêm nhãn kicker hoặc eyebrow (dòng chữ nhỏ viết hoa trên tiêu đề).
 - **Don't** đặt chữ, viền hay icon `accent` trên nền sáng (The Highlighter Rule); không đặt chữ nhạt hơn `ink-soft` cho nội dung.
 - **Don't** bọc từng dòng trong thẻ, lồng thẻ trong thẻ, hay dùng thẻ làm trang trí.
-- **Don't** bỏ `focus-visible` hoặc thêm `outline-none`; không hạ cỡ chữ gốc, không thêm `text-xs`/`text-[...]`.
+- **Don't** bỏ `focus-visible` hoặc thêm `outline-none`; không hạ cỡ chữ gốc, không thêm `text-xs`.
 - **Don't** đặt số điện thoại lên bản đồ hoặc vào dữ liệu của pin.
 - **Don't** đưa vào font thứ ba, bảng màu thứ hai, mức bo thứ ba hay kiểu đổ bóng thứ hai.
 
@@ -314,9 +314,10 @@ Chỉ CSS, không thư viện, không JS để chạy hiệu ứng. Hằng số:
 
 | Chế độ | Trang | Cách dựng |
 |---|---|---|
-| Persuade | trang chủ `/` | dựng bằng chính thành phần của app để vào trong không thấy lệch. Hero nền `brand-deep` nối liền thanh trên (như `PublicBand`), hai cột từ `lg`: tiêu đề trắng `text-4xl lg:text-5xl font-bold`, `NO_FEE` có icon `ShieldCheck` `accent`, nút dạ quang "Dùng thử bản mô phỏng"; bên phải (dưới ở điện thoại) là **tuần thời khóa biểu mẫu** (`Week` trong `page.tsx`) trong mô-đun có dải đầu `brand-tint`: 7 hàng T2–CN, thước 6h–22h vẽ như `DayRuler` (nền trắng, viền `rule-strong`), giờ học là khối `rule`, ca là khối `brand`, mỗi khối có chữ `sr-only` đầy đủ. Bên dưới, các mục cách nhau `space-y-12`, tiêu đề cùng cỡ `PageTitle`: "Tìm ca gần nhà" (hai `ShiftCard` minh họa, luôn là ngày mai, cạnh bản đồ 2 ghim như `/shifts`); "Cách hoạt động" (6 `Card tab`); ba `SlotStrip` trong `Card tab`; "Những gì giữ cho ca làm an toàn" (một mô-đun, các hàng ngăn bằng `rule`); hai `Card tab` cho người làm và chủ quán; câu mô phỏng kèm nút `primary`. Chưa có số liệu, lời chứng thực hay khách hàng. |
-| Public | `/f/[slug]` (trang quán), `/s/[id]` (ca chia sẻ) | không nav chính; tự dựng bố cục (`SELF_LAID_OUT`). Dải đầu `PublicBand` nền `brand-deep` nối liền thanh trên: tên quán hoặc loại việc `font-display text-4xl` trắng, phụ đề `brand-tint`; thân `PublicBody` `max-w-3xl`; thẻ ca có thước giờ. Không SĐT, không chuyển động; mở trong trình duyệt nhúng của Zalo. Người làm đang hoạt động mở `/s/[id]` thấy nút "Mở ca trong ứng dụng"; người khác thấy "Đăng nhập để nhận ca". |
-| Operate | mọi trang trong app (người làm, chủ quán, nhóm vận hành, gồm `/jobs`, `/my-applications`, `/notifications`), trang token `/confirm`, `/consent` | `PageTitle` rồi các mô-đun hairline xếp dọc; một hành động chính nổi bật; trang rộng (`max-w-6xl`) dùng nhiều cột và bảng thật. |
+| Persuade | trang chủ `/` | hero `brand-deep` nối liền thanh trên, bốn khối ca khổ áp phích trên lưới giờ, `NO_FEE`, nút dạ quang; `DayStory`; "Tìm ca gần nhà" (hai `ShiftCard` minh họa, luôn là ngày mai, cạnh bản đồ 2 ghim); luật an toàn với bốn con số lớn và tuần thời khóa biểu mẫu (`Week`); hai nửa tràn mép tím (người làm) và vàng (chủ quán), cùng màu với dải tiêu đề bên trong app; câu mô phỏng. Chưa có số liệu, lời chứng thực hay khách hàng. |
+| Đăng nhập | `/login` | dải tiêu đề rồi ba ô màu tràn mép, mỗi vai một ô đúng màu của vai: tím, vàng, mực đậm. |
+| Public | `/f/[slug]` (trang quán), `/s/[id]` (ca chia sẻ) | không nav chính; tự dựng bố cục (`SELF_LAID_OUT`). Dải đầu `PublicBand` nền `brand-deep` nối liền thanh trên: tên quán hoặc loại việc trắng khổ lớn như `PageTitle`, phụ đề `brand-tint`; thân `PublicBody` `max-w-3xl`; thẻ ca có thước giờ. Không SĐT, không chuyển động; mở trong trình duyệt nhúng của Zalo. Người làm đang hoạt động mở `/s/[id]` thấy nút "Mở ca trong ứng dụng"; người khác thấy "Đăng nhập để nhận ca". |
+| Operate | mọi trang trong app (người làm, chủ quán, nhóm vận hành, gồm `/jobs`, `/my-applications`, `/notifications`), trang token `/confirm`, `/consent` | `PageTitle` (dải màu của vai) rồi các mô-đun xếp dọc, ca là `ShiftSlab`; một hành động chính nổi bật; trang rộng (`max-w-6xl`) dùng nhiều cột và bảng thật. |
 | Read | `/terms`, `/privacy` | `Doc`: cột đọc 40rem, mục lục, `leading-relaxed`. |
 
 ## Known gaps
@@ -325,7 +326,6 @@ Ghi nhận hiện trạng, không phải quy tắc cho trang mới. Mục (a)-(e
 
 - (a) Ô số liệu lớn ở `/p/[slug]`, `/profile`, `/admin/workers` còn là hạng mục chưa làm lại (theo người rà soát; chưa tự kiểm).
 - (b) Nhãn nav dưới của nhóm vận hành (4 mục + "Thêm") vừa vặn ở 360px nhưng sát lề trái/phải; không còn xuống 2 dòng.
-- (c) Có khối trống ở `/login` ở bề rộng 1280px.
 - (d) Pin dạng số ở bản đồ cơ sở (`/admin/facilities`) chưa có chú giải.
 - (e) Chưa thử trong trình duyệt nhúng thật của Zalo/Facebook.
 - Chưa có kiểm trực quan tự động (không có CI) cho các cặp màu hay bề rộng; bảng tỉ lệ ở trên chỉ tính từ hex, chưa đo trên màn hình thật.

@@ -27,7 +27,7 @@ function Group({ title, shifts }: { title: string; shifts: Shift[] }) {
   if (!shifts.length) return null;
   return (
     <section className="space-y-4">
-      <h2 className="text-xl font-bold text-ink">
+      <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">
         {title} <span className="font-normal text-ink-soft">({shifts.length})</span>
       </h2>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -158,9 +158,9 @@ export default async function EmployerHomePage({ searchParams }: { searchParams:
               return (
                 // Chạm lại ô đang chọn thì bỏ lọc.
                 <Link key={f} href={on ? '/employer' : `/employer?loc=${f}`} aria-current={on ? 'page' : undefined}
-                  className={`flex min-h-[3rem] flex-col justify-start rounded-ui border-2 px-4 py-2 ${on ? 'border-brand bg-brand-tint' : 'border-rule bg-white hover:border-brand'}`}>
-                  <span className="tabular font-num text-3xl font-bold leading-tight text-ink">{counts[f]}</span>
-                  <span className="text-base font-semibold text-ink">{FILTERS[f].label}</span>
+                  className={`flex min-h-[3rem] flex-col justify-start rounded-ui border-2 px-4 py-2 ${on ? 'border-brand bg-brand text-white' : 'border-rule bg-white text-ink hover:border-brand'}`}>
+                  <span className="tabular font-num text-6xl font-extrabold leading-tight">{counts[f]}</span>
+                  <span className="text-base font-semibold">{FILTERS[f].label}</span>
                 </Link>
               );
             })}

@@ -60,7 +60,7 @@ export default async function ParentalConsentPage({ params }: { params: Promise<
 
   return (
     <div className="space-y-6">
-      <PageTitle sub={<>Con của anh/chị là <b className="text-ink">{name}</b> muốn nhận ca làm thêm ngắn hạn qua SafeShift.</>}>
+      <PageTitle sub={<>Con của anh/chị là <b className="text-white">{name}</b> muốn nhận ca làm thêm ngắn hạn qua SafeShift.</>}>
         {TITLE}
       </PageTitle>
 

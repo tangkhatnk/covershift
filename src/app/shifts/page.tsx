@@ -59,10 +59,8 @@ export default async function FeedPage({ searchParams }: {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-start gap-4">
-        <PageTitle>Tìm ca</PageTitle>
-        <div className="min-w-0 flex-1"><LiveRefresh /></div>
-      </div>
+      <PageTitle stat={error ? undefined : { n: shifts.length, label: 'ca' }}>Tìm ca</PageTitle>
+      <LiveRefresh />
 
       {profile.role === 'worker' && approval !== 'approved' ? (
         approval === 'rejected' ? (
@@ -125,7 +123,7 @@ export default async function FeedPage({ searchParams }: {
       <div className="flex flex-wrap gap-2">
         {([['Hôm nay', today], ['Ngày mai', tomorrow]] as const).map(([label, day]) => (
           <Link key={day} href={chipHref(day)} aria-current={ngay === day ? 'date' : undefined}
-            className={`inline-flex min-h-[3rem] items-center rounded-ui border px-4 text-base font-semibold ${ngay === day ? 'border-brand bg-brand-tint text-brand-deep' : 'border-rule bg-white text-brand'}`}>
+            className={`inline-flex min-h-[3rem] items-center rounded-ui border-2 px-6 text-lg font-bold ${ngay === day ? 'border-brand bg-brand text-white' : 'border-brand bg-white text-brand'}`}>
             {label}
           </Link>
         ))}

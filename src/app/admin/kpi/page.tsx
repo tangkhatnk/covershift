@@ -46,7 +46,7 @@ export default async function KpiPage() {
               <div className="overflow-hidden rounded-ui border border-rule bg-white">
                 <table className="w-full border-collapse text-base">
                   <caption className="sr-only">Chỉ số vận hành</caption>
-                  <thead className="bg-accent-tint">
+                  <thead className="bg-brand-tint">
                     <tr>
                       <th scope="col" className="px-4 py-2 text-left font-semibold text-ink">Chỉ số</th>
                       <th scope="col" className="px-4 py-2 text-right font-semibold text-ink">Giá trị</th>
@@ -56,7 +56,7 @@ export default async function KpiPage() {
                     {KPI_LABELS.map(([key, label, unit]) => (
                       <tr key={key}>
                         <th scope="row" className="px-4 py-4 text-left font-normal text-ink">{label}</th>
-                        <td className="tabular whitespace-nowrap px-4 py-4 text-right text-lg font-bold text-ink">{show(kpis[key], unit)}</td>
+                        <td className="tabular whitespace-nowrap px-4 py-2 text-right font-num text-4xl font-extrabold text-ink">{show(kpis[key], unit)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -71,7 +71,7 @@ export default async function KpiPage() {
         </div>
 
         <Card className="space-y-6">
-          <h2 className="text-xl font-bold text-ink">Cấu hình</h2>
+          <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Cấu hình</h2>
           {cfgRes.error ? <Alert tone="red">{friendlyError(cfgRes.error)}</Alert> : null}
           {CONFIG.map((c) => {
             const cur = cfg.get(c.key);

@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ChevronLeft } from 'lucide-react';
 import { applyJob, withdrawApplication } from '@/app/actions';
 import { ActionForm, SubmitButton } from '@/components/client';
 import { Alert, Badge, Card, Field, PageTitle, inputCls } from '@/components/ui';
@@ -54,11 +53,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
 
   return (
     <div className="space-y-4">
-      <Link href="/jobs" className="inline-flex min-h-[3rem] items-center gap-2 rounded-ui font-semibold text-brand underline underline-offset-4">
-        <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-        Tất cả việc làm
-      </Link>
-      <PageTitle sub={`${j.facility_name} · ${AREA_LABEL[j.area]}`}>{j.title}</PageTitle>
+      <PageTitle back={{ href: '/jobs', label: 'Tất cả việc làm' }} sub={`${j.facility_name} · ${AREA_LABEL[j.area]}`}>{j.title}</PageTitle>
 
       <Card tab={
         <>
@@ -67,7 +62,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
           {jobClosedBadge(j)}
         </>
       }>
-        <p className="text-lg font-semibold text-brand">{fmtWageRange(j)}</p>
+        <p className="font-num text-4xl font-extrabold text-brand">{fmtWageRange(j)}</p>
         <dl className="mt-2 divide-y divide-rule border-t border-rule">
           <Row label="Tính lương">{WAGE_TYPE_LABEL[j.wage_type]}</Row>
           <Row label="Thời gian">{j.hours_per_week} giờ mỗi tuần{j.schedule_note ? <span className="block text-base font-normal text-ink">{j.schedule_note}</span> : null}</Row>
@@ -84,7 +79,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
         </dl>
         {j.description ? (
           <div className="mt-2 border-t border-rule pt-4">
-            <h2 className="text-xl font-bold text-ink">Mô tả công việc</h2>
+            <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Mô tả công việc</h2>
             <p className="mt-2 whitespace-pre-line break-words text-base text-ink">{j.description}</p>
           </div>
         ) : null}
@@ -92,7 +87,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
 
       {inProgress ? (
         <Card>
-          <h2 className="text-xl font-bold text-ink">Đơn của bạn</h2>
+          <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Đơn của bạn</h2>
           <p className="mt-2"><Badge tone={APPLICATION_STATUS_TONE[app.status]}>{APPLICATION_STATUS_LABEL[app.status]}</Badge></p>
           {app.status === 'applied' ? <p className="mt-2 text-base text-ink-soft">Quán sẽ xem đơn và phản hồi. Bạn sẽ nhận thông báo khi có tin.</p> : null}
           {contactRes ? <div className="mt-4"><ContactBox res={contactRes} /></div> : null}
@@ -114,7 +109,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
               Đơn trước của bạn: <Badge tone={APPLICATION_STATUS_TONE[app.status]}>{APPLICATION_STATUS_LABEL[app.status]}</Badge>. Bạn vẫn nộp đơn mới được.
             </p>
           ) : null}
-          <h2 className="mb-4 text-xl font-bold text-ink">Ứng tuyển</h2>
+          <h2 className="mb-4 font-display text-2xl font-extrabold leading-tight text-ink">Ứng tuyển</h2>
           <ActionForm action={applyJob}>
             <input type="hidden" name="job_id" value={j.id} />
             <Field label="Lời nhắn cho quán (không bắt buộc)" hint="Tối đa 500 ký tự. Ví dụ: bạn rảnh những buổi nào. Đừng ghi số điện thoại.">
