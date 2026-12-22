@@ -20,7 +20,7 @@ export default async function NewShiftPage({ searchParams }: { searchParams: Pro
 
   // Bốn truy vấn độc lập: chạy song song; ba cái sau chỉ dùng khi cơ sở đã được phép đăng ca.
   const [{ data: facility }, { data: cfg }, cloneRes, recentRes] = await Promise.all([
-    supabase.from('facilities').select('id, verified, status').eq('owner_id', profile.id).maybeSingle(),
+    supabase.from('facilities').select('id, type, verified, status').eq('owner_id', profile.id).maybeSingle(),
     supabase.from('app_config').select('key, value'),
     from ? supabase.rpc('shift_detail', { p_shift: from }) : Promise.resolve({ data: null }),
     from ? Promise.resolve({ data: null }) : supabase.rpc('employer_shifts'),
@@ -40,6 +40,9 @@ export default async function NewShiftPage({ searchParams }: { searchParams: Pro
       </div>
     );
   }
+
+  // Nơi lưu trú chỉ nhận từ 18 tuổi; database chặn (migration 0007), ở đây chỉ ẩn ô chọn.
+  const adultsOnly = facility.type === 'homestay' || facility.type === 'small_hotel';
 
   const rawMin = Number((cfg as { key: string; value: unknown }[] | null)?.find((r) => r.key === 'min_hourly_wage')?.value);
   const minWage = Number.isFinite(rawMin) && rawMin > 0 ? rawMin : DEFAULT_MIN_WAGE;
@@ -120,10 +123,14 @@ export default async function NewShiftPage({ searchParams }: { searchParams: Pro
           <Check name="urgent" defaultChecked={src?.urgent}>
             <b>Ca gấp</b>, cần người ngay. Thẻ ca sẽ có chữ GẤP.
           </Check>
-          <Check name="allow_minor" defaultChecked={src?.allow_minor}>
-            <b>Nhận người dưới 18 tuổi</b>
-            <span className="block text-base text-ink-soft">Chỉ áp dụng cho ca trong 06:00–22:00, dài tối đa 8 giờ.</span>
-          </Check>
+          {adultsOnly ? (
+            <p className="text-base text-ink-soft">Homestay và khách sạn nhỏ chỉ nhận người từ 18 tuổi.</p>
+          ) : (
+            <Check name="allow_minor" defaultChecked={src?.allow_minor}>
+              <b>Nhận người dưới 18 tuổi</b>
+              <span className="block text-base text-ink-soft">Chỉ áp dụng cho ca trong 06:00–22:00, dài tối đa 8 giờ.</span>
+            </Check>
+          )}
           <Check name="commit" required>
             Tôi cam kết: không thu phí, không đặt cọc, không giữ giấy tờ của người làm.
           </Check>
