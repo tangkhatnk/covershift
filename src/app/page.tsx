@@ -45,6 +45,7 @@ const at = (h: number) => `${((h - T0) / (T1 - T0)) * 100}%`;
 
 // Chữ cỡ áp phích chỉ có ở trang chủ nên nằm ở đây, không thành token. Đầu trang: bốn khối ca của tiêu đề lần lượt được "tô"
 // vào thước giờ (clip-path mở từ trái, 420ms, cách nhau 140ms). Giảm chuyển động: chỉ mờ dần.
+// Màn thấp (điện thoại còn thanh địa chỉ, từ 640px): cảnh `DayStory` thu gọn để thước giờ không bị cắt ở đáy.
 const HOME_CSS = `
 @keyframes tt-write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes tt-fade{from{opacity:0}}
@@ -54,6 +55,7 @@ const HOME_CSS = `
 .day-story{height:calc(520vh - 3.5rem);height:calc(100svh - 3.5rem + 420svh)}
 .day-stage{height:calc(100vh - 3.5rem);height:calc(100svh - 3.5rem);min-height:32rem}
 .day-clock{font-size:min(44vw,34vh,24rem);font-size:min(44vw,34svh,24rem);line-height:.85;letter-spacing:-0.04em}
+@media (max-width:1023px) and (max-height:820px){.day-stage{row-gap:.5rem}.day-panel{padding-top:.5rem;padding-bottom:.5rem}.day-title{font-size:1.125rem}.day-clock{font-size:min(36vw,90vh - 27.2rem);font-size:min(36vw,90svh - 27.2rem)}.day-panel h3{font-size:1.5rem}.day-body{gap:.5rem}.day-in+.day-in{padding:.5rem 1rem}}
 @media (min-width:1024px){.hero-word{font-size:min(11.2vw,8.6rem,21svh)}.poster-num{font-size:7.5rem}}
 @media (prefers-reduced-motion:reduce){.hero-word{animation-name:tt-fade}}`;
 
