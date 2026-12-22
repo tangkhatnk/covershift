@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { ShieldCheck } from 'lucide-react';
+import { demoLogin } from '@/app/actions';
+import { ActionForm, SubmitButton } from '@/components/client';
 import { DayStory } from '@/components/day-story';
 import { ShiftMap, type MapPoint } from '@/components/map';
 import { Alert, ShiftCard, btn } from '@/components/ui';
@@ -218,14 +220,20 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           <div className="flex w-full flex-1 flex-col gap-6 lg:max-w-[32rem]">
             <h2 className="poster-h font-display font-bold">Bạn muốn đi làm</h2>
             <p className="flex-1 text-lg">Có phục vụ, pha chế, thu ngân, dọn phòng, lễ tân, phụ bếp nhẹ và hỗ trợ sự kiện. Quán xác nhận ca nào thì ca đó vào hồ sơ của bạn. Hồ sơ để riêng, bạn bật chia sẻ thì người khác mới xem được.</p>
-            <Link href="/login" className={`${btn('primary')} !bg-white !text-brand sm:max-w-sm`}>Thử vai người làm</Link>
+            <ActionForm action={demoLogin} className="space-y-4 sm:max-w-sm [&_button]:!bg-white [&_button]:!text-brand">
+              <input type="hidden" name="who" value="worker" />
+              <SubmitButton>Thử vai người làm</SubmitButton>
+            </ActionForm>
           </div>
         </div>
         <div className="flex flex-col gap-6 bg-accent px-4 py-12 text-ink lg:px-8 lg:py-24">
           <div className="flex w-full flex-1 flex-col gap-6 lg:max-w-[32rem]">
             <h2 className="poster-h font-display font-bold">Quán cần người</h2>
             <p className="flex-1 text-lg">Anh/chị điền mấy ô là đăng được ca. Ai nhận ca cũng đã được nhóm vận hành duyệt trước. Xong ca, anh/chị có 72 giờ để bấm link xác nhận.</p>
-            <Link href="/login" className={`${btn('primary')} !bg-ink sm:max-w-sm`}>Thử vai chủ quán</Link>
+            <ActionForm action={demoLogin} className="space-y-4 sm:max-w-sm [&_button]:!bg-ink [&_button]:!text-white">
+              <input type="hidden" name="who" value="employer" />
+              <SubmitButton>Thử vai chủ quán</SubmitButton>
+            </ActionForm>
           </div>
         </div>
       </section>
