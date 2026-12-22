@@ -36,14 +36,14 @@ export default async function ConfirmPage({ params }: { params: Promise<{ token:
           </Alert>
         ) : c.state === 'expired' ? (
           <Alert tone="amber">
-            <span className="text-lg">Link đã hết hạn (quá 72 giờ sau ca). Vui lòng liên hệ nhóm vận hành.</span>
+            <span className="text-lg">Link đã hết hạn vì ca đã xong quá 72 giờ. Anh/chị liên hệ nhóm vận hành giúp nhé.</span>
           </Alert>
         ) : (
           <>
             <Alert tone="red"><span className="text-lg">Link không hợp lệ.</span></Alert>
             <p className="text-base text-ink">
-              Link có thể bị sai, đã dùng hoặc đã hết hạn. Anh/chị kiểm lại link trong tin nhắn đã nhận. Nếu vẫn không mở được,
-              anh/chị liên hệ nhóm vận hành qua kênh đã được thông báo khi đăng ký.
+              Có thể link bị chép thiếu, đã dùng hoặc đã hết hạn. Anh/chị thử mở lại từ tin nhắn đã nhận. Vẫn không được
+              thì liên hệ nhóm vận hành qua kênh đã được thông báo khi đăng ký.
             </p>
           </>
         )}

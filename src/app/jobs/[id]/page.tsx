@@ -89,15 +89,15 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
         <Card>
           <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Đơn của bạn</h2>
           <p className="mt-2"><Badge tone={APPLICATION_STATUS_TONE[app.status]}>{APPLICATION_STATUS_LABEL[app.status]}</Badge></p>
-          {app.status === 'applied' ? <p className="mt-2 text-base text-ink-soft">Quán sẽ xem đơn và phản hồi. Bạn sẽ nhận thông báo khi có tin.</p> : null}
+          {app.status === 'applied' ? <p className="mt-2 text-base text-ink-soft">Đơn đã tới quán. Quán trả lời thì bạn sẽ có thông báo.</p> : null}
           {contactRes ? <div className="mt-4"><ContactBox res={contactRes} /></div> : null}
           {app.status !== 'hired' ? (
             <div className="mt-4 border-t border-rule pt-4">
-              <p className="mb-4 text-base text-ink-soft">Không muốn làm nữa? Bạn có thể rút đơn. Sau khi rút, bạn vẫn nộp lại được nếu tin còn mở.</p>
+              <p className="mb-4 text-base text-ink-soft">Đổi ý thì bạn cứ rút đơn. Muốn nộp lại vẫn được, miễn là tin còn mở.</p>
               <ActionForm action={withdrawApplication}>
                 <input type="hidden" name="application_id" value={app.id} />
                 <input type="hidden" name="job_id" value={j.id} />
-                <SubmitButton variant="danger" confirm="Bạn chắc chắn muốn rút đơn ứng tuyển này?">Rút đơn ứng tuyển</SubmitButton>
+                <SubmitButton variant="danger" confirm="Bạn muốn rút đơn ứng tuyển này?">Rút đơn ứng tuyển</SubmitButton>
               </ActionForm>
             </div>
           ) : null}
@@ -112,22 +112,22 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
           <h2 className="mb-4 font-display text-2xl font-extrabold leading-tight text-ink">Ứng tuyển</h2>
           <ActionForm action={applyJob}>
             <input type="hidden" name="job_id" value={j.id} />
-            <Field label="Lời nhắn cho quán (không bắt buộc)" hint="Tối đa 500 ký tự. Ví dụ: bạn rảnh những buổi nào. Đừng ghi số điện thoại.">
+            <Field label="Lời nhắn cho quán (không bắt buộc)" hint="Ví dụ: bạn rảnh những buổi nào. Đừng ghi số điện thoại. Tối đa 500 ký tự.">
               <textarea name="note" rows={3} maxLength={500} className={inputCls} />
             </Field>
             <p className="text-base text-ink-soft">
-              Chỉ người từ 18 tuổi, hồ sơ đã được duyệt mới ứng tuyển được. Nếu chưa đủ điều kiện, hệ thống sẽ báo lý do khi bạn bấm gửi.
+              Bạn phải từ 18 tuổi và hồ sơ đã được duyệt thì mới ứng tuyển được. Còn thiếu gì, bấm gửi là bạn thấy lý do.
             </p>
             <SubmitButton>Gửi đơn ứng tuyển</SubmitButton>
           </ActionForm>
         </Card>
       ) : (
-        <Alert tone="gray">Tin này đã đóng hoặc hết hạn nên không nộp đơn được.</Alert>
+        <Alert tone="gray">Tin này đã đóng hoặc hết hạn nên không nộp đơn được nữa.</Alert>
       )}
 
       <Alert tone="gray">
-        Lương và điều kiện làm việc do bạn và quán tự thỏa thuận. Quán <b>không được</b> thu phí, đặt cọc hay giữ giấy tờ của bạn.
-        Nếu bị đòi, hãy báo cho nhóm vận hành.
+        Lương và điều kiện làm việc do bạn và quán tự thỏa thuận. Quán <b>không được</b> thu phí, bắt đặt cọc hay giữ giấy tờ của bạn.
+        Bị đòi thì bạn báo cho nhóm vận hành.
       </Alert>
     </div>
   );

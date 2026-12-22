@@ -22,7 +22,7 @@ export default async function MyApplicationsPage() {
 
   return (
     <div className="space-y-4">
-      <PageTitle sub="Các tin bạn đã ứng tuyển và phản hồi của quán.">Đơn ứng tuyển của tôi</PageTitle>
+      <PageTitle sub="Tin bạn đã nộp đơn và quán trả lời ra sao.">Đơn ứng tuyển của tôi</PageTitle>
       {error ? (
         <Alert tone="red">{friendlyError(error)}</Alert>
       ) : apps.length === 0 ? (

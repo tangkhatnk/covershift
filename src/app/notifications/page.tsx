@@ -43,7 +43,7 @@ export default async function NotificationsPage() {
 
   return (
     <div className="space-y-4">
-      <PageTitle sub={unread > 0 ? `${unread} thông báo chưa đọc.` : items.length ? 'Bạn đã đọc hết thông báo.' : undefined}>Thông báo</PageTitle>
+      <PageTitle sub={unread > 0 ? `${unread} thông báo chưa đọc.` : items.length ? 'Bạn đọc hết rồi.' : undefined}>Thông báo</PageTitle>
 
       {unread > 0 ? (
         <div className="sm:max-w-xs">

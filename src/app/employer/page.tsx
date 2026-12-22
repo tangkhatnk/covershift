@@ -124,11 +124,11 @@ export default async function EmployerHomePage({ searchParams }: { searchParams:
       ) : null}
       {facility?.status === 'removed' ? (
         <Alert tone="red">
-          Cơ sở của anh/chị đã bị gỡ khỏi SafeShift nên không đăng ca được. Nếu cần hỏi lại, anh/chị liên hệ nhóm vận hành.
+          Cơ sở của anh/chị đã bị gỡ khỏi SafeShift nên không đăng ca được. Có gì cần hỏi, anh/chị liên hệ nhóm vận hành nhé.
         </Alert>
       ) : facility && !facility.verified ? (
         <Alert tone="amber">
-          Cơ sở đang chờ nhóm vận hành đến xác minh. Sau khi xác minh anh/chị mới đăng ca được.
+          Nhóm vận hành chưa đến xác minh quán. Xác minh xong là anh/chị đăng ca được.
         </Alert>
       ) : null}
 
@@ -145,7 +145,7 @@ export default async function EmployerHomePage({ searchParams }: { searchParams:
 
       {awaitingFirst ? (
         <div className="space-y-4">
-          <Alert tone="amber">Ca đã xong. Anh/chị bấm vào từng ca để xác nhận ai đã làm.</Alert>
+          <Alert tone="amber">Ca làm xong rồi thì anh/chị bấm vào để xác nhận ai đã làm.</Alert>
           <Group title="Cần anh/chị xác nhận" shifts={awaiting} />
         </div>
       ) : null}
@@ -167,7 +167,7 @@ export default async function EmployerHomePage({ searchParams }: { searchParams:
           </nav>
           <p className="text-base text-ink">
             {seats > 0 ? <>Đã có người chính cho <b>{filledSeats}/{seats}</b> suất ({Math.round((filledSeats / seats) * 100)}%). </> : null}
-            {doneHours > 0 ? <>Các ca đã xác nhận: <b>{doneHours}</b> giờ.</> : null}
+            {doneHours > 0 ? <>Các ca đã xác nhận cộng lại được <b>{doneHours}</b> giờ.</> : null}
           </p>
         </section>
       ) : null}

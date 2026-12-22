@@ -9,7 +9,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: APP_NAME,
     short_name: APP_NAME,
-    description: 'Kết nối ca làm ngắn hạn giữa quán ở Vũng Tàu và học sinh, sinh viên.',
+    description: 'Quán ở Vũng Tàu đăng ca, học sinh và sinh viên rảnh giờ nào nhận ca giờ đó.',
     start_url: '/',
     display: 'standalone',
     lang: 'vi',

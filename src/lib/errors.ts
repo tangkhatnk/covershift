@@ -8,7 +8,7 @@ type DbError = { code?: string; message: string };
 export function friendlyError(error: DbError): string {
   const business = error.code === 'P0001' || (error.code === '42501' && !/^permission denied/i.test(error.message));
   if (business) return error.message;
-  if (error.code === '22P02') return 'Dữ liệu chưa hợp lệ. Vui lòng kiểm tra lại các ô đã nhập.';
+  if (error.code === '22P02') return 'Có ô nhập chưa đúng. Vui lòng xem lại các ô vừa điền.';
   console.error('[rpc]', error.code, error.message);
-  return 'Có lỗi xảy ra. Vui lòng thử lại sau ít phút.';
+  return 'Hệ thống đang trục trặc. Vui lòng thử lại sau ít phút.';
 }

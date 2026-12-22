@@ -71,12 +71,12 @@ export default async function FeedPage({ searchParams }: {
         ) : (
           <Alert tone="amber">
             <p>
-              <b>Hồ sơ của bạn đang chờ duyệt.</b> Bạn xem ca được, nhưng chưa nhận ca được cho tới khi nhóm vận hành duyệt.
+              <b>Hồ sơ của bạn đang chờ duyệt.</b> Trong lúc chờ, bạn cứ xem ca trước. Nhóm vận hành duyệt xong là bạn nhận ca được.
             </p>
             {consentStatus === 'pending' ? (
               <p className="mt-2">
-                Bạn dưới 18 tuổi nên cần phụ huynh đồng ý. Hãy gửi link cho phụ huynh:{' '}
-                <Link href="/profile" className={linkCls}>Lấy link ở trang Hồ sơ</Link>
+                Bạn chưa đủ 18 tuổi nên cần phụ huynh đồng ý.{' '}
+                <Link href="/profile" className={linkCls}>Lấy link ở trang Hồ sơ</Link> rồi gửi cho phụ huynh nhé.
               </p>
             ) : null}
             {consentStatus === 'rejected' ? (
@@ -89,7 +89,7 @@ export default async function FeedPage({ searchParams }: {
       ) : null}
 
       {minor ? (
-        <Alert tone="blue">Bạn dưới 18 tuổi nên chỉ thấy ca quán cho phép người dưới 18, trong khung 06:00–22:00, dài tối đa 8 giờ.</Alert>
+        <Alert tone="blue">Bạn chưa đủ 18 tuổi nên ở đây chỉ hiện ca có nhận người dưới 18, nằm trong khung 06:00–22:00 và dài tối đa 8 giờ.</Alert>
       ) : null}
 
       <div className="rounded-ui border border-rule bg-white">
@@ -134,7 +134,7 @@ export default async function FeedPage({ searchParams }: {
       ) : shifts.length === 0 ? (
         <div className="space-y-4">
           <Empty>
-            {filtering ? 'Không có ca nào khớp bộ lọc. Bỏ lọc để xem tất cả ca đang tìm người.' : 'Hiện chưa có ca nào đang tìm người. Bạn quay lại sau nhé.'}
+            {filtering ? 'Lọc như vậy thì chưa có ca nào. Bạn bỏ lọc để xem hết các ca đang tìm người nhé.' : 'Hiện chưa có ca nào đang tìm người. Bạn quay lại sau nhé.'}
           </Empty>
           {filtering ? <Link href="/shifts" className={`${btn('primary', false)} w-full sm:w-auto`}>Bỏ lọc</Link> : null}
         </div>

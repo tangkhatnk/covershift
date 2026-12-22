@@ -34,7 +34,7 @@ function ReviewForm({ w }: { w: AdminWorker }) {
       <div className="grid grid-cols-2 gap-4">
         <SubmitButton name="decision" value="approve">Duyệt</SubmitButton>
         <SubmitButton name="decision" value="reject" variant="danger"
-          confirm={`Từ chối ${w.full_name}? Các ca sắp tới của người này sẽ bị hủy. Đã ghi lý do vào ô Ghi chú chưa? (người làm sẽ thấy lý do trong hồ sơ)`}>
+          confirm={`Từ chối ${w.full_name}? Các ca sắp tới của người này sẽ bị hủy. Nhớ ghi lý do vào ô Ghi chú, người làm sẽ đọc được trong hồ sơ.`}>
           Từ chối
         </SubmitButton>
       </div>

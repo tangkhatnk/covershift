@@ -72,7 +72,7 @@ export default async function EmployerShiftPage({
     <div className="space-y-6">
       <PageTitle sub={`${shift.facility_name} · ${AREA_LABEL[shift.area]}`}>Chi tiết ca</PageTitle>
 
-      {sp.moi ? <Alert tone="green"><b>Đã đăng ca.</b> Khi có người nhận, tên và số điện thoại sẽ hiện ở trang này.</Alert> : null}
+      {sp.moi ? <Alert tone="green"><b>Đã đăng ca.</b> Có người nhận là anh/chị thấy tên và số điện thoại ở trang này.</Alert> : null}
 
       {/* Ca đã xong chờ xác nhận: việc cần làm đứng trước chi tiết ca để nút lọt trên thanh điều hướng dưới. */}
       {shift.confirm_token ? (
@@ -83,12 +83,12 @@ export default async function EmployerShiftPage({
           </h2>
           {confirmExpired ? (
             <Alert tone="red">
-              Đã quá hạn 72 giờ sau ca nên không xác nhận ở đây được nữa. Anh/chị vui lòng liên hệ nhóm vận hành.
+              Ca đã xong quá 72 giờ nên không xác nhận ở đây được nữa. Anh/chị liên hệ nhóm vận hành giúp nhé.
             </Alert>
           ) : (
             <>
               <p className="text-base text-ink">
-                Ca đã xong. Anh/chị cho biết ai đã làm, có đúng giờ không. Chỉ mất 1 phút.
+                Ca đã xong. Anh/chị cho biết ai đã làm và có đến đúng giờ không, chừng 1 phút là xong.
               </p>
               <Link href={`/confirm/${shift.confirm_token}`} className={`${btn('primary')} !min-h-[3.75rem] !text-xl sm:w-auto`}>
                 Xác nhận ngay
@@ -179,7 +179,7 @@ export default async function EmployerShiftPage({
         {workers.length === 0 ? (
           shift.status === 'cancelled' ? (
             <Alert tone="gray">
-              Ca đã hủy. Nếu đã có người nhận mà anh/chị chưa kịp báo cho họ, vui lòng liên hệ nhóm vận hành.
+              Ca đã hủy. Nếu đã có người nhận mà anh/chị chưa kịp báo họ thì liên hệ nhóm vận hành nhé.
             </Alert>
           ) : contactError?.code === '42501' && claimed ? (
             // 42501 = database cố ý không trả số (quá 7 ngày sau ca). Lỗi khác (mạng…) thì báo thử lại.
@@ -219,7 +219,7 @@ export default async function EmployerShiftPage({
                   <ul className="divide-y divide-rule">
                     {backups.map((w) => <WorkerRow key={w.claim_id} w={w} />)}
                   </ul>
-                  <p className="mt-4 text-base text-ink-soft">Nếu người chính hủy, người dự phòng tự động được lên thay.</p>
+                  <p className="mt-4 text-base text-ink-soft">Người chính hủy thì người dự phòng tự động lên thay.</p>
                 </>
               ) : (
                 <p className="text-base text-ink-soft">Chưa có người dự phòng.</p>
@@ -241,18 +241,18 @@ export default async function EmployerShiftPage({
           <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Hủy ca</h2>
           {lateCancel ? (
             <Alert tone="red">
-              Ca còn dưới 2 tiếng nữa là bắt đầu và đã có người nhận. Nếu hủy bây giờ sẽ bị ghi là <b>“hủy sát giờ”</b> và
-              nhóm vận hành sẽ được báo.
+              Còn chưa đầy 2 tiếng là vào ca và đã có người nhận. Hủy lúc này sẽ bị ghi là <b>“hủy sát giờ”</b>,
+              nhóm vận hành cũng được báo.
             </Alert>
           ) : claimed ? (
-            <p className="text-base text-ink">Ca đã có người nhận. Nếu hủy, anh/chị nên gọi báo cho họ.</p>
+            <p className="text-base text-ink">Ca đã có người nhận. Nếu hủy, anh/chị gọi báo họ một tiếng nhé.</p>
           ) : null}
           <ActionForm action={cancelShift}>
             <input type="hidden" name="shift_id" value={shift.id} />
             <SubmitButton variant="danger"
               confirm={lateCancel
                 ? 'Ca sắp bắt đầu và đã có người nhận. Hủy bây giờ sẽ bị ghi "hủy sát giờ". Anh/chị vẫn muốn hủy?'
-                : 'Anh/chị chắc chắn muốn hủy ca này?'}>
+                : 'Anh/chị muốn hủy ca này?'}>
               Hủy ca này
             </SubmitButton>
           </ActionForm>

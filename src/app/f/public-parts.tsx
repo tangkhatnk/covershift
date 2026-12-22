@@ -27,8 +27,8 @@ export function PublicBody({ children }: { children: ReactNode }) {
 export function PublicNotFound() {
   return (
     <PublicBody>
-      <PageTitle sub="Trang này không có hoặc link đã cũ.">Không tìm thấy trang</PageTitle>
-      <p className="text-base text-ink">Bạn kiểm tra lại link rồi mở lại.</p>
+      <PageTitle sub="Có thể link đã cũ hoặc bị gõ sai.">Không tìm thấy trang</PageTitle>
+      <p className="text-base text-ink">Bạn xem lại link rồi mở lần nữa nhé.</p>
       <div className="sm:max-w-xs">
         <Link href="/" className={btn('primary')}>Về trang chủ</Link>
       </div>

@@ -32,7 +32,7 @@ export default async function EmployerJobsPage() {
 
   return (
     <div className="space-y-6">
-      <PageTitle sub="Tin tuyển người làm đều đặn hằng tuần, khác với ca làm ngắn hạn.">Tin tuyển dụng</PageTitle>
+      <PageTitle sub="Để tuyển người làm đều mỗi tuần. Chỉ cần một buổi thì đăng ca.">Tin tuyển dụng</PageTitle>
       <Link href="/employer/jobs/new" className={`${btn('primary')} sm:w-auto`}>
         <CirclePlus className="h-5 w-5" aria-hidden="true" />
         Đăng tin tuyển dụng

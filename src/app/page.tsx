@@ -59,7 +59,7 @@ function Week() {
   const total = WEEK.flatMap((d) => d.blocks).filter((b) => b.kind === 'shift').reduce((a, b) => a + b.to - b.from, 0);
   return (
     <figure className="overflow-hidden rounded-ui border border-rule bg-white text-ink">
-      <p className="border-b border-rule bg-brand-tint px-4 py-2 text-base font-bold">Một tuần của người làm 17 tuổi</p>
+      <p className="border-b border-rule bg-brand-tint px-4 py-2 text-base font-bold">Một tuần của một bạn 17 tuổi</p>
       <div className="p-4">
       <div className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-2" aria-hidden="true">
         <span />
@@ -97,9 +97,8 @@ function Week() {
         <p className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <span className="inline-flex items-center gap-2"><span aria-hidden="true" className="h-4 w-6 rounded-ui bg-rule" />Giờ học</span>
           <span className="inline-flex items-center gap-2"><span aria-hidden="true" className="h-4 w-6 rounded-ui bg-brand" />Ca làm</span>
-          <span className="font-semibold"><span className="tabular font-num text-lg">{total}</span> giờ ca trong tuần, giới hạn 40 giờ</span>
+          <span className="font-semibold"><span className="tabular font-num text-lg">{total}</span> giờ làm trong tuần, tối đa là 40</span>
         </p>
-        <p>Người dưới 18 tuổi chỉ nhận được ca trong khung 06:00–22:00, dài tối đa 8 giờ.</p>
         <p className="text-ink-soft">Tuần minh họa, dữ liệu mẫu.</p>
       </figcaption>
       </div>
@@ -118,10 +117,10 @@ const WORDS = [
 ];
 
 const RULES: { num: string; title: string; text: string; tone: string }[] = [
-  { num: '0đ', title: 'Người làm không trả gì', text: 'Không thu phí, không đặt cọc, không giữ giấy tờ.', tone: 'bg-accent' },
-  { num: '22:00', title: 'Giờ muộn nhất cho người dưới 18', text: 'Chỉ thấy ca trong khung 06:00–22:00, và cần phụ huynh đồng ý.', tone: 'bg-white' },
-  { num: '8 giờ', title: 'Ca dài nhất cho người dưới 18', text: 'Ca dài hơn thì hệ thống không cho nhận.', tone: 'bg-white' },
-  { num: '40 giờ', title: 'Mức trần mỗi tuần', text: 'Áp dụng cho mọi người làm. Hai ca trùng giờ cũng bị chặn.', tone: 'bg-brand-tint' },
+  { num: '0đ', title: 'Người làm không mất đồng nào', text: 'Quán cũng không được bắt đặt cọc hay giữ giấy tờ.', tone: 'bg-accent' },
+  { num: '22:00', title: 'Dưới 18 tuổi, trễ nhất làm tới giờ này', text: 'Bạn chỉ thấy ca trong khung 06:00–22:00, và phải có phụ huynh đồng ý.', tone: 'bg-white' },
+  { num: '8 giờ', title: 'Ca dài nhất khi chưa đủ 18 tuổi', text: 'Ca dài hơn thì hệ thống không cho nhận.', tone: 'bg-white' },
+  { num: '40 giờ', title: 'Làm nhiều nhất trong một tuần', text: 'Đủ 18 tuổi rồi cũng vậy. Hai ca trùng giờ thì chỉ nhận được một.', tone: 'bg-brand-tint' },
 ];
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ 'da-xoa'?: string }> }) {
@@ -140,7 +139,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       {/* Dải đầu cùng nền với thanh trên và rail của app (như PublicBand ở /f, /s). */}
       <section className="surface-dark flex min-h-[calc(100svh-3.5rem)] flex-col bg-brand-deep text-white">
         <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between gap-8 px-4 pb-8 pt-4 lg:px-8 lg:pb-12">
-          {sp['da-xoa'] ? <Alert tone="green">Tài khoản và toàn bộ dữ liệu của bạn đã được xóa.</Alert> : null}
+          {sp['da-xoa'] ? <Alert tone="green">Đã xóa tài khoản và toàn bộ dữ liệu của bạn.</Alert> : null}
           <div className="relative flex flex-1 flex-col pb-4 pt-10">
             <div aria-hidden="true" className="tabular absolute inset-0 font-num text-base font-semibold text-brand-tint">
               {[6, 8, 10, 12, 14, 16, 18, 20, 22].map((h) => (
@@ -158,7 +157,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           </div>
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-end lg:gap-12">
             <div className="space-y-4">
-              <p className="max-w-[40rem] text-lg lg:text-xl">{APP_NAME} kết nối quán đã xác minh tận nơi ở Vũng Tàu với học sinh từ 15 tuổi và sinh viên cần ca làm ngắn.</p>
+              <p className="max-w-[40rem] text-lg lg:text-xl">Trên {APP_NAME}, quán ở Vũng Tàu thiếu người thì đăng ca, học sinh từ 15 tuổi và sinh viên rảnh giờ nào nhận ca giờ đó. Quán phải được xác minh tận nơi rồi mới đăng được.</p>
               <p className="flex items-center gap-2 text-lg font-bold">
                 <ShieldCheck className="h-6 w-6 shrink-0 text-accent" aria-hidden="true" />
                 {NO_FEE}
@@ -175,7 +174,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         <div className="mx-auto max-w-6xl space-y-8 px-4 lg:px-8">
           <div className="space-y-4">
             <h2 className={h2}>Tìm ca gần nhà</h2>
-            <p className="max-w-[40rem] text-lg text-ink-soft">Giờ làm, lương, quán và số chỗ còn lại nằm trên cùng một thẻ. Hai ca dưới đây là dữ liệu mẫu.</p>
+            <p className="max-w-[40rem] text-lg text-ink-soft">Nhìn thẻ là biết làm mấy giờ, lương bao nhiêu, ở quán nào và còn mấy chỗ. Hai ca dưới đây là ca mẫu.</p>
           </div>
           <div className="grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-6">
             <ul className="space-y-4">
@@ -192,8 +191,8 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       <section className="border-t border-rule bg-white py-16 lg:py-24">
         <div className="mx-auto max-w-6xl space-y-8 px-4 lg:px-8">
           <div className="space-y-4">
-            <h2 className={h2}>Luật an toàn chặn sẵn trong hệ thống</h2>
-            <p className="max-w-[40rem] text-lg text-ink-soft">Nhóm vận hành đến tận quán kiểm tra trước khi quán được đăng ca. Quán bar, pub, club, karaoke, mát xa không được nhận.</p>
+            <h2 className={h2}>Luật an toàn khi nhận ca</h2>
+            <p className="max-w-[40rem] text-lg text-ink-soft">Quán nào muốn đăng ca cũng phải để nhóm vận hành đến tận nơi xem trước. Bar, pub, club, karaoke, mát xa thì chúng tôi không nhận.</p>
           </div>
           <dl className="grid gap-px overflow-hidden rounded-ui border border-rule bg-rule md:grid-cols-2">
             {RULES.map((r) => (
@@ -206,8 +205,8 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           </dl>
           <div className="grid gap-8 pt-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12">
             <div className="space-y-4">
-              <h3 className="font-display text-3xl font-bold leading-tight text-ink lg:text-5xl lg:leading-tight">Ca làm nằm vào giờ trống</h3>
-              <p className="text-lg text-ink">Sáng đi học, chiều hoặc cuối tuần đi làm. Bốn ca trong tuần mẫu này đều nằm trong giới hạn của người dưới 18 tuổi.</p>
+              <h3 className="font-display text-3xl font-bold leading-tight text-ink lg:text-5xl lg:leading-tight">Học xong rồi mới đi làm</h3>
+              <p className="text-lg text-ink">Sáng đi học, chiều tối hoặc cuối tuần đi làm. Bốn ca trong tuần này đều đúng giới hạn cho người dưới 18 tuổi.</p>
             </div>
             <Week />
           </div>
@@ -217,20 +216,20 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       <section aria-label="Bắt đầu" className="grid lg:grid-cols-2">
         <div className="surface-dark flex flex-col gap-6 bg-brand px-4 py-12 text-white lg:items-end lg:px-8 lg:py-24">
           <div className="flex w-full flex-1 flex-col gap-6 lg:max-w-[34rem]">
-            <h2 className="poster-h font-display font-bold">Bạn cần ca làm</h2>
-            <p className="flex-1 text-lg">Phục vụ, pha chế, thu ngân, dọn phòng, lễ tân, phụ bếp nhẹ, hỗ trợ sự kiện. Mỗi ca xong được ghi vào hồ sơ, chỉ chia sẻ khi bạn bật.</p>
+            <h2 className="poster-h font-display font-bold">Bạn muốn đi làm</h2>
+            <p className="flex-1 text-lg">Có phục vụ, pha chế, thu ngân, dọn phòng, lễ tân, phụ bếp nhẹ và hỗ trợ sự kiện. Quán xác nhận ca nào thì ca đó vào hồ sơ của bạn. Hồ sơ để riêng, bạn bật chia sẻ thì người khác mới xem được.</p>
             <Link href="/login" className={`${btn('primary')} !bg-white !text-brand sm:max-w-sm`}>Thử vai người làm</Link>
           </div>
         </div>
         <div className="flex flex-col gap-6 bg-accent px-4 py-12 text-ink lg:px-8 lg:py-24">
           <div className="flex w-full flex-1 flex-col gap-6 lg:max-w-[34rem]">
             <h2 className="poster-h font-display font-bold">Quán cần người</h2>
-            <p className="flex-1 text-lg">Đăng ca bằng một biểu mẫu ngắn, người làm đã được nhóm vận hành duyệt. Link xác nhận sau ca dùng được trong 72 giờ.</p>
+            <p className="flex-1 text-lg">Anh/chị điền mấy ô là đăng được ca. Ai nhận ca cũng đã được nhóm vận hành duyệt trước. Xong ca, anh/chị có 72 giờ để bấm link xác nhận.</p>
             <Link href="/login" className={`${btn('primary')} !bg-ink sm:max-w-sm`}>Thử vai chủ quán</Link>
           </div>
         </div>
       </section>
-      <p className="bg-chalk px-4 py-6 text-center text-lg font-semibold text-ink">Đây là bản mô phỏng, chỉ có dữ liệu mẫu.</p>
+      <p className="bg-chalk px-4 py-6 text-center text-lg font-semibold text-ink">SafeShift đang là bản mô phỏng, các ca trên này đều là dữ liệu mẫu.</p>
     </div>
   );
 }

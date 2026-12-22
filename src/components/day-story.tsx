@@ -10,12 +10,12 @@ import type { ShiftState } from '@/lib/format';
 // 14:30 là hủy trước ca hơn 2 tiếng: đúng luật thì người dự phòng tự lên người chính (`_cancel_claim_internal`).
 type Step = { h: number; title: string; text: string; state: ShiftState; primary: number; backup: number; bg: string };
 const STEPS: Step[] = [
-  { h: 9, title: 'Quán thiếu người tối nay', text: 'Quán đã xác minh đăng ca gấp: giờ làm, mức lương, số người. Kèm cam kết không thu phí, không đặt cọc, không giữ giấy tờ.', state: 'open', primary: 0, backup: 0, bg: 'bg-chalk text-ink' },
-  { h: 11.75, title: 'Tan học, có người nhận', text: 'Người nhận đầu tiên là người chính của ca.', state: 'filled', primary: 1, backup: 0, bg: 'bg-accent text-ink' },
-  { h: 12.25, title: 'Thêm một người dự phòng', text: 'Hết chỗ chính, người nhận kế tiếp đứng dự phòng.', state: 'filled', primary: 1, backup: 1, bg: 'bg-accent text-ink' },
-  { h: 14.5, title: 'Người chính hủy. Ca vẫn có người.', text: 'Người dự phòng tự lên thay. Quán không phải đăng lại ca.', state: 'filled', primary: 1, backup: 0, bg: 'surface-dark bg-danger text-white' },
-  { h: 17, title: 'Vào ca', text: 'Quán có đủ người đúng giờ mở ca tối.', state: 'in_progress', primary: 1, backup: 0, bg: 'surface-dark bg-brand text-white' },
-  { h: 21, title: 'Xong ca, có thêm kinh nghiệm', text: 'Chủ quán xác nhận bằng một link, không cần đăng nhập. Ca vào hồ sơ của người làm để đi xin việc sau này.', state: 'confirmed', primary: 1, backup: 0, bg: 'surface-dark bg-brand-deep text-white' },
+  { h: 9, title: 'Quán thiếu người tối nay', text: 'Quán đăng ca gấp, ghi rõ giờ làm, lương và cần mấy người. Muốn đăng, quán phải cam kết không thu phí, không đặt cọc, không giữ giấy tờ.', state: 'open', primary: 0, backup: 0, bg: 'bg-chalk text-ink' },
+  { h: 11.75, title: 'Tan học, có người nhận', text: 'Ai nhận trước thì làm người chính của ca.', state: 'filled', primary: 1, backup: 0, bg: 'bg-accent text-ink' },
+  { h: 12.25, title: 'Thêm một người dự phòng', text: 'Chỗ chính đã có người, bạn nhận sau đứng dự phòng.', state: 'filled', primary: 1, backup: 1, bg: 'bg-accent text-ink' },
+  { h: 14.5, title: 'Người chính hủy, ca vẫn có người', text: 'Người dự phòng được đưa lên thay ngay, quán khỏi phải đăng lại ca.', state: 'filled', primary: 1, backup: 0, bg: 'surface-dark bg-danger text-white' },
+  { h: 17, title: 'Vào ca', text: 'Đúng 5 giờ chiều, quán đủ người cho ca tối.', state: 'in_progress', primary: 1, backup: 0, bg: 'surface-dark bg-brand text-white' },
+  { h: 21, title: 'Xong ca, hồ sơ dày thêm một chút', text: 'Chủ quán bấm link xác nhận, không cần đăng nhập. Ca này nằm trong hồ sơ của người làm, sau này đi xin việc thì đem ra dùng.', state: 'confirmed', primary: 1, backup: 0, bg: 'surface-dark bg-brand-deep text-white' },
 ];
 const T0 = 6;
 const T1 = 22;

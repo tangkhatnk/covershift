@@ -46,7 +46,7 @@ function Group({ title, hint, items, extra }: {
 function ReviewForm({ s }: { s: MyShift }) {
   return (
     <Card>
-      <p className="mb-4 text-base font-semibold text-ink">Quán {s.facility_name} thế nào?</p>
+      <p className="mb-4 text-base font-semibold text-ink">Làm ở {s.facility_name} thấy thế nào?</p>
       <ActionForm action={createFacilityReview}>
         <input type="hidden" name="shift_id" value={s.id} />
         <fieldset>
@@ -63,9 +63,9 @@ function ReviewForm({ s }: { s: MyShift }) {
         <label className="block">
           <span className="mb-2 block text-base font-semibold text-ink">Nhận xét (không bắt buộc)</span>
           <textarea name="comment" rows={3} maxLength={500} className={inputCls} />
-          <span className="mt-2 block text-sm text-ink-soft">Quán không đọc được nhận xét của bạn. Đánh giá không sửa lại được sau khi gửi.</span>
+          <span className="mt-2 block text-sm text-ink-soft">Quán không đọc được nhận xét này. Gửi rồi thì không sửa lại được.</span>
         </label>
-        <SubmitButton confirm="Đánh giá không sửa lại được sau khi gửi. Gửi đánh giá?">Gửi đánh giá</SubmitButton>
+        <SubmitButton confirm="Gửi rồi thì không sửa lại được. Bạn gửi luôn nhé?">Gửi đánh giá</SubmitButton>
       </ActionForm>
     </Card>
   );
@@ -103,7 +103,7 @@ export default async function MyShiftsPage() {
 
   return (
     <div className="space-y-6">
-      <PageTitle sub="Các ca bạn đã nhận.">Ca của tôi</PageTitle>
+      <PageTitle sub="Ca sắp làm và ca đã làm.">Ca của tôi</PageTitle>
       {error ? <Alert tone="red">{friendlyError(error)}</Alert> : null}
 
       {!error && all.length > 0 ? (
@@ -130,7 +130,7 @@ export default async function MyShiftsPage() {
       {needAnswer.length ? (
         <Group
           title="Cần bạn trả lời"
-          hint="Bấm vào ca để cho biết bạn đã nhận đủ tiền công chưa."
+          hint="Bấm vào ca rồi cho biết quán đã trả đủ tiền công chưa."
           items={needAnswer}
           extra={() => <Badge tone="amber">Chưa trả lời tiền công</Badge>}
         />
@@ -140,7 +140,7 @@ export default async function MyShiftsPage() {
         <section className="space-y-4">
           <div>
             <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Đánh giá quán ({toReview.length})</h2>
-            <p className="text-base text-ink-soft">Quán đã xác nhận bạn làm ca này. Mỗi ca đánh giá một lần.</p>
+            <p className="text-base text-ink-soft">Quán đã xác nhận bạn có đi làm. Mỗi ca bạn đánh giá được một lần.</p>
           </div>
           <ul className="stagger grid gap-4 lg:grid-cols-2">
             {toReview.map((s) => (

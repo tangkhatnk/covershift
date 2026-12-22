@@ -39,12 +39,12 @@ export type FacilityType = keyof typeof FACILITY_TYPE_LABEL;
 export const PROHIBITED_TEXT = 'bar, karaoke, massage, công trường, việc dưới nước, giao hàng bằng xe máy';
 
 export const AVAILABILITY_LABEL = {
-  ngay_thuong_sang: 'Ngày thường – sáng',
-  ngay_thuong_chieu: 'Ngày thường – chiều',
-  ngay_thuong_toi: 'Ngày thường – tối',
-  cuoi_tuan_sang: 'Cuối tuần – sáng',
-  cuoi_tuan_chieu: 'Cuối tuần – chiều',
-  cuoi_tuan_toi: 'Cuối tuần – tối',
+  ngay_thuong_sang: 'Sáng ngày thường',
+  ngay_thuong_chieu: 'Chiều ngày thường',
+  ngay_thuong_toi: 'Tối ngày thường',
+  cuoi_tuan_sang: 'Sáng cuối tuần',
+  cuoi_tuan_chieu: 'Chiều cuối tuần',
+  cuoi_tuan_toi: 'Tối cuối tuần',
 } as const;
 
 export const EMPLOYMENT_LABEL = { full_time: 'Toàn thời gian', part_time: 'Bán thời gian' } as const;
@@ -68,7 +68,7 @@ export const REPORT_KIND_LABEL = {
 export const APPROVAL_LABEL = { pending: 'Chờ duyệt', approved: 'Đã duyệt', rejected: 'Từ chối' } as const;
 export const CONSENT_LABEL = {
   pending: 'Phụ huynh chưa gửi',
-  submitted: 'Phụ huynh đã gửi – chờ duyệt',
+  submitted: 'Phụ huynh đã gửi, chờ duyệt',
   approved: 'Đã duyệt',
   rejected: 'Bị từ chối',
 } as const;

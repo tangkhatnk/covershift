@@ -46,16 +46,16 @@ const DEMO_EMAIL = new Map<string, string>([
 /** Form: who (worker | employer | admin). Email cố định ở phía server, không nhận từ form. */
 export async function demoLogin(_: ActionState, fd: FormData): Promise<ActionState> {
   const email = DEMO_EMAIL.get(str(fd, 'who'));
-  if (!email) return { error: 'Vai trò không hợp lệ. Bạn hãy chọn một trong ba nút trên trang.' };
+  if (!email) return { error: 'Chưa rõ bạn chọn vai nào. Bạn bấm một trong ba nút trên trang nhé.' };
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password: DEMO_PASSWORD });
   if (error) {
     console.error('demoLogin lỗi:', error.status ?? '', error.code ?? '', error.message);
-    if (error.status === 429) return { error: 'Có quá nhiều lượt đăng nhập. Bạn vui lòng đợi vài phút rồi thử lại.' };
+    if (error.status === 429) return { error: 'Đang có quá nhiều lượt đăng nhập. Bạn đợi vài phút rồi thử lại nhé.' };
     if (error.code === 'invalid_credentials') {
-      return { error: 'Tài khoản demo chưa sẵn sàng. Bạn vui lòng báo nhóm vận hành khôi phục dữ liệu mẫu.' };
+      return { error: 'Tài khoản demo chưa dùng được. Bạn báo nhóm vận hành khôi phục dữ liệu mẫu giúp nhé.' };
     }
-    return { error: 'Chưa đăng nhập được. Bạn vui lòng thử lại sau ít phút.' };
+    return { error: 'Chưa đăng nhập được. Bạn thử lại sau ít phút nhé.' };
   }
   redirect('/');
 }
@@ -115,7 +115,7 @@ export async function regenerateConsent(_: ActionState, _fd: FormData): Promise<
 
 /** Form: confirm (checkbox). Xóa tài khoản + toàn bộ dữ liệu, rồi đăng xuất. */
 export async function deleteAccount(_: ActionState, fd: FormData): Promise<ActionState> {
-  if (!bool(fd, 'confirm')) return { error: 'Hãy tick xác nhận trước khi xóa.' };
+  if (!bool(fd, 'confirm')) return { error: 'Bạn tick ô xác nhận trước rồi mới xóa được.' };
   const supabase = await createClient();
   const { error } = await supabase.rpc('delete_my_account');
   if (error) return { error: friendly(error) };
@@ -175,8 +175,8 @@ export async function claimShift(_: ActionState, fd: FormData): Promise<ActionSt
   revalidatePath('/my-shifts');
   return {
     ok: data === 'primary'
-      ? 'Bạn đã nhận ca, bạn là người chính. Số điện thoại của quán ở bên dưới.'
-      : 'Bạn đã nhận ca, bạn là người dự phòng. Nếu người chính hủy, bạn sẽ được lên thay. Hãy để ý điện thoại.',
+      ? 'Nhận ca xong rồi, bạn là người chính. Số điện thoại của quán ở bên dưới.'
+      : 'Nhận ca xong rồi, bạn là người dự phòng. Người chính mà hủy thì bạn lên thay, nên bạn để ý điện thoại nhé.',
   };
 }
 
@@ -191,7 +191,7 @@ export async function cancelClaim(_: ActionState, fd: FormData): Promise<ActionS
   revalidatePath('/my-shifts');
   return {
     ok: data === 'late_cancel'
-      ? 'Đã hủy. Vì hủy khi còn dưới 2 tiếng nên lần này được ghi vào lịch sử là "hủy sát giờ".'
+      ? 'Đã hủy. Lúc hủy còn dưới 2 tiếng là vào ca nên lần này bị ghi "hủy sát giờ" vào lịch sử.'
       : 'Đã hủy suất của bạn.',
   };
 }
@@ -209,7 +209,7 @@ export async function submitPayment(_: ActionState, fd: FormData): Promise<Actio
   const id = str(fd, 'shift_id');
   const answer = str(fd, 'answer');
   return call('submit_payment_feedback', { p_shift: id, p_answer: answer }, {
-    ok: answer === 'full' ? 'Cảm ơn bạn đã trả lời.' : 'Đã ghi nhận và báo cho nhóm vận hành. Chúng tôi sẽ liên hệ bạn.',
+    ok: answer === 'full' ? 'Cảm ơn bạn đã trả lời.' : 'Nhóm vận hành đã nhận được câu trả lời và sẽ liên hệ bạn.',
     revalidate: [`/shifts/${id}`, '/my-shifts'],
   });
 }
@@ -276,7 +276,7 @@ export async function setFacilityLocation(_: ActionState, fd: FormData): Promise
   const lat = num('lat');
   const lng = num('lng');
   if ((lat !== null && !Number.isFinite(lat)) || (lng !== null && !Number.isFinite(lng))) {
-    return { error: 'Tọa độ chưa đúng. Hãy chạm vào bản đồ để chọn lại vị trí.' };
+    return { error: 'Vị trí chưa đúng. Anh/chị chạm vào bản đồ để chọn lại nhé.' };
   }
   return call('set_facility_location', { p_facility: str(fd, 'facility_id'), p_lat: lat, p_lng: lng }, {
     ok: lat === null ? 'Đã xóa ghim vị trí.' : 'Đã lưu vị trí quán.',
@@ -373,7 +373,7 @@ export async function closeJobPost(_: ActionState, fd: FormData): Promise<Action
 export async function applyJob(_: ActionState, fd: FormData): Promise<ActionState> {
   const id = str(fd, 'job_id');
   return call('apply_job', { p_job: id, p_note: strOrNull(fd, 'note') }, {
-    ok: 'Đã gửi đơn ứng tuyển. Bạn sẽ nhận thông báo khi quán phản hồi.', revalidate: jobPaths(id),
+    ok: 'Đã gửi đơn ứng tuyển. Quán trả lời thì bạn sẽ có thông báo.', revalidate: jobPaths(id),
   });
 }
 

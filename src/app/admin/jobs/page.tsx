@@ -29,7 +29,7 @@ export default async function AdminJobsPage() {
               <Field label="Lý do đóng tin" hint="Ghi vào nhật ký. Ví dụ: tin có dấu hiệu thu phí.">
                 <input name="reason" required maxLength={300} className={inputCls} />
               </Field>
-              <SubmitButton variant="danger" confirm="Đóng tin này? Không hoàn tác được.">Đóng tin</SubmitButton>
+              <SubmitButton variant="danger" confirm="Đóng tin này? Đóng rồi không mở lại được.">Đóng tin</SubmitButton>
             </ActionForm>
           ) : null}
         </div>
@@ -38,7 +38,7 @@ export default async function AdminJobsPage() {
 
   return (
     <div className="space-y-6">
-      <PageTitle sub="Mọi tin tuyển dụng lâu dài của các cơ sở. Đóng tin khi có dấu hiệu vi phạm.">Tin tuyển dụng</PageTitle>
+      <PageTitle sub="Tin của tất cả cơ sở. Thấy dấu hiệu vi phạm thì đóng tin.">Tin tuyển dụng</PageTitle>
       {error ? (
         <Alert tone="red">{friendlyError(error)}</Alert>
       ) : jobs.length === 0 ? (

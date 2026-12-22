@@ -39,7 +39,7 @@ export default async function AuditPage() {
     <div className="space-y-6">
       <PageTitle sub={rows.length > 0 ? `${rows.length} thao tác gần nhất của nhóm vận hành (hiện tối đa 200).` : undefined}>Nhật ký thao tác</PageTitle>
       {rows.length === 0 ? (
-        <Empty>Chưa có thao tác nào được ghi</Empty>
+        <Empty>Chưa có thao tác nào được ghi.</Empty>
       ) : (
         <>
           {/* Một danh sách ở mọi bề rộng; từ 1024px mỗi dòng chia cột (cột chi tiết co giãn, các cột khác cố định). */}

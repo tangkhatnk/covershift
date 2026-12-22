@@ -23,14 +23,14 @@ function reminderText(s: DispatchShift) {
     `Giờ: ${fmtRange(s.starts_at, s.ends_at)}`,
     `Việc: ${JOB_LABEL[s.job_type]}`,
     `Bản đồ: ${maps}`,
-    'Vui lòng đến sớm 10 phút. Nếu bận hãy báo ngay cho nhóm vận hành.',
+    'Bạn nhớ đến sớm 10 phút. Nếu bận thì báo ngay cho nhóm vận hành nhé.',
   ].join('\n');
 }
 
 function ownerText(s: PendingConfirmation) {
   return (
-    `[SafeShift] Anh/chị vui lòng xác nhận ca ${JOB_LABEL[s.job_type]} ${fmtRange(s.starts_at, s.ends_at)} tại ${s.facility_name} ` +
-    `(bấm link, không cần đăng nhập, hạn ${fmtDateTime(s.confirm_expires_at)}):\n${SITE_URL}/confirm/${s.confirm_token}`
+    `[SafeShift] Anh/chị xác nhận giúp ca ${JOB_LABEL[s.job_type]} ${fmtRange(s.starts_at, s.ends_at)} tại ${s.facility_name} nhé. ` +
+    `Bấm link là được, không cần đăng nhập. Hạn chót: ${fmtDateTime(s.confirm_expires_at)}.\n${SITE_URL}/confirm/${s.confirm_token}`
   );
 }
 
@@ -193,7 +193,7 @@ export default async function DispatchPage({ searchParams }: { searchParams: Pro
       {/* Kết quả "Người chính báo bận" (action primaryBusy chuyển hướng về đây); Flash tự xóa ?bao-ban khỏi URL. */}
       {busyResult === 'da-thay' ? (
         <Flash param="bao-ban" tone="green">
-          Đã chuyển người dự phòng lên làm người chính và ghi sự cố. Hãy gọi báo cho người dự phòng và chủ quán.
+          Người dự phòng đã lên làm người chính, sự cố cũng đã ghi lại. Nhớ gọi báo cho người đó và chủ quán.
         </Flash>
       ) : busyResult === 'khong-du-phong' ? (
         <Flash param="bao-ban" tone="red">
@@ -211,7 +211,7 @@ export default async function DispatchPage({ searchParams }: { searchParams: Pro
           <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Ca trong 24 giờ tới ({upcoming.length})</h2>
           {short > 0 ? <Alert tone="red">Có {short} ca đang thiếu người chính.</Alert> : null}
           {upcoming.length === 0 ? (
-            <Empty>Không có ca nào trong 24 giờ tới</Empty>
+            <Empty>Không có ca nào trong 24 giờ tới.</Empty>
           ) : (
             upcoming.map((s) => <UpcomingCard key={s.id} s={s} now={now} />)
           )}
@@ -220,7 +220,7 @@ export default async function DispatchPage({ searchParams }: { searchParams: Pro
         <section className="space-y-4">
           <h2 className="font-display text-2xl font-extrabold leading-tight text-ink">Ca chờ chủ quán xác nhận ({pending.length})</h2>
           {pending.length === 0 ? (
-            <Empty>Không có ca nào đang chờ xác nhận</Empty>
+            <Empty>Không có ca nào đang chờ xác nhận.</Empty>
           ) : (
             pending.map((s) => <PendingCard key={s.id} s={s} />)
           )}

@@ -73,7 +73,7 @@ export default async function AccountPage() {
             <Badge tone={facility.verified ? 'green' : 'gray'}>{facility.verified ? 'Đã xác minh' : 'Chưa xác minh'}</Badge>
           </p>
           {!facility.verified && facility.status === 'pending' ? (
-            <p className="mt-2 text-base text-ink">Nhóm vận hành sẽ đến tận nơi xác minh. Xác minh xong anh/chị mới đăng ca được.</p>
+            <p className="mt-2 text-base text-ink">Nhóm vận hành sẽ đến tận nơi xác minh. Xong là anh/chị đăng ca được.</p>
           ) : null}
           {facility.status === 'removed' ? (
             <p className="mt-2 text-base text-danger">Cơ sở đã bị gỡ nên không đăng ca được. Vui lòng liên hệ nhóm vận hành.</p>

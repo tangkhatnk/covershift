@@ -416,7 +416,7 @@ export function ShiftExplorer({ shifts, now }: { shifts: Shift[]; now: number })
         {hasMap ? (
           <div className={`${tab === 'list' ? 'hidden lg:block' : ''} lg:sticky lg:top-8`}>
             <ShiftMap points={points} selectedId={sel} highlightId={hover}
-              caption="Bản đồ các ca. Ghim xanh là ca còn chỗ, ghim đỏ là ca gấp, ghim trắng là ca đã đủ người, ghim vàng là ca đang chọn."
+              caption="Bản đồ các ca. Ghim đậm màu là ca còn chỗ, ghim đỏ là ca gấp, ghim trắng là ca đã đủ người, ghim vàng là ca đang chọn."
               failText={tab === 'map' ? 'Chưa tải được bản đồ. Bấm Danh sách để xem các ca.' : 'Chưa tải được bản đồ. Danh sách ca vẫn ở bên trái.'}
               onSelect={(id) => setSel(id || null)}
               className="h-[max(14rem,min(28rem,calc(100dvh_-_var(--chrome-bottom)_-_11rem)))] lg:h-[min(36rem,calc(100dvh_-_8rem))]" />
@@ -520,15 +520,15 @@ export function LocationPicker({ lat, lng, latName = 'lat', lngName = 'lng' }: {
   useEffect(() => () => { dot.current?.remove(); dot.current = null; }, [ctx]);
 
   const useHere = () => {
-    if (!navigator.geolocation) { setNote('Thiết bị này không hỗ trợ lấy vị trí. Hãy bấm vào bản đồ để ghim.'); return; }
+    if (!navigator.geolocation) { setNote('Máy này không lấy được vị trí. Anh/chị bấm thẳng vào bản đồ để ghim nhé.'); return; }
     setLocating(true);
     navigator.geolocation.getCurrentPosition(
       (g) => { setLocating(false); put(g.coords.latitude, g.coords.longitude); },
       (err) => {
         setLocating(false);
         setNote(err.code === err.PERMISSION_DENIED
-          ? 'Trình duyệt chưa cho phép dùng vị trí. Hãy bấm vào bản đồ để ghim, hoặc nhập tọa độ.'
-          : 'Chưa lấy được vị trí. Hãy thử lại, hoặc bấm vào bản đồ để ghim.');
+          ? 'Trình duyệt chưa cho phép dùng vị trí. Anh/chị bấm thẳng vào bản đồ để ghim, hoặc nhập tọa độ.'
+          : 'Chưa lấy được vị trí. Anh/chị thử lại, hoặc bấm thẳng vào bản đồ để ghim.');
       },
       { timeout: 10000, maximumAge: 60000 },
     );

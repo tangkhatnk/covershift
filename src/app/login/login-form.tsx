@@ -3,9 +3,9 @@ import { demoLogin } from '@/app/actions';
 
 // Ba vai trò ngang hàng, mỗi vai một mảng màu: đúng màu dải tiêu đề của vai đó sau khi vào (`.title-band`).
 const ROLES: { who: string; title: string; label: string; hint: string; panel: string; button: string }[] = [
-  { who: 'worker', title: 'Người làm', label: 'Vào như người làm', hint: 'Tìm và nhận ca, xem hồ sơ ca làm.', panel: 'surface-dark bg-brand text-white', button: '[&_button]:!bg-white [&_button]:!text-brand' },
-  { who: 'employer', title: 'Chủ quán', label: 'Vào như chủ quán', hint: 'Đăng ca, xác nhận sau ca.', panel: 'bg-accent text-ink', button: '[&_button]:!bg-ink [&_button]:!text-white' },
-  { who: 'admin', title: 'Nhóm vận hành', label: 'Vào như nhóm vận hành', hint: 'Duyệt người làm, xác minh quán, điều phối.', panel: 'surface-dark bg-brand-deep text-white', button: '[&_button]:!bg-accent [&_button]:!text-ink' },
+  { who: 'worker', title: 'Người làm', label: 'Vào vai người làm', hint: 'Tìm ca, nhận ca và xem hồ sơ của mình.', panel: 'surface-dark bg-brand text-white', button: '[&_button]:!bg-white [&_button]:!text-brand' },
+  { who: 'employer', title: 'Chủ quán', label: 'Vào vai chủ quán', hint: 'Đăng ca, xong ca thì xác nhận ai đã làm.', panel: 'bg-accent text-ink', button: '[&_button]:!bg-ink [&_button]:!text-white' },
+  { who: 'admin', title: 'Nhóm vận hành', label: 'Vào vai nhóm vận hành', hint: 'Duyệt người làm, xác minh quán và điều phối ca.', panel: 'surface-dark bg-brand-deep text-white', button: '[&_button]:!bg-accent [&_button]:!text-ink' },
 ];
 
 export function LoginForm() {
