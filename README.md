@@ -61,6 +61,8 @@ supabase/migrations/0001_init.sql   toàn bộ schema, trigger, RPC, RLS, quyề
 supabase/migrations/0002_toa_do_co_so.sql  cột lat/lng của cơ sở (bản đồ) + RPC set_facility_location
 supabase/migrations/0003_viec_lam_dai_han.sql  tin tuyển dụng lâu dài + đơn ứng tuyển, RPC get_job_contacts (SĐT chỉ khi đơn được chọn)
 supabase/migrations/0004_thong_bao_quan_cong_khai.sql  thông báo trong app, trang quán công khai, đánh giá quán, chia sẻ ca, nới SĐT chủ quán (hotline)
+supabase/migrations/0005_tu_reset_demo.sql  hàm _reset_demo() + lịch pg_cron tự reset dữ liệu mẫu mỗi đêm
+supabase/migrations/0006_ca_mau_da_xac_nhan.sql  bản _reset_demo() đang dùng (dữ liệu mẫu khai ở đây), thêm ca đã xác nhận cho Minh Anh
 supabase/seed.sql                   dữ liệu demo (chạy lại được nhiều lần)
 supabase/tests/edge_cases.sql       361 test biên ở tầng database
 supabase/tests/check_before_migration.sql  kiểm project Supabase mới TRƯỚC khi dán migration (chỉ đọc)
@@ -83,7 +85,7 @@ Giao diện theo hướng "Thời khóa biểu": giấy trắng xanh lạnh, m�
 1. https://supabase.com → **New project** (region Singapore). Lưu mật khẩu database.
 2. **SQL Editor** → dán `supabase/tests/check_before_migration.sql` → **Run** → mọi dòng khớp cột `ky_vong` (chỉ đọc, không ghi gì).
 3. **SQL Editor** → dán toàn bộ `supabase/migrations/0001_init.sql` → **Run**.
-   Rồi dán toàn bộ `supabase/migrations/0002_toa_do_co_so.sql` → **Run**, rồi `supabase/migrations/0003_viec_lam_dai_han.sql` → **Run**, rồi `supabase/migrations/0004_thong_bao_quan_cong_khai.sql` → **Run**, rồi `supabase/migrations/0005_tu_reset_demo.sql` → **Run** (theo thứ tự, trước seed; `0005` bật `pg_cron` và đặt lịch tự reset dữ liệu mẫu mỗi đêm).
+   Rồi dán toàn bộ `supabase/migrations/0002_toa_do_co_so.sql` → **Run**, rồi `supabase/migrations/0003_viec_lam_dai_han.sql` → **Run**, rồi `supabase/migrations/0004_thong_bao_quan_cong_khai.sql` → **Run**, rồi `supabase/migrations/0005_tu_reset_demo.sql` → **Run**, rồi `supabase/migrations/0006_ca_mau_da_xac_nhan.sql` → **Run** (theo thứ tự, trước seed; `0005` bật `pg_cron` và đặt lịch tự reset dữ liệu mẫu mỗi đêm).
 4. Dán `supabase/tests/privileges_check.sql` → **Run** → không có dòng nào cột `ket_luan` bắt đầu bằng `SAI` hoặc `KIỂM` (các dòng đó được xếp lên đầu). Project mới có sẵn hàm `rls_auto_enable()` (event trigger `ensure_rls` của Supabase, tự bật RLS cho bảng mới) — bình thường, câu kiểm coi là đúng.
 5. Dán `supabase/seed.sql` → **Run**. Seed tạo 20 tài khoản demo có mật khẩu (mục 3) và dữ liệu mẫu; app là bản mô phỏng nên bước này bắt buộc. Chạy seed bằng **SQL Editor**, không dùng CLI: `_bypass()` chỉ bật khi phiên là `postgres`/`supabase_admin`.
 6. Nút **Connect** (hoặc **Project Settings → API Keys**): chép `Project URL` và key công khai — *publishable key* (`sb_publishable_…`) hoặc *anon key* kiểu cũ. **Không** dùng key `secret` / `service_role`.
