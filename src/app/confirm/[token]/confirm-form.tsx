@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Check, Star } from 'lucide-react';
 import { ActionForm, SubmitButton } from '@/components/client';
+import { PixelAvatar } from '@/components/pixel';
 import { inputCls } from '@/components/ui';
 import { submitConfirmation } from '@/app/actions';
 
@@ -81,7 +82,7 @@ export function ConfirmForm({ token, workers }: { token: string; workers: Worker
         return (
           <fieldset key={id} className="min-w-0 space-y-6 rounded-ui border border-rule bg-white p-4">
             <legend className="px-2 text-xl font-bold text-ink">
-              {workers.length > 1 ? `${i + 1}. ` : ''}{w.name}
+              <span className="flex items-center gap-2"><PixelAvatar name={w.name} />{workers.length > 1 ? `${i + 1}. ` : ''}{w.name}</span>
             </legend>
             <input type="hidden" name="claim_id" value={id} />
 

@@ -38,13 +38,16 @@ const BAND = 'title-band -mt-6 mb-6 pb-6 pt-4 lg:-mt-8 lg:mb-8 lg:pb-10 lg:pt-10
 /**
  * Tiêu đề trang: chữ Bricolage khổ lớn trên dải màu của vai đang dùng (người làm tím, chủ quán vàng, còn lại mực đậm).
  * Phải là phần tử ĐẦU TIÊN của trang. `back`: link quay lại nằm trong dải. `stat`: một con số thật của trang (vd. số ca).
+ * `avatar`: hình đại diện đứng trước tên. `art`: cảnh minh họa ở góc phải, chỉ từ `xl` nên không đẩy chữ và không đổi chiều cao dải.
  * Chiều cao ổn định theo số dòng chữ phụ; `SKELETON_TITLE` bên dưới khớp với nó.
  */
-export function PageTitle({ children, sub, back, stat }: {
+export function PageTitle({ children, sub, back, stat, avatar, art }: {
   children: ReactNode; sub?: ReactNode; back?: { href: string; label: string }; stat?: { n: number; label: string };
+  avatar?: ReactNode; art?: ReactNode;
 }) {
   return (
-    <div className={BAND}>
+    <div className={`${BAND} ${art ? 'relative xl:pr-72' : ''}`}>
+      {art ? <div className="absolute bottom-0 right-0 hidden w-64 xl:block">{art}</div> : null}
       {back ? (
         <Link href={back.href} className="inline-flex min-h-[3rem] items-center gap-2 rounded-ui font-semibold underline underline-offset-4">
           <ChevronLeft className="h-5 w-5" aria-hidden="true" />
@@ -52,7 +55,10 @@ export function PageTitle({ children, sub, back, stat }: {
         </Link>
       ) : null}
       <div className="flex items-end justify-between gap-4">
-        <h1 className="min-w-0 break-words font-display text-[2.5rem] font-extrabold leading-[1.15] lg:text-[4rem]">{children}</h1>
+        <div className="flex min-w-0 items-center gap-4 lg:gap-6">
+          {avatar}
+          <h1 className="min-w-0 break-words font-display text-[2.5rem] font-extrabold leading-[1.15] lg:text-[4rem]">{children}</h1>
+        </div>
         {stat ? (
           <p className="shrink-0 whitespace-nowrap text-base font-semibold lg:text-xl">
             <span className="tabular mr-2 font-num text-[2.5rem] font-extrabold leading-[1.15] lg:text-[4rem]">{stat.n}</span>

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { PrintButton } from '@/components/client';
+import { PixelAvatar } from '@/components/pixel';
 import { Portfolio } from '@/components/portfolio';
 import { Alert, PageTitle } from '@/components/ui';
 import { APP_NAME } from '@/lib/constants';
@@ -42,6 +43,7 @@ export default async function PublicProfilePage({ params }: { params: Promise<{ 
 
       <article className="overflow-hidden rounded-ui border border-rule bg-white print:border-ink print:bg-white">
         <header className="bg-brand-deep px-4 py-6 text-center text-white print:border-b-2 print:border-ink print:bg-white print:text-ink">
+          <PixelAvatar name={p.name} className="mb-4 h-28 w-28 border-2 border-white print:border-ink" />
           <h1 className="break-words font-display text-5xl font-extrabold leading-tight">{p.name}</h1>
           <p className="mt-2 text-base text-brand-tint print:text-ink">Hồ sơ ca làm · {APP_NAME}</p>
         </header>

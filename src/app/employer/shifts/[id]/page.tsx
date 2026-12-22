@@ -4,6 +4,7 @@ import { ArrowLeft, CirclePlus, Hourglass } from 'lucide-react';
 import { ActionForm, SubmitButton } from '@/components/client';
 import { Alert, Badge, Card, DayRuler, DemoPhoneNote, Empty, PageTitle, ShiftSlab, SlotStrip, StateBadge, Stars, Tel, btn } from '@/components/ui';
 import { cancelShift, hideComment, swapRoles } from '@/app/actions';
+import { PixelAvatar } from '@/components/pixel';
 import { requireRole } from '@/lib/auth';
 import { AREA_LABEL, JOB_LABEL } from '@/lib/constants';
 import { friendlyError } from '@/lib/errors';
@@ -19,7 +20,7 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 function WorkerRow({ w, children }: { w: Worker; children?: React.ReactNode }) {
   return (
     <li className="space-y-2 py-4 first:pt-0 last:pb-0">
-      <p className="text-lg font-bold text-ink">{w.name}</p>
+      <p className="flex items-center gap-2 text-lg font-bold text-ink"><PixelAvatar name={w.name} />{w.name}</p>
       <div>
         <p className="text-lg">Gọi: <Tel phone={w.phone} /></p>
         <DemoPhoneNote />
@@ -145,7 +146,7 @@ export default async function EmployerShiftPage({
           <ul className="divide-y divide-rule">
             {results.map((r) => (
               <li key={r.id} className="space-y-2 py-4 first:pt-0 last:pb-0">
-                <p className="text-lg font-bold text-ink">{r.name}</p>
+                <p className="flex items-center gap-2 text-lg font-bold text-ink"><PixelAvatar name={r.name} />{r.name}</p>
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge tone={r.attended ? 'green' : 'red'}>{r.attended ? 'Đã làm' : 'Không đến'}</Badge>
                   {r.attended && r.on_time != null ? (

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Check as Tick, Circle, CircleCheck } from 'lucide-react';
 import { regenerateConsent, setSharing, updateWorkerProfile } from '@/app/actions';
 import { ActionForm, CopyButton, SubmitButton } from '@/components/client';
+import { PixelAvatar } from '@/components/pixel';
 import { Portfolio } from '@/components/portfolio';
 import { Alert, Badge, Card, Check, Disclosure, Field, PageTitle, btn, inputCls, type Tone } from '@/components/ui';
 import { requireRole } from '@/lib/auth';
@@ -126,7 +127,10 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
 
   return (
     <div className="space-y-4">
-      <PageTitle sub={[wp.school, wp.class_name, `Muốn làm ở: ${AREA_LABEL[wp.area]}`].filter(Boolean).join(' · ')}>{profile.full_name}</PageTitle>
+      <PageTitle sub={[wp.school, wp.class_name, `Muốn làm ở: ${AREA_LABEL[wp.area]}`].filter(Boolean).join(' · ')}
+        avatar={<PixelAvatar name={profile.full_name} className="h-20 w-20 border-2 border-white lg:h-32 lg:w-32" />}>
+        {profile.full_name}
+      </PageTitle>
 
       {sp.moi ? (
         <Alert tone="green">

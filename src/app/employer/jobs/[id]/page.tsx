@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { closeJobPost, setApplicationStatus } from '@/app/actions';
 import { ActionForm, SubmitButton } from '@/components/client';
 import { Alert, Badge, Card, Disclosure, Empty, PageTitle, Stars } from '@/components/ui';
+import { PixelAvatar } from '@/components/pixel';
 import { requireRole } from '@/lib/auth';
 import { JOB_LABEL } from '@/lib/constants';
 import { friendlyError } from '@/lib/errors';
@@ -96,7 +97,7 @@ export default async function EmployerJobPage({ params }: { params: Promise<{ id
             {applicants.map((a, i) => {
               const c = contacts[i];
               return (
-                <Card key={a.id} tab={<><span className="break-words text-base font-bold text-ink">{a.name}</span><Badge tone={APPLICATION_STATUS_TONE[a.status]}>{APPLICATION_STATUS_LABEL[a.status]}</Badge></>}>
+                <Card key={a.id} tab={<><PixelAvatar name={a.name} /><span className="break-words text-base font-bold text-ink">{a.name}</span><Badge tone={APPLICATION_STATUS_TONE[a.status]}>{APPLICATION_STATUS_LABEL[a.status]}</Badge></>}>
                   <div className="space-y-4">
                     <p className="text-base text-ink-soft">Nộp ngày {fmtDate(a.created_at)}</p>
                     {a.note ? <p className="whitespace-pre-line break-words text-base text-ink">&ldquo;{a.note}&rdquo;</p> : null}

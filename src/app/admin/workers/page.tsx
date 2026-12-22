@@ -3,6 +3,7 @@ import { reviewWorker, setAccountStatus } from '@/app/actions';
 import { ActionForm, SubmitButton } from '@/components/client';
 import { Search } from 'lucide-react';
 import { Alert, Badge, Card, Disclosure, Empty, Field, PageTitle, Tel, btn, inputCls } from '@/components/ui';
+import { PixelAvatar } from '@/components/pixel';
 import { Pager, pageOf } from '../pager';
 import { requireRole } from '@/lib/auth';
 import { friendlyError } from '@/lib/errors';
@@ -54,15 +55,18 @@ function Badges({ w }: { w: AdminWorker }) {
 
 function Identity({ w }: { w: AdminWorker }) {
   return (
-    <>
-      <p className="break-words text-xl font-bold text-ink">{w.full_name}</p>
-      <p className="text-base text-ink">
-        {w.age} tuổi · sinh {fmtPlainDate(w.date_of_birth)}
-      </p>
-      <p className="break-words text-base text-ink">
-        {w.school}{w.class_name ? ` · ${w.class_name}` : ''}
-      </p>
-    </>
+    <div className="flex items-start gap-4">
+      <PixelAvatar name={w.full_name} className="h-16 w-16" />
+      <div className="min-w-0">
+        <p className="break-words text-xl font-bold text-ink">{w.full_name}</p>
+        <p className="text-base text-ink">
+          {w.age} tuổi · sinh {fmtPlainDate(w.date_of_birth)}
+        </p>
+        <p className="break-words text-base text-ink">
+          {w.school}{w.class_name ? ` · ${w.class_name}` : ''}
+        </p>
+      </div>
+    </div>
   );
 }
 
