@@ -44,10 +44,11 @@ export function Portfolio({ stats, pending = [], empty }: { stats: WorkerStats; 
   const reviews = stats.reviews ?? [];
   const jobs = (stats.job_types ?? []).map((j) => ({ j, n: reviews.filter((r) => r.job_type === j).length }));
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 [container-type:inline-size]">
       {stats.confirmed_shifts > 0 ? (
         <>
-          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-ui border border-rule bg-rule sm:grid-cols-4 print:grid-cols-4">
+          {/* 4 cột theo bề rộng khung chứa, không theo màn hình: "100%" cỡ 6xl cần ô rộng cỡ 190px. */}
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-ui border border-rule bg-rule [@container(min-width:760px)]:grid-cols-4 print:grid-cols-4">
             <Stat label="Ca đã xác nhận" value={String(stats.confirmed_shifts)} />
             <Stat label="Tổng số giờ" value={String(stats.total_hours)} />
             <Stat label="Điểm trung bình" value={stats.avg_rating != null ? `${stats.avg_rating}/5` : '—'} extra={<Stars value={stats.avg_rating} />} />
