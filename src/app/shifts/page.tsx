@@ -2,13 +2,18 @@ import Link from 'next/link';
 import { SlidersHorizontal } from 'lucide-react';
 import { Alert, Disclosure, Empty, Field, PageTitle, btn, inputCls } from '@/components/ui';
 import { LiveRefresh, ShiftExplorer } from '@/components/map';
+import { ViewSwitch } from '@/components/client';
 import { requireRole } from '@/lib/auth';
 import { AREA_LABEL, JOB_LABEL } from '@/lib/constants';
 import { friendlyError } from '@/lib/errors';
 import { ageOn, vnDateInput } from '@/lib/format';
+import { getView } from '@/lib/view';
 import type { Shift } from '@/lib/types';
 
 export const metadata = { title: 'Tìm ca' };
+
+// Trang này luôn có bản đồ bên cạnh nên chỉ mời các kiểu vừa nửa màn hình.
+const OPTIONS = ['khung', 'dong', 'gio'] as const;
 
 const linkCls = 'font-semibold text-brand underline underline-offset-4';
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? '';
@@ -20,7 +25,7 @@ const isYmd = (v: string) => {
 };
 
 export default async function FeedPage({ searchParams }: {
-  searchParams: Promise<{ ngay?: string | string[]; khu?: string | string[]; viec?: string | string[] }>;
+  searchParams: Promise<{ ngay?: string | string[]; khu?: string | string[]; viec?: string | string[]; xem?: string | string[] }>;
 }) {
   const { supabase, profile, user } = await requireRole('worker', 'admin');
   const sp = await searchParams;
@@ -29,6 +34,7 @@ export default async function FeedPage({ searchParams }: {
   // Object.hasOwn thay cho `in`: `in` coi cả "constructor", "toString"… là hợp lệ.
   const khu = Object.hasOwn(AREA_LABEL, one(sp.khu)) ? one(sp.khu) : '';
   const viec = Object.hasOwn(JOB_LABEL, one(sp.viec)) ? one(sp.viec) : '';
+  const view = await getView('/shifts', sp.xem, OPTIONS);
   const active = [ngay, khu, viec].filter(Boolean).length;
   const filtering = active > 0;
 
@@ -139,7 +145,10 @@ export default async function FeedPage({ searchParams }: {
           {filtering ? <Link href="/shifts" className={`${btn('primary', false)} w-full sm:w-auto`}>Bỏ lọc</Link> : null}
         </div>
       ) : (
-        <ShiftExplorer shifts={shifts} now={Date.now()} />
+        <>
+          <ViewSwitch base="/shifts" view={view} options={OPTIONS} params={{ ngay, khu, viec }} />
+          <ShiftExplorer shifts={shifts} now={Date.now()} view={view} />
+        </>
       )}
     </div>
   );
