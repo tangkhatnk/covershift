@@ -156,6 +156,11 @@ summary::-webkit-details-marker { display: none; }
 @keyframes pin-grow { from { scale: 0.75; } }
 .pin-grow { transform-origin: bottom; animation: pin-grow 160ms var(--ease-out); }
 
+/* Cảnh ở /login: ẩn tới khi `login-motion.tsx` dựng xong màn vào (tránh nháy tư thế cuối rồi mới chạy); JS không chạy thì tự hiện sau 2 giây. */
+@media (prefers-reduced-motion: no-preference) {
+  .iso-scene { animation: fade 200ms 2s backwards; }
+}
+
 /* Giảm chuyển động: giữ mờ dần (đổi màu, độ mờ), bỏ mọi dịch chuyển và co giãn. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
