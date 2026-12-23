@@ -4,11 +4,11 @@ import { JOB_LABEL, type JobType } from '@/lib/constants';
 // Luôn là hình minh họa (aria-hidden): chữ bên cạnh phải nói đủ ý.
 
 // Tên lớp viết nguyên văn để Tailwind sinh CSS.
-const FILL = {
+export const FILL = {
   k: 'fill-ink', b: 'fill-brand', d: 'fill-brand-deep', t: 'fill-brand-tint', y: 'fill-accent', c: 'fill-accent-tint', w: 'fill-white',
   g: 'fill-ok', G: 'fill-ok-tint', i: 'fill-info', I: 'fill-info-tint', s: 'fill-rule-strong', l: 'fill-rule', r: 'fill-danger',
 } as const;
-type Ink = keyof typeof FILL;
+export type Ink = keyof typeof FILL;
 type Rect = [x: number, y: number, w: number, h: number, ink: Ink];
 type Stamp = { rows: readonly string[]; x?: number; y?: number; swap?: Record<string, Ink> };
 
