@@ -1,7 +1,7 @@
 import { FILL, type Ink } from './pixel';
 
-// Cảnh pixel góc xiên nhìn xuống (isometric 2:1) của ba vai trò. Mỗi cảnh là các khối hộp 3D, chiếu xuống lưới pixel lúc
-// nạp module (chạy ở server, trình duyệt chỉ nhận path). Trục x đi xuống phải, y đi xuống trái, z đi lên; nhân vật quay mặt về +x.
+// Cảnh pixel góc xiên nhìn xuống (isometric 2:1) của ba vai trò và quán đóng cửa. Mỗi cảnh là các khối hộp 3D, chiếu xuống
+// lưới pixel (chạy ở server, trình duyệt chỉ nhận path; riêng trang lỗi tự tính). Trục x đi xuống phải, y đi xuống trái, z đi lên; nhân vật quay mặt về +x.
 // Mỗi `part` là một <g data-part> riêng để `scene-motion.tsx` chuyển động; không có JS thì cảnh vẫn đủ ở tư thế cuối.
 type Box = [x: number, y: number, z: number, dx: number, dy: number, dz: number, ink: Ink];
 type Part = [name: string, boxes: Box[]];
@@ -44,7 +44,8 @@ function project(boxes: Box[], v: View) {
       }
     }
   }
-  return paths;
+  // Lớp bóng luôn nằm trên mọi lớp màu.
+  return Object.entries(paths).sort(([a], [b]) => Number(a in SHADE) - Number(b in SHADE));
 }
 
 const SHADE: Record<string, string> = { '-': 'fill-ink/15', '--': 'fill-ink/30', '+': 'fill-white/10', '++': 'fill-white/20', skin: 'fill-accent/40' };
@@ -75,7 +76,8 @@ const W: Look = { shirt: 'w', hair: 'short' };
 const E: Look = { shirt: 'g', hair: 'bun' };
 const A: Look = { shirt: 'i', hair: 'side' };
 
-const SCENE: Record<'worker' | 'employer' | 'admin', Part[]> = {
+type Scene = 'worker' | 'employer' | 'admin' | 'closed';
+const SCENE: Record<Scene, Part[]> = {
   // Học sinh ngồi trên thảm, laptop trên đùi, ba lô bên cạnh: ca hợp giờ bay ra.
   worker: [
     ['floor', [[-16, -14, -2, 36, 32, 2, 'd']]],
@@ -117,20 +119,34 @@ const SCENE: Record<'worker' | 'employer' | 'admin', Part[]> = {
     ['head', [...at(0, 0, 17, head(A)), [-1, -7, 20, 3, 1, 4, 'y'], [-1, 6, 20, 3, 1, 4, 'y'], [-1, -7, 24, 2, 1, 4, 'y'], [-1, 6, 24, 2, 1, 4, 'y'], [-1, -7, 28, 2, 14, 1, 'y'], [2, 6, 20, 4, 1, 1, 'y']]],
     ['pin', at(16, 6, 9, pin('r'))], ['pin', at(23, 6, 9, pin('b'))], ['pin', at(23, -5, 9, pin('y'))],
   ],
+  // Quán kéo cửa cuốn, treo biển mặt buồn, mèo ngồi trước cửa (trang lỗi, trên nền chalk).
+  closed: [['shop', [
+    [-16, -17, -2, 32, 34, 2, 'l'], [-12, -14, 0, 16, 28, 22, 'd'], [-13, -15, 22, 18, 30, 2, 'b'],
+    [4, -11, 0, 0.1, 22, 18, 'w'], ...[3, 6, 9, 12, 15].map((z): Box => [4.1, -11, z, 0.1, 22, 1, 's']),
+    ...[0, 1, 2, 3, 4, 5, 6].flatMap((n): Box[] => [[4, 4 * n - 14, 20, 2, 4, 2, n % 2 ? 'w' : 'b'], [6, 4 * n - 14, 18, 2, 4, 2, n % 2 ? 'w' : 'b']]),
+    [4.2, -4, 12, 0.2, 1, 4, 'k'], [4.2, 3, 12, 0.2, 1, 4, 'k'], [4.2, -6, 3, 1, 12, 9, 'k'], [5.2, -5, 4, 0.1, 10, 7, 'y'],
+    [5.3, -3, 8, 0.1, 1, 2, 'k'], [5.3, 2, 8, 0.1, 1, 2, 'k'], [5.3, -1, 6, 0.1, 2, 1, 'k'], [5.3, -2, 5, 0.1, 1, 1, 'k'], [5.3, 1, 5, 0.1, 1, 1, 'k'],
+    [8, 13, 0, 3, 3, 3, 's'], [7, 12, 3, 5, 5, 4, 'g'], [8, 13, 7, 3, 3, 2, 'g'],
+    [8, -13, 0, 5, 5, 5, 'y'], [13, -13, 0, 1, 2, 1, 'w'], [13, -10, 0, 1, 2, 1, 'w'], [7, -8, 0, 5, 2, 1, 'y'],
+    [8, -14, 5, 6, 7, 5, 'y'], [10, -14, 10, 2, 2, 2, 'y'], [10, -9, 10, 2, 2, 2, 'y'], [14, -13, 7, 0.1, 1, 1, 'k'], [14, -9, 7, 0.1, 1, 1, 'k'], [14, -11, 6, 0.1, 1, 1, 'r'],
+  ]]],
 };
 
+// Tính khi dùng tới rồi giữ lại: trang lỗi là Client Component nên file này có trong trình duyệt, không tính sẵn cảnh không vẽ.
 const GRID: View = { x: -70, y: -70, w: 190, h: 116 };
+const CLOSED: View = { x: -70, y: -78, w: 140, h: 114 };
 const BLEED: View = { x: -40, y: -62, w: 160, h: 106 };
-const DRAWN = Object.fromEntries(Object.entries(SCENE).map(([role, parts]) => [role, parts.map(([name, boxes]) => ({ name, paths: project(boxes, GRID) }))]));
+const drawn: Partial<Record<Scene, { name: string; paths: [string, string][] }[]>> = {};
+const draw = (role: Scene) => (drawn[role] ??= SCENE[role].map(([name, boxes]) => ({ name, paths: project(boxes, role === 'closed' ? CLOSED : GRID) })));
 
-/** Cảnh minh họa một vai trò. `bleed`: neo mép trái, sàn bị mép khung chứa xén (khung phải `overflow-hidden`), dùng ở /login. */
-export function IsoScene({ role, bleed = false, className = '' }: { role: keyof typeof SCENE; bleed?: boolean; className?: string }) {
-  const v = bleed ? BLEED : GRID;
+/** Cảnh minh họa một vai trò, hoặc quán đóng cửa (`closed`). `bleed`: neo mép trái, sàn bị mép khung chứa xén (khung phải `overflow-hidden`), dùng ở /login. */
+export function IsoScene({ role, bleed = false, className = '' }: { role: Scene; bleed?: boolean; className?: string }) {
+  const v = role === 'closed' ? CLOSED : bleed ? BLEED : GRID;
   return (
     <svg viewBox={`${v.x} ${v.y} ${v.w} ${v.h}`} preserveAspectRatio="xMinYMid meet" shapeRendering="crispEdges" aria-hidden="true" className={`overflow-visible ${className}`}>
-      {DRAWN[role].map(({ name, paths }, i) => (
+      {draw(role).map(({ name, paths }, i) => (
         <g key={i} data-part={name}>
-          {Object.keys(paths).map((k) => <path key={k} d={paths[k]} className={k in SHADE ? SHADE[k] : FILL[k as Ink]} />)}
+          {paths.map(([k, d]) => <path key={k} d={d} className={SHADE[k] ?? FILL[k as Ink]} />)}
         </g>
       ))}
     </svg>
