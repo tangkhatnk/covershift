@@ -38,7 +38,7 @@ const BAND = 'title-band -mt-6 mb-6 pb-6 pt-4 lg:-mt-8 lg:mb-8 lg:pb-10 lg:pt-10
 /**
  * Tiêu đề trang: chữ Bricolage khổ lớn trên dải màu của vai đang dùng (người làm tím, chủ quán vàng, còn lại mực đậm).
  * Phải là phần tử ĐẦU TIÊN của trang. `back`: link quay lại nằm trong dải. `stat`: một con số thật của trang (vd. số ca).
- * `avatar`: hình đại diện đứng trước tên. `art`: cảnh minh họa ở góc phải, chỉ từ `xl` nên không đẩy chữ và không đổi chiều cao dải.
+ * `avatar`: hình đại diện đứng trước tên. `art`: cảnh minh họa ở góc phải; dưới `xl` thì nhỏ, sát mép phải, bỏ thẻ ca bay; `sub` chừa chỗ nên xuống thêm dòng.
  * Chiều cao ổn định theo số dòng chữ phụ; `SKELETON_TITLE` bên dưới khớp với nó.
  */
 export function PageTitle({ children, sub, back, stat, avatar, art }: {
@@ -47,7 +47,7 @@ export function PageTitle({ children, sub, back, stat, avatar, art }: {
 }) {
   return (
     <div className={`${BAND} ${art ? 'relative xl:pr-72' : ''}`}>
-      {art ? <div className="absolute bottom-0 right-0 hidden w-60 xl:block">{art}</div> : null}
+      {art ? <div className="absolute -right-4 bottom-0 w-[34vw] max-w-[9rem] max-xl:[&_[data-part=card]]:hidden xl:right-0 xl:w-60 xl:max-w-none">{art}</div> : null}
       {back ? (
         <Link href={back.href} className="inline-flex min-h-[3rem] items-center gap-2 rounded-ui font-semibold underline underline-offset-4">
           <ChevronLeft className="h-5 w-5" aria-hidden="true" />
@@ -66,7 +66,7 @@ export function PageTitle({ children, sub, back, stat, avatar, art }: {
           </p>
         ) : null}
       </div>
-      {sub ? <p className="band-sub mt-2 max-w-[42rem] text-base lg:text-lg">{sub}</p> : null}
+      {sub ? <p className={`band-sub mt-2 max-w-[42rem] text-base lg:text-lg ${art ? 'pr-32 xl:pr-0' : ''}`}>{sub}</p> : null}
     </div>
   );
 }
@@ -91,6 +91,7 @@ export function Card({ children, className = '', tab, head }: { children: ReactN
 // 2 và 3 dòng chỉ ở điện thoại; từ `sm` coi như 1 dòng.
 const SKELETON_TITLE = [
   'h-[2.875rem] lg:h-[4.6rem]', 'h-[4.875rem] lg:h-[6.85rem]', 'h-[6.375rem] sm:h-[4.875rem] lg:h-[6.85rem]', 'h-[7.875rem] sm:h-[4.875rem] lg:h-[6.85rem]',
+  'h-[9.375rem] sm:h-[6.375rem] lg:h-[8.6rem]', // có `art`
 ] as const;
 
 /**
@@ -104,7 +105,7 @@ const SKELETON_TITLE = [
  * Nhấp nháy từng khối chờ, không nhấp nháy dải màu; chỉ khi người dùng không chọn giảm chuyển động.
  */
 export function PageSkeleton({ gap = 4, lead, sub = 1, action = false, form = false, filter = false, map = false, boxes = [], side, equal = false }: {
-  gap?: 4 | 6; lead?: 'back' | 'refresh'; sub?: 0 | 1 | 2 | 3; action?: boolean; form?: boolean; filter?: boolean; map?: boolean; boxes?: string[]; side?: string; equal?: boolean;
+  gap?: 4 | 6; lead?: 'back' | 'refresh'; sub?: 0 | 1 | 2 | 3 | 4; action?: boolean; form?: boolean; filter?: boolean; map?: boolean; boxes?: string[]; side?: string; equal?: boolean;
 }) {
   const box = (h: string, key: string | number) => (
     <div key={key} className={`${h} space-y-4 rounded-ui border border-rule bg-white p-4`}>
