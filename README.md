@@ -145,7 +145,7 @@ Kỳ vọng: `375/375 test đạt`, `privileges_check: … 0 dòng SAI/KIỂM`, 
 
 ## 6. Deploy Vercel
 
-Đã deploy production tại https://safeshift-beta.vercel.app (Vercel project `safeshift`, team `safeshift`, nối GitHub: merge vào `main` là tự deploy; biến `NEXT_PUBLIC_*` đã đặt). Các bước dưới là cách dựng lại từ đầu.
+Đã deploy production tại https://safeshift-vn.vercel.app (Vercel project `safeshift`, team `safeshift`, nối GitHub: merge vào `main` là tự deploy; biến `NEXT_PUBLIC_*` đã đặt). Các bước dưới là cách dựng lại từ đầu.
 
 Vùng chạy function đặt trong `vercel.json` (`regions: ["sin1"]`, Singapore) cho gần database Supabase (cũng Singapore, mục 2); mặc định của Vercel là Mỹ Đông (`iad1`), mỗi truy vấn tới Supabase sẽ tốn thêm ~200 ms. Đổi vùng Supabase thì đổi cả hai.
 

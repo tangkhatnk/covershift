@@ -20,7 +20,7 @@ Nguồn của tài liệu này chỉ là **một phiên làm việc duy nhất**
 |---|---|
 | Thư mục dự án | `/Users/macpro/Desktop/Project/startup` |
 | Hạn chót | Deploy ổn định **trước 20/11/2026**. Chạy **21–22/11**. Demo **26/11**. Theo quyết định 17/11/2026, app là **bản mô phỏng**: đợt 21–22/11 không dùng người thật, chỉ dữ liệu mẫu. |
-| Hiện trạng | **25/11/2026: `main` = `2537cea` (#48) lúc viết dòng này; trạng thái và việc còn lại ở đầu mục 7. (Tạm dừng 19/11/2026 khi `main` = `d5eaeef`.)** **17/11: migration đã áp lên Supabase thật (85/85 test đạt trên Supabase lúc đó; nay có 86 test).** Web đã deploy production tại https://safeshift-beta.vercel.app (Vercel project `safeshift`, team `safeshift`, nối GitHub: merge vào `main` là tự deploy; biến `NEXT_PUBLIC_*` đã đặt). Đăng nhập chỉ bằng 3 nút demo ở `/login` (server action `demoLogin`, mật khẩu chung công khai đặt bởi `seed.sql`); đã bỏ Google OAuth và magic link. **19/11: `0003` và `0004` đã áp, seed mới đã chạy (xem mục 7). 18/11: đã chạy lại `seed.sql` trên Supabase thật (16/16 user demo có mật khẩu; 3 tài khoản của nút demo đăng nhập được qua Supabase Auth). Chưa chạy tay `TESTING.md` mục B trên trình duyệt.** |
+| Hiện trạng | **25/11/2026: `main` = `2537cea` (#48) lúc viết dòng này; trạng thái và việc còn lại ở đầu mục 7. (Tạm dừng 19/11/2026 khi `main` = `d5eaeef`.)** **17/11: migration đã áp lên Supabase thật (85/85 test đạt trên Supabase lúc đó; nay có 86 test).** Web đã deploy production tại https://safeshift-vn.vercel.app (Vercel project `safeshift`, team `safeshift`, nối GitHub: merge vào `main` là tự deploy; biến `NEXT_PUBLIC_*` đã đặt). Đăng nhập chỉ bằng 3 nút demo ở `/login` (server action `demoLogin`, mật khẩu chung công khai đặt bởi `seed.sql`); đã bỏ Google OAuth và magic link. **19/11: `0003` và `0004` đã áp, seed mới đã chạy (xem mục 7). 18/11: đã chạy lại `seed.sql` trên Supabase thật (16/16 user demo có mật khẩu; 3 tài khoản của nút demo đăng nhập được qua Supabase Auth). Chưa chạy tay `TESTING.md` mục B trên trình duyệt.** |
 | Việc gấp nhất | Demo **26/11**: chủ dự án kiểm tay `TESTING.md` mục B trên điện thoại thật (#39), chốt #36, #38, #40; chạy lại `seed.sql` ngay trước buổi demo. Chi tiết ở khối "Cập nhật 25/11/2026" đầu mục 7. |
 
 Lệnh kiểm tra nhanh trạng thái (đều đã chạy đạt lúc bàn giao):
@@ -156,7 +156,7 @@ SafeShift: web app kết nối ca làm ngắn hạn giữa cơ sở dịch vụ 
 | D2 | **Bỏ Google OAuth và magic link.** `/login` có 3 nút một chạm (người làm `nguoilam1@`, chủ quán `quan1@`, nhóm vận hành `admin@`, đều `@demo.safeshift.test`). Server action `demoLogin` gọi `signInWithPassword` với mật khẩu chung công khai `safeshift-demo` (đặt trong `seed.sql` bằng `extensions.crypt`) | `demoLogin` là ngoại lệ duy nhất của quy tắc "1 action = 1 RPC", chỉ nhận vai trò, không nhận email tùy ý. Không cần Google Cloud, SMTP, Redirect URL. Confirm email vẫn BẬT trên Supabase. Không đưa dữ liệu thật vào project |
 | D3 | Test 10m đổi thành "mọi user demo đều có mật khẩu" | Số test vẫn 86 |
 | D4 | Khôi phục dữ liệu mẫu bằng cách chạy lại `seed.sql` trong SQL Editor (seed tự xóa và tạo lại 20 user demo) | **Không chạy** `xoa_du_lieu_demo.sql`: xóa user demo thì nút đăng nhập hỏng |
-| D5 | Web đã deploy production tại https://safeshift-beta.vercel.app (Vercel project `safeshift`, team `safeshift`, nối GitHub, merge vào `main` là tự deploy; biến `NEXT_PUBLIC_*` đã đặt) | Deploy web không cần hỏi trước (`AGENTS.md` mục 5) |
+| D5 | Web đã deploy production tại https://safeshift-vn.vercel.app (Vercel project `safeshift`, team `safeshift`, nối GitHub, merge vào `main` là tự deploy; biến `NEXT_PUBLIC_*` đã đặt) | Deploy web không cần hỏi trước (`AGENTS.md` mục 5) |
 | D6 | Theo chỉ thị chủ dự án 19/11/2026: **đường dẫn web đổi sang tiếng Anh** (bảng đổi tên ở `AGENTS.md` mục 18), giữ nguyên kiến trúc server trên Vercel; đường dẫn cũ (`/dang-nhap`, `/ca/[id]`, `/xac-nhan/[token]`…) redirect vĩnh viễn 308 trong `next.config.mjs`, giữ query string | Link cũ đã gửi (Zalo, phụ huynh, chủ quán) vẫn mở được. Không static export, không `basePath`, không đổi database. Các chỗ còn ghi đường dẫn cũ trong file này (nếu có) là lịch sử |
 
 ### Quyết định do agent tự đưa ra [TỰ QUYẾT] — chủ dự án chưa xác nhận từng điểm
@@ -294,7 +294,7 @@ TESTING.md                        A: test tự động · B: kịch bản tay tr
 | Tích hợp | Trạng thái |
 |---|---|
 | Supabase Auth (mật khẩu demo qua `demoLogin`; đã bỏ Google OAuth và magic link) | Seed đã chạy lại (18/11); 3 tài khoản demo đăng nhập được qua API Supabase Auth. **[CHƯA KIỂM]** bấm nút trên trình duyệt |
-| Vercel | Đã deploy: https://safeshift-beta.vercel.app |
+| Vercel | Đã deploy: https://safeshift-vn.vercel.app (đổi ngày 23/12/2026; địa chỉ cũ `safeshift-beta.vercel.app` tự chuyển hướng sang) |
 | Resend (email nhắc ca) | Tùy chọn, chưa cấu hình |
 | Zalo | **Không tích hợp API** — admin bấm "sao chép tin nhắn" rồi dán tay [ĐỀ BÀI] |
 
@@ -355,7 +355,7 @@ Chức năng: đăng ca / nhân bản / đổi thứ tự chính–dự phòng �
 ### Cập nhật 25/11/2026: trạng thái và việc còn lại
 
 **Trạng thái**
-- `main` lúc viết = `2537cea` (#48); merge vào `main` là tự deploy lên https://safeshift-beta.vercel.app. Phiên viết khối này chưa mở lại production sau #48.
+- `main` lúc viết = `2537cea` (#48); merge vào `main` là tự deploy lên https://safeshift-vn.vercel.app. Phiên viết khối này chưa mở lại production sau #48.
 - PR đã merge sau khối 19/11 (theo `gh pr list`): #42 tắt agent `safeshift-lead` mặc định khi mở phiên; #43 giao diện tuyển dụng lâu dài cho người làm, chủ quán, nhóm vận hành; #44 trang thông báo, trang quán công khai, chia sẻ ca và đánh giá quán; #45 nav việc làm và tuyển dụng, chuông thông báo, dải đầu trang quán và ca chia sẻ; #46 trang chủ mới (hero ánh nước WebGL, vé ca minh họa); #47 giao diện chủ quán và nhóm vận hành, tìm kiếm người làm, manifest PWA (`src/app/manifest.ts`); #48 giao diện người làm gọn hơn ở tìm ca, chi tiết ca, ca của tôi và hồ sơ. #25 (hệ thiết kế Biển & Nắng) đã merge ngày 19/11; #28 (WIP trang chủ) đã đóng; #19 (script `apply-remote.mjs`) còn mở.
 - Issue #29 đến #35 đã đóng. Còn mở: #36, #37, #38, #39, #40.
 - Không có thay đổi nào trong `supabase/` và `db-test/` kể từ 19/11: vẫn 358/358 test, schema dừng ở `0004`.
@@ -422,7 +422,7 @@ Ngày 19/11/2026 chủ dự án tạm dừng toàn bộ công việc để sao l
 - Migration `0002_toa_do_co_so.sql` (cột `lat`/`lng` của cơ sở, RPC `set_facility_location`) đã áp lên Supabase thật ngày 18/11: chủ dự án tự dán bằng SQL Editor, chạy `privileges_check.sql` (theo chủ dự án không có dòng SAI/KIỂM; chưa có agent nào tự kiểm trực tiếp) và chạy lại `seed.sql`. Kiểm công khai sau khi áp (chỉ đọc): anon gọi `set_facility_location` → 401 `42501`; anon đọc `private_contacts`, `parental_consents` (cột `parent_phone`), `facilities` (cột `lat`,`lng`) → đều 401 `42501`; anon đọc `app_config` → 200. Trên production chỉ bấm 3 nút đăng nhập: cả 3 vai trò vào được; `/shifts` có 3 ca; ca `…0002` của `nguoilam1` không còn "Bạn là người chính"; `/confirm/demo-token-con-han` hiện lại form; `/employer`, `/admin/facilities`, `/admin` mở không có thông báo lỗi.
 - Đã rà 6 file trang chủ quán và trang công khai do subagent thứ ba viết.
 - Nút ẩn/hiện nhận xét cho nhóm vận hành ở `/employer/shifts/[id]`.
-- Deploy Vercel (https://safeshift-beta.vercel.app).
+- Deploy Vercel (https://safeshift-vn.vercel.app).
 - Giao diện đã làm lại theo hướng "Phố cửa chớp" (`PRODUCT.md`, `DESIGN.md`): PR #10 (khung trang, thành phần, trang công khai), #12 (người làm, hồ sơ ca làm, phiếu phụ huynh), #13 (chủ quán, xác nhận sau ca, nhóm vận hành), #14 (bản đồ ca và cơ sở, ghim vị trí quán; cần migration 0002, đã áp) và PR hoàn thiện (dọn lớp màu cũ và bí danh `brand`, link trong đoạn văn, biểu tượng trình duyệt `src/app/icon.svg`, thẻ vị trí quán ở `/employer` thu gọn).
 - Bản đồ: MapLibre + OpenFreeMap (`src/components/map.tsx`): `/` (minh họa, dữ liệu mẫu), `/shifts`, `/shifts/[id]`, `/employer` (ghim vị trí), `/admin`, `/admin/facilities`. Kịch bản kiểm tay: `TESTING.md` B11.
 

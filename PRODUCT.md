@@ -7,7 +7,7 @@
 web
 
 ## Stack
-Đã có: Next.js 15 (App Router) + React 19 + TypeScript + Tailwind 3.4 + Supabase, deploy Vercel (https://safeshift-beta.vercel.app). Thư viện giao diện được chủ dự án cho phép khi làm lại giao diện: `lucide-react` (icon), `next/font` (font tự host), MapLibre với nền OpenFreeMap (bản đồ, sắp có).
+Đã có: Next.js 15 (App Router) + React 19 + TypeScript + Tailwind 3.4 + Supabase, deploy Vercel (https://safeshift-vn.vercel.app). Thư viện giao diện được chủ dự án cho phép khi làm lại giao diện: `lucide-react` (icon), `next/font` (font tự host), MapLibre với nền OpenFreeMap (bản đồ, sắp có).
 
 ## Users
 - **Chủ quán nhỏ ở Vũng Tàu** (quán cà phê, nhà hàng, homestay, khách sạn nhỏ), nhiều người lớn tuổi, dùng điện thoại, thường mở từ link Zalo/Facebook. Việc cần làm: đăng ca khi thiếu người; sau ca xác nhận qua link không cần đăng nhập.

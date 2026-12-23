@@ -6,7 +6,7 @@ Bối cảnh đầy đủ, lịch sử và các quyết định: đọc `PROJECT
 ## Hạn chót
 Deploy ổn định trước **20/11/2026** · chạy **21–22/11** · demo **26/11**. Ổn định quan trọng hơn tính năng mới.
 
-Hiện trạng (quyết định 17/11/2026): app là **bản mô phỏng**, chỉ dùng dữ liệu mẫu, không người thật. Đã deploy production ở https://safeshift-beta.vercel.app (Vercel project `safeshift`; merge vào `main` là tự deploy). Đăng nhập chỉ bằng 3 nút demo ở `/login` (và 2 nút "Thử vai" cuối trang chủ) qua server action `demoLogin` (mật khẩu chung công khai, đặt bởi `seed.sql`); đã bỏ Google OAuth và magic link. Không đưa dữ liệu thật vào project này.
+Hiện trạng (quyết định 17/11/2026): app là **bản mô phỏng**, chỉ dùng dữ liệu mẫu, không người thật. Đã deploy production ở https://safeshift-vn.vercel.app (Vercel project `safeshift`; merge vào `main` là tự deploy). Đăng nhập chỉ bằng 3 nút demo ở `/login` (và 2 nút "Thử vai" cuối trang chủ) qua server action `demoLogin` (mật khẩu chung công khai, đặt bởi `seed.sql`); đã bỏ Google OAuth và magic link. Không đưa dữ liệu thật vào project này.
 
 ## Luật không được phá
 - Quy tắc nghiệp vụ chặn ở **database** (trigger, constraint, RLS, RPC), không chỉ ở giao diện.
