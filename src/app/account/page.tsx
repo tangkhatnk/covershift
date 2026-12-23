@@ -34,14 +34,14 @@ function ShopFront({ shop, pinned, jobs }: { shop: PublicFacility; pinned: boole
   ];
   return (
     <section className="overflow-hidden rounded-ui border border-rule bg-white">
-      <div className="flex flex-col gap-4 bg-accent p-4 text-ink sm:flex-row sm:items-end sm:justify-between sm:pb-0">
+      <div className="flex flex-col gap-4 bg-accent p-4 pb-0 text-ink sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0 sm:pb-4">
           <h2 className="break-words font-display text-4xl font-extrabold leading-tight">{shop.name}</h2>
           <p className="mt-2 text-base">{FACILITY_TYPE_LABEL[shop.type]} · {AREA_LABEL[shop.area]}</p>
           <p className="break-words text-base">{shop.address}</p>
           <p className="mt-2"><Badge tone="green">Đã xác minh</Badge></p>
         </div>
-        <IsoScene role="employer" className="hidden w-64 shrink-0 sm:block" />
+        <IsoScene role="employer" className="-mr-2 -mt-12 w-44 shrink-0 self-end sm:mr-0 sm:mt-0 sm:w-64" />
       </div>
       <div className="space-y-6 p-4">
         <div>
