@@ -1,6 +1,6 @@
 import { FILL, type Ink } from './pixel';
 
-// Cảnh pixel góc xiên nhìn xuống (isometric 2:1) của trang đăng nhập. Mỗi cảnh là các khối hộp 3D, chiếu xuống lưới pixel lúc
+// Cảnh pixel góc xiên nhìn xuống (isometric 2:1) của ba vai trò. Mỗi cảnh là các khối hộp 3D, chiếu xuống lưới pixel lúc
 // nạp module (chạy ở server, trình duyệt chỉ nhận path). Trục x đi xuống phải, y đi xuống trái, z đi lên; nhân vật quay mặt về +x.
 // Mỗi `part` là một <g data-part> riêng để `scene-motion.tsx` chuyển động; không có JS thì cảnh vẫn đủ ở tư thế cuối.
 type Box = [x: number, y: number, z: number, dx: number, dy: number, dz: number, ink: Ink];
@@ -119,15 +119,15 @@ const SCENE: Record<'worker' | 'employer' | 'admin', Part[]> = {
   ],
 };
 
-// Khung nhìn; lưới vẽ rộng hơn về phía trên và phải để thẻ ca bay ra ngoài khung không bị xén. Mép trái xén sàn: cảnh mọc ra từ mép.
-const VIEW: View = { x: -40, y: -62, w: 160, h: 106 };
-const GRID: View = { x: -40, y: -100, w: 200, h: 150 };
+const GRID: View = { x: -70, y: -70, w: 190, h: 116 };
+const BLEED: View = { x: -40, y: -62, w: 160, h: 106 };
 const DRAWN = Object.fromEntries(Object.entries(SCENE).map(([role, parts]) => [role, parts.map(([name, boxes]) => ({ name, paths: project(boxes, GRID) }))]));
 
-/** Cảnh góc xiên của một vai trò, neo mép trái khung chứa. */
-export function IsoScene({ role, className = '' }: { role: keyof typeof SCENE; className?: string }) {
+/** Cảnh minh họa một vai trò. `bleed`: neo mép trái, sàn bị mép khung chứa xén (khung phải `overflow-hidden`), dùng ở /login. */
+export function IsoScene({ role, bleed = false, className = '' }: { role: keyof typeof SCENE; bleed?: boolean; className?: string }) {
+  const v = bleed ? BLEED : GRID;
   return (
-    <svg viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} preserveAspectRatio="xMinYMid meet" shapeRendering="crispEdges" aria-hidden="true" className={`iso-scene overflow-visible ${className}`}>
+    <svg viewBox={`${v.x} ${v.y} ${v.w} ${v.h}`} preserveAspectRatio="xMinYMid meet" shapeRendering="crispEdges" aria-hidden="true" className={`overflow-visible ${className}`}>
       {DRAWN[role].map(({ name, paths }, i) => (
         <g key={i} data-part={name}>
           {Object.keys(paths).map((k) => <path key={k} d={paths[k]} className={k in SHADE ? SHADE[k] : FILL[k as Ink]} />)}
