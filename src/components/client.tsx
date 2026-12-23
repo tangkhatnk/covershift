@@ -17,17 +17,24 @@ const scrollBehavior = (): ScrollBehavior =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
 /**
- * Next 15.5 đôi khi nhận xong dữ liệu mà không vẽ trang mới (React bỏ lỡ tín hiệu của transition đang chờ), nút quay mãi.
- * Một lần cập nhật state thường làm React thử lại, nên trong lúc chờ thì nhắc mỗi nửa giây.
- * shortcut: chỉ che lỗi cho nơi gọi hook này, bỏ khi bản Next mới đã sửa.
+ * Next 15.5 đôi khi nhận xong dữ liệu mà không vẽ trang mới (React bỏ lỡ tín hiệu của transition đang chờ): bấm bộ lọc,
+ * chuyển trang mà màn hình đứng im. Một cập nhật state bất kỳ làm React thử lại cả cây, nên sau mỗi cú bấm thì nhắc mỗi nửa giây.
+ * shortcut: chỉ nhắc trong 20 giây sau cú bấm, bỏ hẳn khi bản Next mới đã sửa.
  */
-export function useRetryWhile(pending: boolean) {
+function RetryStalledNavigation() {
   const [, retry] = useReducer((n: number) => n + 1, 0);
   useEffect(() => {
-    if (!pending) return;
-    const t = setInterval(retry, 500);
-    return () => clearInterval(t);
-  }, [pending]);
+    let left = 0;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const stop = () => { clearInterval(timer); timer = undefined; };
+    const onClick = () => {
+      left = 40;
+      timer ??= setInterval(() => { retry(); if (--left <= 0) stop(); }, 500);
+    };
+    document.addEventListener('click', onClick, true);
+    return () => { document.removeEventListener('click', onClick, true); stop(); };
+  }, []);
+  return null;
 }
 
 type Action = (prev: ActionState, formData: FormData) => Promise<ActionState>;
@@ -398,6 +405,7 @@ export function AppShell({ role, signedIn, unread, userName, homeHref, footer, c
 
   return (
     <>
+      <RetryStalledNavigation />
       <div data-role={items ? role : undefined} className={`flex min-h-dvh flex-col ${items ? 'shell-pad lg:pl-60' : ''}`}>
         <header data-chrome className={`surface-dark sticky top-0 z-30 h-14 bg-brand-deep ${items ? 'lg:hidden' : ''}`}>
           <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-4 lg:px-8">
@@ -508,7 +516,6 @@ const VIEW_ICON: Record<View, LucideIcon> = { khung: LayoutGrid, dong: Rows3, co
  */
 export function ViewSwitch({ base, view, options, params = {} }: { base: string; view: View; options: readonly View[]; params?: Record<string, string> }) {
   const [shown, setShown] = useOptimistic(view);
-  useRetryWhile(shown !== view);
   return (
     <nav aria-label="Kiểu xem" className="flex w-full gap-1 rounded-ui border border-rule bg-white p-1 sm:w-fit">
       {options.map((v) => {
