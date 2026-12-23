@@ -155,7 +155,7 @@ Không dùng `text-xs`. `text-[...]` chỉ có ở `PageTitle` và `PublicBand`;
 
 ## Layout
 
-Khung do `AppShell` (`src/components/client.tsx`) dựng; `layout.tsx` chỉ truyền vai trò, tên, chân trang.
+Khung do `AppShell` (`src/components/client.tsx`) dựng; `layout.tsx` chỉ truyền vai trò, tên, chân trang. `RetryStalledNavigation` trong `AppShell` gỡ lỗi Next 15.5 đôi khi tải xong mà không vẽ trang mới; nâng Next thì đo lại rồi bỏ.
 
 | Thành phần | Điện thoại (< 1024px) | Từ `lg` (1024px) |
 |---|---|---|
@@ -235,7 +235,7 @@ Hàng ô ly SVG `h-8 w-8`: mỗi người chính một ô; đã có người = t
 Đầu thẻ là **`ShiftSlab`**: khối màu theo trạng thái, cùng nghĩa với ghim bản đồ: `open` tím, `urgent` đỏ, `filled` tím nhạt, `in_progress` xanh lá, `awaiting_confirm` vàng, đã qua hoặc hủy xám. Trong khối: loại việc và huy hiệu, **giờ ca to hết bề ngang** (`.slab-time`), ngày · số giờ (`fmtDateRel` khi có `now`) và lương. Màu không bao giờ là tín hiệu duy nhất: luôn kèm huy hiệu hoặc chữ. Dưới khối: **thước giờ**; tên quán · khu vực; `SlotStrip` nếu ca sắp diễn ra; phần `extra`. Cả thẻ là `Link` khi có `href`. `ShiftSlab` cũng dùng ở chi tiết ca, bảng điều phối, trang chia sẻ và trang xác nhận.
 
 ### Kiểu xem danh sách (`ViewSwitch`, `ItemView`)
-Danh sách nào có thể dài thì cho chọn cách trình bày. `ViewSwitch` (`client.tsx`) là dãy link `?xem=`, bấm thì nhớ vào cookie `xem-<trang>`; nút vừa bấm sáng ngay (`useOptimistic`) và icon thành vòng chờ tới khi danh sách mới về (`useRetryWhile` gỡ lỗi Next đôi khi không vẽ trang đã tải xong); server đọc bằng `getView()` (`src/lib/view.ts`, giá trị lạ thì về `khung`). Trang đổi dữ liệu của mình thành `Item` (`shiftItem`, `jobItem` trong `views.tsx`) rồi `ItemView` vẽ.
+Danh sách nào có thể dài thì cho chọn cách trình bày. `ViewSwitch` (`client.tsx`) là dãy link `?xem=`, bấm thì nhớ vào cookie `xem-<trang>`; nút vừa bấm sáng ngay (`useOptimistic`) và icon thành vòng chờ tới khi danh sách mới về; server đọc bằng `getView()` (`src/lib/view.ts`, giá trị lạ thì về `khung`). Trang đổi dữ liệu của mình thành `Item` (`shiftItem`, `jobItem` trong `views.tsx`) rồi `ItemView` vẽ.
 - **Khung** (mặc định): thẻ đầy đủ như trước, trang tự vẽ.
 - **Dòng**: mỗi mục một hàng. Nơi có thao tác (nhóm vận hành, đơn ứng tuyển) thì hàng là `<details>`, bung ra đúng nội dung của thẻ, không mất nút nào.
 - **Cột**: chia theo trạng thái (tin tuyển dụng ở `/jobs` chia theo loại việc), đầu cột có số đếm; cột không đủ chỗ thì tự xuống hàng, không cuộn ngang.
