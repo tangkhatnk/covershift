@@ -215,10 +215,10 @@ Nút gửi form dùng `SubmitButton`: tự khóa và đổi nhãn "Đang gửi�
 ### Alert
 Nền tint + viền 1px + icon `h-6 w-6` (CircleCheck, TriangleAlert, OctagonAlert, Info) + chữ `ink`, `rounded-ui px-4 py-2`. Tông đỏ là `role="alert"`, còn lại `role="status"`; `ActionForm` truyền rõ theo lỗi/thành công và thêm `scroll-my-4`.
 
-### Hình pixel (`src/components/pixel.tsx`)
+### Hình pixel (`src/components/pixel.tsx`, `src/components/iso.tsx`)
 SVG vẽ từ lưới ô, chỉ tô bằng lớp token (`fill-ink`, `fill-brand`…) nên tự đổi theo hai bộ màu; `shapeRendering="crispEdges"`, luôn `aria-hidden`, chữ bên cạnh phải đủ ý. Không ảnh tải lên, không thư viện.
-- **`RoleScene`** (48x36): người làm bưng khay, chủ quán đứng quầy, nhóm vận hành trước màn hình bản đồ. Ở dải tiêu đề đi qua prop `art` của `PageTitle` (chỉ từ `xl`). Mỗi cảnh tránh màu mảng nền của vai đó. Cảnh `closed` (quán kéo cửa cuốn, treo biển) chỉ dùng ở trang lỗi `error.tsx`.
-- **`IsoScene`** (`src/components/iso.tsx`, chỉ ở `/login`): cùng ba vai nhưng nhìn từ trên xuống theo góc xiên (isometric 2:1), ai cũng có laptop: người làm ngồi thảm cạnh ba lô, chủ quán sau quầy, nhóm vận hành trước bàn bản đồ. Cảnh khai bằng khối hộp 3D rồi chiếu xuống lưới pixel ở server; mỗi khối một token màu, mặt bên tối hơn bằng lớp `ink` trong suốt (da dùng `accent`), không gradient. Neo sát mép trái của ô, sàn bị mép xén; thẻ ca bay sang phải. Từ `lg` ba ô dùng chung hàng (`subgrid`) nên cảnh và nút luôn thẳng nhau, cảnh chỉ lấp phần trống (`h-0 min-h-full`), không đẩy nút xuống.
+- **`IsoScene`** (`src/components/iso.tsx`): ba vai trò nhìn từ trên xuống theo góc xiên (isometric 2:1), ai cũng có laptop: người làm ngồi thảm cạnh ba lô, chủ quán sau quầy, nhóm vận hành trước bàn bản đồ. Cảnh khai bằng khối hộp 3D rồi chiếu xuống lưới pixel ở server; mỗi khối một token màu, mặt bên tối hơn bằng lớp `ink` trong suốt (da dùng `accent`), không gradient. Mỗi cảnh tránh màu mảng nền của vai đó. Ở dải tiêu đề đi qua prop `art` của `PageTitle` (chỉ từ `xl`: `/jobs`, `/account`) và ở khối tên quán của `/account` (từ `sm`); các chỗ này đứng yên, thấy trọn sàn. Ở `/login` thêm `bleed`: neo sát mép trái của ô, sàn bị mép xén, thẻ ca bay sang phải. Từ `lg` ba ô dùng chung hàng (`subgrid`) nên cảnh và nút luôn thẳng nhau, cảnh chỉ lấp phần trống (`h-0 min-h-full`), không đẩy nút xuống.
+- **`ClosedShop`** (48x36): quán kéo cửa cuốn, treo biển, chỉ dùng ở trang lỗi `error.tsx`.
 - **`PixelAvatar`** (16x16): ảnh đại diện người làm, sinh từ họ tên (kiểu tóc, màu tóc, áo, nền, kính) nên một người có cùng một mặt ở mọi trang. Không thu ảnh chân dung. Trùng họ tên thì trùng mặt.
 - **`JobSprite`** (16x16): một hình cho mỗi loại việc, luôn trên ô `accent-tint`. Dùng ở ô lọc và thẻ tin của `/jobs`.
 

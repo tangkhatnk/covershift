@@ -47,7 +47,7 @@ export function PageTitle({ children, sub, back, stat, avatar, art }: {
 }) {
   return (
     <div className={`${BAND} ${art ? 'relative xl:pr-72' : ''}`}>
-      {art ? <div className="absolute bottom-0 right-0 hidden w-64 xl:block">{art}</div> : null}
+      {art ? <div className="absolute bottom-0 right-0 hidden w-60 xl:block">{art}</div> : null}
       {back ? (
         <Link href={back.href} className="inline-flex min-h-[3rem] items-center gap-2 rounded-ui font-semibold underline underline-offset-4">
           <ChevronLeft className="h-5 w-5" aria-hidden="true" />

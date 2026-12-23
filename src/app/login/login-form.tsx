@@ -22,7 +22,7 @@ export function LoginForm() {
             <p className="mt-2 text-lg lg:mt-4 lg:text-xl">{r.hint}</p>
           </div>
           {/* Neo mép trái của ô. Từ lg hình chỉ lấp phần còn trống của cột (h-0 + min-h-full), không đẩy nút xuống dưới màn hình. */}
-          <IsoScene role={r.who} className="-ml-4 h-56 w-[calc(100%_+_2rem)] lg:-ml-8 lg:h-0 lg:min-h-full lg:w-[calc(100%_+_4rem)]" />
+          <IsoScene role={r.who} bleed className="iso-scene -ml-4 h-56 w-[calc(100%_+_2rem)] lg:-ml-8 lg:h-0 lg:min-h-full lg:w-[calc(100%_+_4rem)]" />
           <ActionForm action={demoLogin} className={`space-y-4 [&_button]:px-4 ${r.button}`}>
             <input type="hidden" name="who" value={r.who} />
             <SubmitButton>{r.label}</SubmitButton>
