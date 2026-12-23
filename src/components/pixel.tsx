@@ -9,19 +9,14 @@ export const FILL = {
   g: 'fill-ok', G: 'fill-ok-tint', i: 'fill-info', I: 'fill-info-tint', s: 'fill-rule-strong', l: 'fill-rule', r: 'fill-danger',
 } as const;
 export type Ink = keyof typeof FILL;
-type Rect = [x: number, y: number, w: number, h: number, ink: Ink];
 type Stamp = { rows: readonly string[]; x?: number; y?: number; swap?: Record<string, Ink> };
 
 /** Tô lần lượt từng lớp lên lưới rồi gộp các ô cùng màu thành một path. `.` là ô trong suốt. */
-function Pixels({ w, h, layers, className = '' }: { w: number; h: number; layers: (Rect | Stamp)[]; className?: string }) {
+function Pixels({ w, h, layers, className = '' }: { w: number; h: number; layers: Stamp[]; className?: string }) {
   const grid: (Ink | undefined)[] = [];
   const dot = (x: number, y: number, ink: Ink) => { if (x >= 0 && x < w && y >= 0 && y < h) grid[y * w + x] = ink; };
   for (const l of layers) {
-    if (Array.isArray(l)) {
-      for (let y = 0; y < l[3]; y++) for (let x = 0; x < l[2]; x++) dot(l[0] + x, l[1] + y, l[4]);
-    } else {
-      l.rows.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== '.') dot((l.x ?? 0) + x, (l.y ?? 0) + y, l.swap?.[ch] ?? (ch as Ink)); }));
-    }
+    l.rows.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== '.') dot((l.x ?? 0) + x, (l.y ?? 0) + y, l.swap?.[ch] ?? (ch as Ink)); }));
   }
   const paths: Partial<Record<Ink, string>> = {};
   for (let y = 0; y < h; y++) {
@@ -94,21 +89,6 @@ export function PixelAvatar({ name, className = 'h-12 w-12' }: { name: string; c
       <Pixels w={16} h={16} layers={layers} className="h-full w-full" />
     </span>
   );
-}
-
-// Quán kéo cửa cuốn, treo biển (trên nền chalk).
-const CLOSED: Rect[] = [
-  [5, 8, 38, 26, 'd'], [8, 11, 32, 23, 'w'],
-  ...[13, 16, 19, 22, 25, 28, 31].map((y): Rect => [8, y, 32, 1, 'l']), [21, 32, 6, 1, 's'],
-  ...[0, 1, 2, 3, 4, 5, 6, 7].flatMap((n): Rect[] => [[4 + n * 5, 1, 5, 7, n % 2 ? 't' : 'b'], [5 + n * 5, 8, 3, 1, n % 2 ? 't' : 'b']]),
-  [18, 12, 1, 3, 'k'], [29, 12, 1, 3, 'k'], [14, 15, 20, 11, 'k'], [15, 16, 18, 9, 'y'],
-  [19, 18, 2, 2, 'k'], [27, 18, 2, 2, 'k'], [21, 22, 6, 1, 'k'], [20, 23, 1, 1, 'k'], [27, 23, 1, 1, 'k'],
-  [2, 34, 44, 1, 'k'],
-];
-
-/** Quán đóng cửa ở trang lỗi (48x36 ô). */
-export function ClosedShop({ className }: { className?: string }) {
-  return <Pixels w={48} h={36} layers={CLOSED} className={className} />;
 }
 
 const JOB: Record<JobType, readonly string[]> = {
