@@ -157,11 +157,15 @@ export function SubmitButton({ children, variant = 'primary', confirm, full = tr
   );
 }
 
-/** Sao chép văn bản vào clipboard (dán vào Zalo). */
+/** Sao chép văn bản vào clipboard (dán vào Zalo). Hai nhãn nằm chồng một ô: nhãn cũ mờ đi rồi nhãn mới hiện, nút không đổi kích thước. */
 export function CopyButton({ text, children = 'Sao chép', variant = 'secondary', full = true }: {
   text: string; children?: ReactNode; variant?: BtnVariant; full?: boolean;
 }) {
   const [done, setDone] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const layer = (on: boolean) =>
+    `col-start-1 row-start-1 inline-flex items-center justify-center gap-2 transition-opacity ${on ? 'delay-75 duration-150' : 'opacity-0 duration-75'}`;
   return (
     <button
       type="button"
@@ -181,20 +185,20 @@ export function CopyButton({ text, children = 'Sao chép', variant = 'secondary'
           ta.remove();
         }
         setDone(true);
-        setTimeout(() => setDone(false), 2000);
+        clearTimeout(timer.current);
+        timer.current = setTimeout(() => setDone(false), 2000);
       }}
     >
-      {done ? (
-        <>
-          <Check className="h-5 w-5" aria-hidden="true" />
-          Đã sao chép
-        </>
-      ) : (
-        <>
+      <span className="grid">
+        <span className={layer(!done)} aria-hidden={done}>
           <Copy className="h-5 w-5" aria-hidden="true" />
           {children}
-        </>
-      )}
+        </span>
+        <span className={layer(done)} aria-hidden={!done}>
+          <Check className="h-5 w-5" aria-hidden="true" />
+          Đã sao chép
+        </span>
+      </span>
     </button>
   );
 }
