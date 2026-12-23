@@ -50,7 +50,7 @@ Thứ tự (chi tiết ở `README.md` mục 2–6):
 2. Tạo `.env.local` từ `.env.example` với giá trị tôi đưa (không in lại anon key trong chat).
 3. (Đã bỏ: không còn Google OAuth, magic link hay Redirect URL. Đăng nhập là 3 nút demo, tài khoản do `seed.sql` tạo; xem `README.md` mục 3.)
 4. `npm run dev`; tôi bấm nút demo ở `/login` để đăng nhập thử.
-5. Deploy Vercel (đã có tại https://safeshift-beta.vercel.app), cập nhật `NEXT_PUBLIC_SITE_URL` nếu đổi domain.
+5. Deploy Vercel (đã có tại https://safeshift-vn.vercel.app), cập nhật `NEXT_PUBLIC_SITE_URL` nếu đổi domain.
 
 ## Bước 4 — Kiểm thử trên giao diện
 
