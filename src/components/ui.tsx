@@ -91,7 +91,7 @@ export function Card({ children, className = '', tab, head }: { children: ReactN
 // 2 và 3 dòng chỉ ở điện thoại; từ `sm` coi như 1 dòng.
 const SKELETON_TITLE = [
   'h-[2.875rem] lg:h-[4.6rem]', 'h-[4.875rem] lg:h-[6.85rem]', 'h-[6.375rem] sm:h-[4.875rem] lg:h-[6.85rem]', 'h-[7.875rem] sm:h-[4.875rem] lg:h-[6.85rem]',
-  'h-[9.375rem] sm:h-[6.375rem] lg:h-[8.6rem]', // có `art`
+  'h-[6.375rem] lg:h-[8.6rem]', // có `art`
 ] as const;
 
 /**
