@@ -3,7 +3,8 @@ import { redirect } from 'next/navigation';
 import { Circle, CircleCheck, LogOut } from 'lucide-react';
 import { deleteAccount } from '@/app/actions';
 import { ActionForm, CopyButton, SubmitButton } from '@/components/client';
-import { PixelAvatar, RoleScene } from '@/components/pixel';
+import { IsoScene } from '@/components/iso';
+import { PixelAvatar } from '@/components/pixel';
 import { Alert, Badge, Card, Check, PageTitle, Stars, btn } from '@/components/ui';
 import { getContext, homeFor } from '@/lib/auth';
 import { AREA_LABEL, FACILITY_STATUS_LABEL, FACILITY_TYPE_LABEL, SITE_URL } from '@/lib/constants';
@@ -40,7 +41,7 @@ function ShopFront({ shop, pinned, jobs }: { shop: PublicFacility; pinned: boole
           <p className="break-words text-base">{shop.address}</p>
           <p className="mt-2"><Badge tone="green">Đã xác minh</Badge></p>
         </div>
-        <RoleScene role="employer" className="hidden w-64 shrink-0 sm:block" />
+        <IsoScene role="employer" className="hidden w-64 shrink-0 sm:block" />
       </div>
       <div className="space-y-6 p-4">
         <div>
@@ -100,7 +101,7 @@ export default async function AccountPage() {
 
   return (
     <div className="space-y-4">
-      <PageTitle art={profile && !shop ? <RoleScene role={profile.role} /> : undefined}>Tài khoản</PageTitle>
+      <PageTitle art={profile && !shop ? <IsoScene role={profile.role} /> : undefined}>Tài khoản</PageTitle>
 
       {profile?.status === 'locked' ? (
         <Alert tone="red"><b>Tài khoản đang bị khóa.</b> Vui lòng liên hệ nhóm vận hành.</Alert>

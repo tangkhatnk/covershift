@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ClipboardList } from 'lucide-react';
-import { JobSprite, RoleScene } from '@/components/pixel';
+import { IsoScene } from '@/components/iso';
+import { JobSprite } from '@/components/pixel';
 import { Alert, Badge, Empty, PageTitle, btn } from '@/components/ui';
 import { ViewSwitch } from '@/components/client';
 import { ItemView, JOB_COLUMNS, JOB_HEADS, jobItem } from '@/components/views';
@@ -37,7 +38,7 @@ export default async function JobsPage({ searchParams }: {
 
   return (
     <div className="space-y-4">
-      <PageTitle sub="Việc làm đều mỗi tuần ở các quán đã xác minh. Hiện chỉ nhận người từ 18 tuổi." art={<RoleScene role="worker" />}>Việc làm lâu dài</PageTitle>
+      <PageTitle sub="Việc làm đều mỗi tuần ở các quán đã xác minh. Hiện chỉ nhận người từ 18 tuổi." art={<IsoScene role="worker" />}>Việc làm lâu dài</PageTitle>
 
       <Link href="/my-applications" className={`${btn('secondary')} sm:w-auto`}>
         <ClipboardList className="h-5 w-5" aria-hidden="true" />
