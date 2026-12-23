@@ -276,7 +276,7 @@ const WIDE_EXACT = new Set(['/terms', '/privacy', '/shifts', '/my-shifts', '/emp
  * Bề rộng nội dung theo đường dẫn: trang rộng (nhiều cột, bảng, danh sách + bản đồ) dùng max-w-6xl, còn lại max-w-3xl;
  * '/' tự dựng bố cục nên không bị khung bao. Trang mới cần rộng thì thêm vào đây, không tự đặt max-w-* bao ngoài.
  */
-function contentWidth(pathname: string) {
+export function contentWidth(pathname: string) {
   const p = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
   if (p === '/' || SELF_LAID_OUT.test(p)) return '';
   const wide = WIDE_EXACT.has(p) || p === '/admin' || p.startsWith('/admin/') || p.startsWith('/shifts/');
