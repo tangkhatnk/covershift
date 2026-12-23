@@ -96,53 +96,19 @@ export function PixelAvatar({ name, className = 'h-12 w-12' }: { name: string; c
   );
 }
 
-const person = (x: number, y: number, hair: readonly string[]): Stamp[] => [{ rows: HEAD, x, y }, { rows: hair, x, y, swap: { H: 'k' } }];
-const cup = (x: number, y: number, steam: Ink): Rect[] => [
-  [x, y, 6, 5, 'w'], [x + 6, y + 1, 2, 3, 'w'], [x + 6, y + 2, 1, 1, steam], [x + 1, y + 1, 4, 1, 's'], [x + 1, y - 3, 1, 2, steam], [x + 3, y - 4, 1, 2, steam],
+// Quán kéo cửa cuốn, treo biển (trên nền chalk).
+const CLOSED: Rect[] = [
+  [5, 8, 38, 26, 'd'], [8, 11, 32, 23, 'w'],
+  ...[13, 16, 19, 22, 25, 28, 31].map((y): Rect => [8, y, 32, 1, 'l']), [21, 32, 6, 1, 's'],
+  ...[0, 1, 2, 3, 4, 5, 6, 7].flatMap((n): Rect[] => [[4 + n * 5, 1, 5, 7, n % 2 ? 't' : 'b'], [5 + n * 5, 8, 3, 1, n % 2 ? 't' : 'b']]),
+  [18, 12, 1, 3, 'k'], [29, 12, 1, 3, 'k'], [14, 15, 20, 11, 'k'], [15, 16, 18, 9, 'y'],
+  [19, 18, 2, 2, 'k'], [27, 18, 2, 2, 'k'], [21, 22, 6, 1, 'k'], [20, 23, 1, 1, 'k'], [27, 23, 1, 1, 'k'],
+  [2, 34, 44, 1, 'k'],
 ];
 
-// Mỗi cảnh tránh màu mảng nền của vai đó ở trang đăng nhập (tím, vàng, mực đậm).
-const SCENE = {
-  // Bưng khay, đồng hồ đứng cạnh: ca làm là một khoảng giờ.
-  worker: [
-    [4, 5, 8, 12, 'w'], [2, 7, 12, 8, 'w'], [3, 6, 10, 10, 'w'], [7, 8, 1, 4, 'k'], [7, 11, 4, 1, 'k'],
-    [15, 17, 3, 8, 'y'], [15, 25, 3, 2, 'c'], [18, 16, 12, 12, 'y'], [30, 17, 5, 3, 'y'], [34, 15, 3, 4, 'c'],
-    [20, 19, 8, 9, 'w'], [20, 16, 1, 3, 'w'], [27, 16, 1, 3, 'w'], [22, 23, 4, 2, 'l'],
-    [19, 28, 4, 5, 'k'], [25, 28, 4, 5, 'k'], [18, 33, 5, 2, 'w'], [25, 33, 5, 2, 'w'],
-    [30, 13, 16, 2, 'l'], ...cup(32, 8, 't'), [41, 8, 4, 5, 'y'], [42, 6, 1, 2, 'w'],
-    ...person(16, 3, HAIR.short), [2, 35, 44, 1, 'd'],
-  ],
-  // Đứng quầy dưới mái hiên.
-  employer: [
-    [5, 8, 2, 16, 'k'], [41, 8, 2, 16, 'k'],
-    ...[0, 1, 2, 3, 4, 5, 6, 7].flatMap((n): Rect[] => [[4 + n * 5, 1, 5, 7, n % 2 ? 'w' : 'b'], [5 + n * 5, 8, 3, 1, n % 2 ? 'w' : 'b']]),
-    [19, 22, 10, 2, 'b'], ...person(16, 9, HAIR.bun), ...cup(8, 18, 'k'),
-    [32, 14, 8, 9, 'k'], [34, 16, 4, 1, 'y'], [34, 18, 4, 1, 'w'], [34, 20, 3, 1, 'w'],
-    [2, 23, 44, 2, 'k'], [3, 25, 42, 10, 'b'], [5, 27, 10, 6, 'd'], [19, 27, 10, 6, 'w'], [33, 27, 10, 6, 'd'],
-    [21, 29, 6, 1, 'k'], [21, 31, 4, 1, 'k'], [2, 35, 44, 1, 'k'],
-  ],
-  // Tai nghe, màn hình có bản đồ và ghim ca.
-  admin: [
-    [5, 20, 14, 9, 'i'], [10, 19, 4, 3, 'c'], ...person(4, 7, HAIR.side),
-    [7, 6, 9, 1, 'y'], [5, 7, 2, 7, 'y'], [16, 7, 2, 7, 'y'], [5, 13, 2, 4, 'w'], [16, 13, 2, 4, 'w'], [13, 18, 4, 1, 'y'],
-    [22, 6, 24, 18, 'w'], [23, 7, 22, 15, 'G'], [23, 7, 6, 15, 'I'], [23, 17, 9, 5, 'I'], [29, 12, 16, 1, 'w'], [37, 7, 1, 15, 'w'],
-    [31, 8, 4, 3, 'b'], [32, 11, 2, 1, 'b'], [40, 14, 4, 3, 'r'], [41, 17, 2, 1, 'r'], [33, 16, 4, 3, 'k'], [34, 19, 2, 1, 'k'],
-    [32, 24, 4, 4, 'l'], [29, 28, 10, 1, 'l'], [2, 29, 44, 2, 'y'], [5, 31, 2, 4, 'y'], [41, 31, 2, 4, 'y'],
-  ],
-  // Quán kéo cửa cuốn, treo biển (trang lỗi, trên nền chalk).
-  closed: [
-    [5, 8, 38, 26, 'd'], [8, 11, 32, 23, 'w'],
-    ...[13, 16, 19, 22, 25, 28, 31].map((y): Rect => [8, y, 32, 1, 'l']), [21, 32, 6, 1, 's'],
-    ...[0, 1, 2, 3, 4, 5, 6, 7].flatMap((n): Rect[] => [[4 + n * 5, 1, 5, 7, n % 2 ? 't' : 'b'], [5 + n * 5, 8, 3, 1, n % 2 ? 't' : 'b']]),
-    [18, 12, 1, 3, 'k'], [29, 12, 1, 3, 'k'], [14, 15, 20, 11, 'k'], [15, 16, 18, 9, 'y'],
-    [19, 18, 2, 2, 'k'], [27, 18, 2, 2, 'k'], [21, 22, 6, 1, 'k'], [20, 23, 1, 1, 'k'], [27, 23, 1, 1, 'k'],
-    [2, 34, 44, 1, 'k'],
-  ],
-} satisfies Record<string, (Rect | Stamp)[]>;
-
-/** Cảnh minh họa một vai trò, hoặc quán đóng cửa ở trang lỗi (48x36 ô). */
-export function RoleScene({ role, className }: { role: keyof typeof SCENE; className?: string }) {
-  return <Pixels w={48} h={36} layers={SCENE[role]} className={className} />;
+/** Quán đóng cửa ở trang lỗi (48x36 ô). */
+export function ClosedShop({ className }: { className?: string }) {
+  return <Pixels w={48} h={36} layers={CLOSED} className={className} />;
 }
 
 const JOB: Record<JobType, readonly string[]> = {
