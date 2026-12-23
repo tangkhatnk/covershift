@@ -23,7 +23,7 @@ const BTN: Record<BtnVariant, string> = {
 /** className cho nút / link dạng nút. `full` = rộng hết khung (mặc định). */
 export function btn(variant: BtnVariant = 'primary', full = true) {
   // Nhấn nút co nhẹ 0.97 trong 120ms (bỏ khi giảm chuyển động hoặc nút bị khóa); liệt kê thuộc tính, không `transition: all`.
-  return `inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-ui px-6 py-2 text-lg font-semibold transition-[color,background-color,border-color,opacity,transform] duration-[120ms] motion-safe:active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 ${
+  return `inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-ui px-6 py-2 text-lg font-semibold transition-[color,background-color,border-color,opacity,transform,filter] duration-[120ms] motion-safe:active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 ${
     full ? 'w-full' : ''
   } ${BTN[variant]}`;
 }

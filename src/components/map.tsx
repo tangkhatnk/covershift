@@ -189,14 +189,15 @@ function Pin({ p, selected, lit, crowded, onPick }: { p: MapPoint; selected: boo
   const narrow = compact || isNum(p.text);
   const c = on ? PIN_ON : PIN[p.tone];
   return (
-    <div className={`flex flex-col items-center ${on ? '-translate-y-1' : ''}`}>
+    // Chọn thì nhấc lên êm; pin đang rút gọn chữ thì lớn dần từ đuôi vì bề ngang đổi ngay (`pin-grow` trong globals.css).
+    <div className={`flex flex-col items-center transition-transform duration-[120ms] ${on ? '-translate-y-1' : ''} ${on && crowded && !isNum(p.text) ? 'pin-grow' : ''}`}>
       <button type="button" aria-label={p.label} aria-pressed={selected} onClick={onPick}
-        className={`relative z-10 min-h-[2.5rem] ${narrow ? 'min-w-[2.5rem]' : 'min-w-[3.5rem]'} rounded-ui px-2 py-1 font-num text-lg font-bold leading-6 tabular after:absolute after:-inset-x-1 after:-inset-y-2 after:content-[''] ${c.bg} ${c.fg} ${c.bd} ${
-          on ? 'border-[3px] shadow-lg' : 'border-2 shadow-md'
+        className={`relative z-10 min-h-[2.5rem] ${narrow ? 'min-w-[2.5rem]' : 'min-w-[3.5rem]'} rounded-ui border-2 px-2 py-1 font-num text-lg font-bold leading-6 tabular transition-[color,background-color,border-color,box-shadow] duration-[120ms] after:absolute after:-inset-x-1 after:-inset-y-2 after:content-[''] ${c.bg} ${c.fg} ${c.bd} ${
+          on ? 'ring-1 ring-brand-deep shadow-lg' : 'shadow-md'
         }`}>
         {compact ? shortText(p.text) : p.text}
       </button>
-      <span aria-hidden="true" className={`-mt-1.5 h-3 w-3 rotate-45 border-b-2 border-r-2 ${c.bg} ${c.bd}`} />
+      <span aria-hidden="true" className={`-mt-1.5 h-3 w-3 rotate-45 border-b-2 border-r-2 transition-[background-color,border-color] duration-[120ms] ${c.bg} ${c.bd}`} />
     </div>
   );
 }
