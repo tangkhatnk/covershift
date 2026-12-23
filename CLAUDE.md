@@ -29,7 +29,7 @@ Hiện trạng (quyết định 17/11/2026): app là **bản mô phỏng**, ch�
 - Thông báo lỗi nghiệp vụ là tiếng Việt trong `raise exception`; `edge_cases.sql` khớp theo chuỗi này → sửa câu chữ thì sửa cả test.
 - Test SQL: hành động và kiểm tra phải là hai câu lệnh riêng (`pg_temp.t_do`), vì một câu không thấy dữ liệu hàm volatile vừa ghi.
 - Server chạy UTC: mọi hiển thị giờ đi qua `src/lib/format.ts`.
-- `'use client'` chỉ còn năm file: `src/components/client.tsx` (có `AppShell`), `src/components/day-story.tsx` (cảnh cuộn ở trang chủ), `src/components/map.tsx` (bản đồ MapLibre, cần trình duyệt), `src/app/confirm/[token]/confirm-form.tsx`, `src/app/error.tsx` (error boundary của Next bắt buộc là Client Component). `/login` là Server Component, không có client Supabase cho đăng nhập.
+- `'use client'` chỉ còn sáu file: `src/components/client.tsx` (có `AppShell`), `src/components/day-story.tsx` (cảnh cuộn ở trang chủ), `src/app/login/login-motion.tsx` (chuyển động ba cảnh ở `/login`; hình vẫn vẽ ở server), `src/components/map.tsx` (bản đồ MapLibre, cần trình duyệt), `src/app/confirm/[token]/confirm-form.tsx`, `src/app/error.tsx` (error boundary của Next bắt buộc là Client Component). `/login` là Server Component, không có client Supabase cho đăng nhập.
 - Next 15: `params` / `searchParams` là `Promise`.
 - Không chạy `next dev` và `next build` cùng lúc (chung thư mục `.next`).
 
@@ -39,7 +39,7 @@ Hiện trạng (quyết định 17/11/2026): app là **bản mô phỏng**, ch�
 - React Bits: chép mã bản TypeScript + Tailwind của từng component cần dùng vào `src/components/`, không chạy `shadcn init`. Component cần thư viện ngoài `gsap` thì hỏi trước.
 - Chỉ import trong Client Component có dùng đến, không đưa vào bundle của trang không dùng. Thêm file `'use client'` mới thì cập nhật danh sách ở mục "Cách làm việc".
 - Được dùng cả ở `/confirm`, `/consent`, `/p`, `/f`, `/s` (chủ dự án cho phép ngày 23/12/2026, bỏ lệnh cấm cũ). Các trang này mở từ trình duyệt nhúng của Zalo/Facebook: nội dung và nút phải dùng được khi hiệu ứng không chạy.
-- `gsap` đã cài (23/12/2026), đang dùng ở `day-story.tsx`. Dọn bằng `gsap.matchMedia()` + `revert()` trong `useEffect`; `@gsap/react` chưa duyệt nên chưa cài.
+- `gsap` đã cài (23/12/2026), đang dùng ở `day-story.tsx` và `login-motion.tsx`. Dọn bằng `gsap.matchMedia()` + `revert()` trong `useEffect`; `@gsap/react` chưa duyệt nên chưa cài.
 - Khi `prefers-reduced-motion: reduce`: bỏ trượt, co giãn và cuộn mượt của Lenis.
 - Trước khi merge: `npx tsc --noEmit`, `next build`, xem trên trình duyệt ở 360, 390, 414px.
 
@@ -60,5 +60,5 @@ npm run dev                     # cần .env.local trỏ tới Supabase thật
 - `supabase/tests/check_before_migration.sql` (trước migration) · `supabase/tests/privileges_check.sql` (sau migration) — chỉ đọc, dán vào SQL Editor
 - `supabase/xoa_du_lieu_demo.sql` — xóa dữ liệu demo theo đúng thứ tự. **Không chạy** khi app còn là bản mô phỏng: xóa user demo thì nút đăng nhập hỏng (khôi phục bằng chạy lại `seed.sql`). Không xóa user demo hàng loạt bằng tay: lỗi khóa ngoại 23503
 - `src/app/actions.ts` — mọi server action (1 action = 1 RPC; ngoại lệ duy nhất là `demoLogin`); đã có sẵn action cho tuyển dụng lâu dài (0003) và thông báo/đánh giá quán (0004)
-- `src/lib/{constants,types,format,auth}.ts` · `src/components/{ui,client}.tsx` · `src/components/views.tsx` + `src/lib/view.ts` (kiểu xem danh sách) · `src/components/pixel.tsx` (hình pixel, avatar) · `tailwind.config.ts` (bảng màu, font) · `PRODUCT.md` (hướng giao diện) · `DESIGN.md` (hệ hình ảnh đang chạy) · `src/app/icon.svg` (biểu tượng trình duyệt)
+- `src/lib/{constants,types,format,auth}.ts` · `src/components/{ui,client}.tsx` · `src/components/views.tsx` + `src/lib/view.ts` (kiểu xem danh sách) · `src/components/pixel.tsx` (hình pixel, avatar) · `src/components/iso.tsx` (cảnh góc xiên ở `/login`) · `tailwind.config.ts` (bảng màu, font) · `PRODUCT.md` (hướng giao diện) · `DESIGN.md` (hệ hình ảnh đang chạy) · `src/app/icon.svg` (biểu tượng trình duyệt)
 - `README.md` (cài đặt, deploy) · `TESTING.md` (A: tự động, B: kịch bản tay)
