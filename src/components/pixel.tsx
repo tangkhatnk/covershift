@@ -129,9 +129,18 @@ const SCENE = {
     [31, 8, 4, 3, 'b'], [32, 11, 2, 1, 'b'], [40, 14, 4, 3, 'r'], [41, 17, 2, 1, 'r'], [33, 16, 4, 3, 'k'], [34, 19, 2, 1, 'k'],
     [32, 24, 4, 4, 'l'], [29, 28, 10, 1, 'l'], [2, 29, 44, 2, 'y'], [5, 31, 2, 4, 'y'], [41, 31, 2, 4, 'y'],
   ],
+  // Quán kéo cửa cuốn, treo biển (trang lỗi, trên nền chalk).
+  closed: [
+    [5, 8, 38, 26, 'd'], [8, 11, 32, 23, 'w'],
+    ...[13, 16, 19, 22, 25, 28, 31].map((y): Rect => [8, y, 32, 1, 'l']), [21, 32, 6, 1, 's'],
+    ...[0, 1, 2, 3, 4, 5, 6, 7].flatMap((n): Rect[] => [[4 + n * 5, 1, 5, 7, n % 2 ? 't' : 'b'], [5 + n * 5, 8, 3, 1, n % 2 ? 't' : 'b']]),
+    [18, 12, 1, 3, 'k'], [29, 12, 1, 3, 'k'], [14, 15, 20, 11, 'k'], [15, 16, 18, 9, 'y'],
+    [19, 18, 2, 2, 'k'], [27, 18, 2, 2, 'k'], [21, 22, 6, 1, 'k'], [20, 23, 1, 1, 'k'], [27, 23, 1, 1, 'k'],
+    [2, 34, 44, 1, 'k'],
+  ],
 } satisfies Record<string, (Rect | Stamp)[]>;
 
-/** Cảnh minh họa một vai trò (48x36 ô). */
+/** Cảnh minh họa một vai trò, hoặc quán đóng cửa ở trang lỗi (48x36 ô). */
 export function RoleScene({ role, className }: { role: keyof typeof SCENE; className?: string }) {
   return <Pixels w={48} h={36} layers={SCENE[role]} className={className} />;
 }
