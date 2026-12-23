@@ -1,5 +1,6 @@
 import { ActionForm, SubmitButton } from '@/components/client';
-import { RoleScene } from '@/components/pixel';
+import { IsoScene } from '@/components/iso';
+import { LoginMotion } from './login-motion';
 import { demoLogin } from '@/app/actions';
 
 // Ba vai trò ngang hàng, mỗi vai một mảng màu: đúng màu dải tiêu đề của vai đó sau khi vào (`.title-band`).
@@ -11,21 +12,23 @@ const ROLES: { who: 'worker' | 'employer' | 'admin'; title: string; label: strin
 
 export function LoginForm() {
   return (
-    <div className="grid flex-1 lg:grid-cols-3">
+    // Từ lg ba cột dùng chung ba hàng (`subgrid`): cảnh và nút thẳng hàng dù tiêu đề dài ngắn khác nhau.
+    <LoginMotion className="grid flex-1 lg:grid-cols-3 lg:grid-rows-[auto_minmax(11rem,1fr)_auto]">
       {ROLES.map((r) => (
-        <section key={r.who} className={`flex flex-col justify-between gap-6 px-4 py-8 lg:px-8 lg:py-12 ${r.panel}`}>
-          <div>
-            <h2 className="font-display text-[2.5rem] font-extrabold leading-[1.15] lg:text-[min(5.5vw,5rem)]">{r.title}</h2>
+        <section key={r.who} className={`grid gap-6 overflow-hidden px-4 py-8 lg:row-span-3 lg:grid-rows-subgrid lg:gap-4 lg:px-8 lg:py-8 ${r.panel}`}>
+          {/* Chữ nằm trên lớp cảnh: đồ rơi xuống đi sau tiêu đề. */}
+          <div className="relative z-10">
+            <h2 className="font-display text-[2.5rem] font-extrabold leading-[1.15] lg:text-[min(3.4vw,5rem)]">{r.title}</h2>
             <p className="mt-2 text-lg lg:mt-4 lg:text-xl">{r.hint}</p>
           </div>
-          {/* Từ lg hình chỉ lấp phần còn trống của cột (h-0 + flex-1), không đẩy nút xuống dưới màn hình. */}
-          <RoleScene role={r.who} className="mx-auto w-full max-w-48 lg:h-0 lg:min-h-44 lg:max-w-[36rem] lg:flex-1" />
+          {/* Neo mép trái của ô. Từ lg hình chỉ lấp phần còn trống của cột (h-0 + min-h-full), không đẩy nút xuống dưới màn hình. */}
+          <IsoScene role={r.who} className="-ml-4 h-56 w-[calc(100%_+_2rem)] lg:-ml-8 lg:h-0 lg:min-h-full lg:w-[calc(100%_+_4rem)]" />
           <ActionForm action={demoLogin} className={`space-y-4 [&_button]:px-4 ${r.button}`}>
             <input type="hidden" name="who" value={r.who} />
             <SubmitButton>{r.label}</SubmitButton>
           </ActionForm>
         </section>
       ))}
-    </div>
+    </LoginMotion>
   );
 }
