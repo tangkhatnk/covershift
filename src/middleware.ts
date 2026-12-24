@@ -1,7 +1,8 @@
 import type { NextRequest } from 'next/server';
 import { updateSession } from '@/lib/supabase/middleware';
 
-// Phải nằm trong `src/` (cùng cấp `app/`): đặt ở gốc repo thì Next bỏ qua mà không báo gì. Build đúng thì có dòng "ƒ Middleware".
+// Phải nằm trong `src/` (cùng cấp `app/`): đặt ở gốc repo thì Next bỏ qua mà không báo gì.
+// Kiểm sau khi build: `.next/server/functions-config-manifest.json` có "/_middleware".
 export async function middleware(request: NextRequest) {
   return updateSession(request);
 }
