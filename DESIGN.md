@@ -140,7 +140,7 @@ Bộ này là bảng màu đã chạy từ 19/11 đến 09/12/2026; các cặp c
 
 **Chữ đọc:** Lexend (biến thiên `wght`, `font-sans`, đặt ở `<body>`). Lexend được thiết kế để tăng tốc độ đọc: nét rộng, khoảng chữ thoáng, dấu tiếng Việt rõ; hợp với chủ quán lớn tuổi đọc ngoài nắng và với học sinh.
 **Tiêu đề và giờ ca:** Bricolage Grotesque (biến thiên `wght`/`wdth`; không nạp trục `opsz` để file latin còn khoảng 78KB thay vì 131KB). `font-display` cho tiêu đề (chữ hơi khít, `-0.01em`); `font-num` cho giờ ca và số liệu, nén hẹp bằng `wdth` 75 để "08:00–12:00" vẫn to mà không xuống dòng ở 360px. Bricolage có chữ số bảng (`tnum`), Lexend thì không: đã đo, `11:11` và `00:00` rộng bằng nhau ở Bricolage, lệch 27px ở Lexend cỡ 64px.
-Cả hai nạp bằng `next/font/google` (`display: 'swap'`, subsets `latin`, `vietnamese`), tự host sau build.
+Phần latin của cả hai nạp bằng `next/font/google`, phần tiếng Việt bằng `next/font/local` từ `src/app/fonts/` (`display: 'swap'`, tự host). Phần tiếng Việt đứng trước trong `tailwind.config.ts`: lấy hết từ Google thì `ă đ ơ ư` kéo thêm hai file latin-ext (67 KB).
 
 Cỡ chữ gốc `html { font-size: 18px }`: `text-base` = 18px, `text-lg` = 20,25px, `text-2xl` = 27px, `text-3xl` = 33,75px, `text-5xl` = 54px, `text-6xl` = 67,5px, `text-sm` = 15,75px.
 

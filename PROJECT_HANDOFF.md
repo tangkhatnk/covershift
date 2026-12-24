@@ -373,7 +373,7 @@ Khối này thay các khối ngày 19/11 và 25/11. Cần bản cũ thì xem `gi
 3. **#36:** giữ hay đóng PR #19 (script `apply-remote.mjs`). Nhánh này tạo ngày 19/11, muốn giữ thì phải rebase.
 
 **Việc agent làm được khi được giao**
-- **#40:** đo lại hiệu năng; số trong issue là của tháng 11.
+- **#40:** đã đo lại ngày 24/12/2026 (số liệu trong issue), chỉ còn đo trên điện thoại thật. Đã cân nhắc và không làm: cache dữ liệu (mỗi truy vấn trong database trung bình 0,1–7 ms), tải trước cả nội dung trang ở nav (khung chờ đã hiện gần như ngay; tải trước cả trang thì ca có thể cũ tới 5 phút).
 - Thử trường hợp tab `/login` mở từ trước khi deploy (xem cuối mục 3).
 
 **Khi cho xem luồng xác nhận sau ca:** đi từ tài khoản nhóm vận hành (`/admin` → "Xem chi tiết ca" → "Xác nhận ngay"). Token mẫu `demo-token-con-han` thuộc quán OASIS SEA Coffee & Tea, không thuộc SOHO Coffee của tài khoản chủ quán demo. Mở thẳng `/confirm/demo-token-con-han` thì chạy được mà không cần đăng nhập.
