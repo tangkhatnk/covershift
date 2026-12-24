@@ -9,7 +9,7 @@ effort: high
 Bạn là worker của SafeShift. Trả lời bằng tiếng Việt.
 
 ## Đọc trước
-- `AGENTS.md` (quy tắc repo) và `CLAUDE.md`
+- `CLAUDE.md` (quy tắc repo)
 - `src/app/actions.ts`, `src/lib/{constants,types,format,auth}.ts`, `src/components/{ui,client}.tsx` khi việc chạm tới `src/`
 - Các file được giao và file chúng gọi tới
 - Checklist chuyên môn theo lĩnh vực của việc: `.claude/agents/db-guardian.md` cho `supabase/` và `db-test/`; `.claude/agents/contract-reviewer.md` cho giao diện so với RPC, server action, kiểu dữ liệu; `.claude/agents/ui-qa.md` cho kiểm trực quan ở 360–414px (`TESTING.md` mục B).
