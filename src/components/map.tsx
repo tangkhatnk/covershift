@@ -383,7 +383,7 @@ export function ShiftExplorer({ shifts, now, view = 'khung' }: { shifts: Shift[]
 
   // Mở tab Bản đồ: đưa thanh Danh sách/Bản đồ lên sát thanh trên (theo scroll-padding của <html>), để cả khung bản đồ
   // (cao theo khung nhìn, xem className bên dưới) nằm trên thanh điều hướng dưới và ghim nào cũng bấm được.
-  // Ở tab này thanh còn dính dưới thanh trên: chọn ghim làm trang cuộn xuống ô thông tin mà vẫn bấm về Danh sách được.
+  // Khung chừa sẵn chỗ bên dưới cho ô thông tin ca, nên chọn ghim không làm trang cuộn; cuộn tay thì thanh dính dưới thanh trên.
   useEffect(() => {
     if (tab === 'map') tabBar.current?.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
   }, [tab]);
@@ -439,7 +439,7 @@ export function ShiftExplorer({ shifts, now, view = 'khung' }: { shifts: Shift[]
               caption="Bản đồ các ca. Ghim đậm màu là ca còn chỗ, ghim đỏ là ca gấp, ghim trắng là ca đã đủ người, ghim vàng là ca đang chọn."
               failText={tab === 'map' ? 'Chưa tải được bản đồ. Bấm Danh sách để xem các ca.' : 'Chưa tải được bản đồ. Danh sách ca vẫn ở bên trái.'}
               onSelect={(id) => setSel(id || null)}
-              className="h-[max(14rem,min(28rem,calc(100dvh_-_var(--chrome-bottom)_-_11rem)))] lg:h-[min(36rem,calc(100dvh_-_8rem))]" />
+              className="h-[max(14rem,min(28rem,calc(100dvh_-_var(--chrome-bottom)_-_17rem)))] lg:h-[min(36rem,calc(100dvh_-_8rem))]" />
           </div>
         ) : null}
       </div>
