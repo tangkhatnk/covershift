@@ -125,13 +125,13 @@ Kiểm trình duyệt tới nay do agent làm trên máy tính (Chromium và Web
 | 1 | Hai trang pháp lý chưa được chủ dự án duyệt; thiếu thông tin liên hệ | Chờ chủ dự án (#38) |
 | 2 | Next 15.5 / React đôi khi nhận xong dữ liệu mà không vẽ lại trang sau khi bấm lọc hoặc chuyển trang. `AppShell` đang vá bằng cách nhắc React mỗi 500ms trong 20 giây (#86) | Đã vá tạm; phản hồi chậm hơn 20 giây thì chưa xử lý. Bỏ khi bản Next mới hết lỗi |
 | 3 | `/shifts/<id lạ>` trả HTTP 200 thay vì 404, vì `loading.tsx` gửi khung chờ trước khi `notFound()` chạy | Chấp nhận: trang vẫn hiện đúng "Không tìm thấy" và đứng sau đăng nhập |
-| 4 | Lỗi hydration React #418 thỉnh thoảng xuất hiện (thấy ở `/p` ngày 25/11, một lần khi làm #71), chưa tìm ra nguyên nhân | Theo dõi (#37) |
+| 4 | Lỗi hydration React #418 thỉnh thoảng xuất hiện (thấy ở `/p` ngày 25/11, một lần khi làm #71), chưa tìm ra nguyên nhân | Theo dõi: ngày 24/12 không gặp lần nào trong 357 lượt tải |
 | 5 | Ca hết giờ mà không ai nhận nằm mãi ở trạng thái `open` trong database (giao diện hiện "Không có người nhận") | Không ảnh hưởng người dùng |
 | 6 | `admin_set_facility_status` nhận cả `pending` nhưng giao diện chỉ có nút "Gỡ cơ sở"; mở lại bằng phiếu xác minh mới | Thiếu nhỏ |
 | 7 | Nhật ký admin hiện khóa `detail` bằng tiếng Anh (`reason`, `note`, `had_backup`) | Thẩm mỹ |
 | 8 | `db-test/run.mjs` có thể in "SYNCHRONOUS TERMINATION NOTICE" khi kết thúc | Vô hại (thư viện `embedded-postgres`) |
 
-Các quan sát nhỏ khác nằm ở #37 và mục "Known gaps" của `DESIGN.md`; nhiều dòng trong #37 đo trước đợt làm lại giao diện 09/12 và 22/12 nên phải đo lại trước khi sửa.
+Các quan sát nhỏ khác nằm ở mục "Known gaps" của `DESIGN.md`. #37 đã đo lại toàn bộ ngày 24/12/2026.
 
 **Không phải lỗi:** `pageerror: [object Event]` khi kiểm tự động ngay sau đăng nhập. Tái hiện được đúng thông báo này bằng cách chặn CSS của bản đồ; trang vẫn hiện đủ. Hai lần gặp trước đó đều do script mở trang khác khi web còn đang chuyển trang. Script nên đợi tới trang của vai (`/shifts`, `/employer`, `/admin`) rồi mới đi tiếp. Chưa thử: tab `/login` mở từ trước một lần deploy rồi mới bấm đăng nhập, nên tránh merge ngay trước lúc cho xem.
 
@@ -372,7 +372,7 @@ Khối này thay các khối ngày 19/11 và 25/11. Cần bản cũ thì xem `gi
 3. **#36:** giữ hay đóng PR #19 (script `apply-remote.mjs`). Nhánh này tạo ngày 19/11, muốn giữ thì phải rebase.
 
 **Việc agent làm được khi được giao**
-- **#37:** đo lại các quan sát nhỏ trên giao diện hiện tại, đóng những dòng đã hết.
+- **#37:** chỉ còn ba phép thử phải đổi dữ liệu hoặc chờ lâu: tài khoản bị khóa, xóa tài khoản, làm mới token sau một giờ. Hai phép đầu ghi lên Supabase thật nên cần chủ dự án cho phép.
 - **#40:** đo lại hiệu năng; số trong issue là của tháng 11.
 - Thử trường hợp tab `/login` mở từ trước khi deploy (xem cuối mục 3).
 

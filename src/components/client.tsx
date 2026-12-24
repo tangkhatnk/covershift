@@ -37,6 +37,12 @@ function RetryStalledNavigation() {
   return null;
 }
 
+/** Đặt tiêu đề tab cho trang "Không tìm thấy" dựng sau khung chờ (`loading.tsx`): lúc đó Next đã gửi `metadata` của trang gốc rồi. */
+export function DocTitle({ title }: { title: string }) {
+  useEffect(() => { document.title = title; }, [title]);
+  return null;
+}
+
 type Action = (prev: ActionState, formData: FormData) => Promise<ActionState>;
 
 const SKIP_TYPES = new Set(['hidden', 'file', 'submit', 'button', 'reset', 'image']);
@@ -410,37 +416,12 @@ export function AppShell({ role, signedIn, unread, userName, homeHref, footer, c
   return (
     <>
       <RetryStalledNavigation />
-      <div data-role={items ? role : undefined} className={`flex min-h-dvh flex-col ${items ? 'shell-pad lg:pl-60' : ''}`}>
-        <header data-chrome className={`surface-dark sticky top-0 z-30 h-14 bg-brand-deep ${items ? 'lg:hidden' : ''}`}>
-          <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-4 lg:px-8">
-            {/* -ml-2 trừ phần đệm px-2 của link (vùng chạm), để chữ logo thẳng lề với nội dung bên dưới */}
-            <Link href={homeHref} className="-ml-2 inline-flex min-h-[3rem] items-center gap-2 rounded-ui px-2 text-xl font-bold text-white"><Mark /></Link>
-            {bare || pathname === '/login' ? null : signedIn ? (
-              <div className="-mr-2 flex items-center">
-                {items && unread != null ? <BellLink unread={unread} pathname={pathname} /> : null}
-                <Link href="/account" className="inline-flex min-h-[3rem] items-center gap-2 rounded-ui px-2 text-base font-semibold text-white">
-                  <CircleUser className="h-6 w-6" aria-hidden="true" />
-                  {userName ?? 'Tài khoản'}
-                </Link>
-              </div>
-            ) : (
-              <Link href="/login" className="inline-flex min-h-[3rem] items-center rounded-ui bg-accent px-4 text-base font-semibold text-ink">
-                Đăng nhập
-              </Link>
-            )}
-          </div>
-        </header>
-
-        {/* Trang chủ không mờ dần: dải đầu brand-deep nối liền thanh trên, mờ vào sẽ nháy trắng. */}
-        <main key={pathname} className={`flex-1 ${mainWidth} ${bare || pathname === '/' ? '' : 'page-enter'}`}>{children}</main>
-
-        <footer data-chrome className={`surface-dark bg-brand-deep text-white ${items ? 'pb-[var(--chrome-bottom)] lg:pb-0' : ''}`}>
-          {footer}
-        </footer>
-      </div>
-
+      {/* Rail đứng trước nội dung trong DOM để thứ tự Tab khớp với mắt nhìn; link đầu tiên cho người dùng bàn phím nhảy qua rail. */}
       {items ? (
         <>
+          <a href="#noi-dung" data-chrome className="sr-only hidden rounded-ui bg-accent text-base font-semibold text-ink focus:not-sr-only focus:!fixed focus:!left-4 focus:!top-4 focus:z-40 focus:!px-4 focus:!py-3 lg:block">
+            Bỏ qua điều hướng
+          </a>
           <aside data-chrome data-rail className="surface-dark fixed inset-y-0 left-0 z-30 hidden w-60 flex-col overflow-y-auto bg-brand-deep text-white lg:flex">
             <Link href={homeHref} className="m-4 inline-flex min-h-[3rem] items-center gap-2 rounded-ui px-2 text-xl font-bold text-white"><Mark /></Link>
             <nav aria-label="Điều hướng chính" className="flex-1 px-4">
@@ -477,35 +458,65 @@ export function AppShell({ role, signedIn, unread, userName, homeHref, footer, c
               </form>
             </div>
           </aside>
-
-          <nav
-            data-chrome
-            aria-label="Điều hướng chính"
-            className="surface-dark fixed inset-x-0 bottom-0 z-30 bg-brand-deep pb-[env(safe-area-inset-bottom)] lg:hidden"
-          >
-            <ul className="flex h-[4.5rem]">
-              {items.map((it) => (
-                <li key={it.href} className="min-w-0 flex-auto">
-                  <Link
-                    href={it.href}
-                    aria-current={it.href === current ? 'page' : undefined}
-                    className={`flex h-full flex-col items-center justify-start whitespace-nowrap px-1 pt-2 text-center text-sm font-semibold leading-tight ${
-                      it.href === current ? 'bg-accent text-ink' : 'text-white'
-                    }`}
-                  >
-                    <it.icon className="h-6 w-6" aria-hidden="true" />
-                    {it.label}
-                  </Link>
-                </li>
-              ))}
-              {more ? (
-                <li className="min-w-0 flex-auto">
-                  <MoreMenu items={more} pathname={pathname} active={moreActive} />
-                </li>
-              ) : null}
-            </ul>
-          </nav>
         </>
+      ) : null}
+      <div data-role={items ? role : undefined} className={`flex min-h-dvh flex-col ${items ? 'shell-pad lg:pl-60' : ''}`}>
+        <header data-chrome className={`surface-dark sticky top-0 z-30 h-14 bg-brand-deep ${items ? 'lg:hidden' : ''}`}>
+          <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-4 lg:px-8">
+            {/* -ml-2 trừ phần đệm px-2 của link (vùng chạm), để chữ logo thẳng lề với nội dung bên dưới */}
+            <Link href={homeHref} className="-ml-2 inline-flex min-h-[3rem] items-center gap-2 rounded-ui px-2 text-xl font-bold text-white"><Mark /></Link>
+            {bare || pathname === '/login' ? null : signedIn ? (
+              <div className="-mr-2 flex items-center">
+                {items && unread != null ? <BellLink unread={unread} pathname={pathname} /> : null}
+                <Link href="/account" className="inline-flex min-h-[3rem] items-center gap-2 rounded-ui px-2 text-base font-semibold text-white">
+                  <CircleUser className="h-6 w-6" aria-hidden="true" />
+                  {userName ?? 'Tài khoản'}
+                </Link>
+              </div>
+            ) : (
+              <Link href="/login" className="inline-flex min-h-[3rem] items-center rounded-ui bg-accent px-4 text-base font-semibold text-ink">
+                Đăng nhập
+              </Link>
+            )}
+          </div>
+        </header>
+
+        {/* Trang chủ không mờ dần: dải đầu brand-deep nối liền thanh trên, mờ vào sẽ nháy trắng. */}
+        <main key={pathname} id="noi-dung" tabIndex={-1} className={`flex-1 focus-visible:!outline-none ${mainWidth} ${bare || pathname === '/' ? '' : 'page-enter'}`}>{children}</main>
+
+        <footer data-chrome className={`surface-dark bg-brand-deep text-white ${items ? 'pb-[var(--chrome-bottom)] lg:pb-0' : ''}`}>
+          {footer}
+        </footer>
+      </div>
+
+      {items ? (
+        <nav
+          data-chrome
+          aria-label="Điều hướng chính"
+          className="surface-dark fixed inset-x-0 bottom-0 z-30 bg-brand-deep pb-[env(safe-area-inset-bottom)] lg:hidden"
+        >
+          <ul className="flex h-[4.5rem]">
+            {items.map((it) => (
+              <li key={it.href} className="min-w-0 flex-auto">
+                <Link
+                  href={it.href}
+                  aria-current={it.href === current ? 'page' : undefined}
+                  className={`flex h-full flex-col items-center justify-start whitespace-nowrap px-1 pt-2 text-center text-sm font-semibold leading-tight ${
+                    it.href === current ? 'bg-accent text-ink' : 'text-white'
+                  }`}
+                >
+                  <it.icon className="h-6 w-6" aria-hidden="true" />
+                  {it.label}
+                </Link>
+              </li>
+            ))}
+            {more ? (
+              <li className="min-w-0 flex-auto">
+                <MoreMenu items={more} pathname={pathname} active={moreActive} />
+              </li>
+            ) : null}
+          </ul>
+        </nav>
       ) : null}
     </>
   );

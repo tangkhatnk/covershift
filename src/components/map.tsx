@@ -108,6 +108,8 @@ function useBaseMap(lazy: boolean) {
           // Một ngón tay cuộn trang, hai ngón mới kéo bản đồ: bản đồ không "nuốt" cuộn trang trên điện thoại.
           cooperativeGestures: true,
           locale: {
+            'NavigationControl.ZoomIn': 'Phóng to',
+            'NavigationControl.ZoomOut': 'Thu nhỏ',
             'CooperativeGesturesHandler.MobileHelpText': 'Dùng hai ngón tay để di chuyển bản đồ',
             'CooperativeGesturesHandler.WindowsHelpText': 'Giữ Ctrl và cuộn để phóng to bản đồ',
             'CooperativeGesturesHandler.MacHelpText': 'Giữ ⌘ và cuộn để phóng to bản đồ',
@@ -137,7 +139,7 @@ function MapFrame({ base, className, label, failText, children }: {
 }) {
   return (
     <div ref={base.frame} role="group" aria-label={label}
-      className={`relative overflow-hidden rounded-ui border border-rule bg-chalk ${className} [&_.maplibregl-ctrl-attrib-inner]:!py-1 [&_.maplibregl-ctrl-attrib-inner]:!text-sm [&_.maplibregl-ctrl-group_button]:!h-12 [&_.maplibregl-ctrl-group_button]:!w-12`}>
+      className={`relative overflow-hidden rounded-ui border border-rule bg-chalk ${className} [&_.maplibregl-ctrl-attrib-inner]:!py-1 [&_.maplibregl-ctrl-attrib-inner]:!text-sm [&_.maplibregl-ctrl-group_button]:!h-12 [&_.maplibregl-ctrl-group_button]:!w-12 [&_.maplibregl-ctrl-group_button:focus-visible]:!-outline-offset-2 [&_.maplibregl-ctrl-group_button:focus-visible]:![box-shadow:none] [&_.maplibregl-ctrl-group_button:focus-visible]:![outline:3px_solid_rgb(var(--c-brand-deep))] ${base.status === 'ready' ? '' : '[&_.maplibregl-control-container]:hidden'}`}>
       <div ref={base.box} className="h-full w-full" />
       {base.status !== 'ready' ? (
         <div role="status" className="absolute inset-0 grid place-items-center bg-chalk p-4 text-center text-base text-ink-soft">
@@ -338,13 +340,13 @@ export function ShiftMap({ points, selectedId, onSelect, highlightId, fitIds, cl
               onPick={() => pick(p.id === sel ? '' : p.id)} />, el, p.id) : null;
         })}
       </MapFrame>
-      {caption ? <p className="mt-2 text-sm text-ink-soft">{caption}</p> : null}
       {selected ? (
         <div ref={panel} role="status" className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-ui border border-rule bg-white p-4">
           <p className="min-w-0 flex-1 text-base text-ink">{selected.label}</p>
           {selected.href ? <Link href={selected.href} className={btn('primary', false)}>Xem ca</Link> : null}
         </div>
       ) : null}
+      {caption ? <p className="mt-2 text-sm text-ink-soft">{caption}</p> : null}
     </div>
   );
 }
@@ -381,6 +383,7 @@ export function ShiftExplorer({ shifts, now, view = 'khung' }: { shifts: Shift[]
 
   // Mở tab Bản đồ: đưa thanh Danh sách/Bản đồ lên sát thanh trên (theo scroll-padding của <html>), để cả khung bản đồ
   // (cao theo khung nhìn, xem className bên dưới) nằm trên thanh điều hướng dưới và ghim nào cũng bấm được.
+  // Khung chừa sẵn chỗ bên dưới cho ô thông tin ca, nên chọn ghim không làm trang cuộn; cuộn tay thì thanh dính dưới thanh trên.
   useEffect(() => {
     if (tab === 'map') tabBar.current?.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
   }, [tab]);
@@ -397,7 +400,7 @@ export function ShiftExplorer({ shifts, now, view = 'khung' }: { shifts: Shift[]
     <div className="space-y-4">
       {unmapped > 0 ? <p className="text-base text-ink-soft">{unmapped} ca chưa có vị trí trên bản đồ.</p> : null}
       {hasMap ? (
-        <div ref={tabBar} role="group" aria-label="Cách xem" className="grid grid-cols-2 gap-0 rounded-ui border-2 border-brand lg:hidden">
+        <div ref={tabBar} role="group" aria-label="Cách xem" className={`grid grid-cols-2 gap-0 rounded-ui border-2 border-brand lg:hidden ${tab === 'map' ? 'sticky top-16 z-20' : ''}`}>
           {(['list', 'map'] as const).map((t) => (
             <button key={t} type="button" aria-pressed={tab === t} onClick={() => go(t)}
               className={`min-h-[3rem] rounded-ui px-2 text-lg font-semibold transition-colors focus-visible:-outline-offset-4 ${tab === t ? 'bg-brand text-white' : 'bg-white text-brand hover:bg-brand-tint'}`}>
@@ -436,7 +439,7 @@ export function ShiftExplorer({ shifts, now, view = 'khung' }: { shifts: Shift[]
               caption="Bản đồ các ca. Ghim đậm màu là ca còn chỗ, ghim đỏ là ca gấp, ghim trắng là ca đã đủ người, ghim vàng là ca đang chọn."
               failText={tab === 'map' ? 'Chưa tải được bản đồ. Bấm Danh sách để xem các ca.' : 'Chưa tải được bản đồ. Danh sách ca vẫn ở bên trái.'}
               onSelect={(id) => setSel(id || null)}
-              className="h-[max(14rem,min(28rem,calc(100dvh_-_var(--chrome-bottom)_-_11rem)))] lg:h-[min(36rem,calc(100dvh_-_8rem))]" />
+              className="h-[max(14rem,min(28rem,calc(100dvh_-_var(--chrome-bottom)_-_17rem)))] lg:h-[min(36rem,calc(100dvh_-_8rem))]" />
           </div>
         ) : null}
       </div>
