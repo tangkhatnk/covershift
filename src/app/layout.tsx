@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { cookies } from 'next/headers';
 import { Bricolage_Grotesque, Lexend } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { AppShell, ThemeToggle } from '@/components/client';
 import { APP_NAME, DISCLAIMER, NO_FEE } from '@/lib/constants';
@@ -12,9 +13,19 @@ import type { MyNotifications } from '@/lib/types';
 // Font tự host qua next/font (tải lúc build, không gọi CDN khi người dùng mở trang).
 // Lexend: chữ đọc, nét rộng và thoáng, dễ đọc cho người lớn tuổi ngoài nắng và cho học sinh. Không có chữ số bảng (tnum),
 // nên giờ ca và số liệu dùng `font-num` (= Bricolage, xem --font-num trong globals.css).
-const sans = Lexend({ subsets: ['latin', 'vietnamese'], variable: '--font-sans', display: 'swap' });
+const sans = Lexend({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 // Bricolage Grotesque: tiêu đề và giờ ca; có chữ số bảng, trục độ rộng (wdth) để giờ ca nén hẹp mà vẫn to.
-const display = Bricolage_Grotesque({ subsets: ['latin', 'vietnamese'], axes: ['wdth'], variable: '--font-display', display: 'swap' });
+const display = Bricolage_Grotesque({ subsets: ['latin'], axes: ['wdth'], variable: '--font-display', display: 'swap' });
+// Phần chữ tiếng Việt của hai phông trên, đứng trước chúng trong tailwind.config.ts. CSS của Google xếp file latin-ext sau file
+// tiếng Việt, nên nếu lấy từ đó thì "ă đ ơ ư" kéo thêm hai file latin-ext (67 KB). next/font bắt buộc viết thẳng chuỗi, không dùng biến.
+const sansVi = localFont({
+  src: './fonts/lexend-vietnamese.woff2', weight: '100 900', variable: '--font-sans-vi', display: 'swap', adjustFontFallback: false,
+  declarations: [{ prop: 'unicode-range', value: 'U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB' }],
+});
+const displayVi = localFont({
+  src: './fonts/bricolage-grotesque-vietnamese.woff2', weight: '200 800', variable: '--font-display-vi', display: 'swap', adjustFontFallback: false,
+  declarations: [{ prop: 'font-stretch', value: '75% 100%' }, { prop: 'unicode-range', value: 'U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB' }],
+});
 
 export const metadata: Metadata = {
   title: { default: `${APP_NAME}: ca làm ngắn hạn ở Vũng Tàu`, template: `%s · ${APP_NAME}` },
@@ -44,7 +55,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const theme = jar.get('theme')?.value === 'bien-nang' ? 'bien-nang' : undefined;
   const role = profile && profile.status === 'active' ? profile.role : null;
   return (
-    <html lang="vi" data-theme={theme} className={`${sans.variable} ${display.variable}`}>
+    <html lang="vi" data-theme={theme} className={`${sans.variable} ${display.variable} ${sansVi.variable} ${displayVi.variable}`}>
       <body className="font-sans">
         <AppShell
           role={role}
