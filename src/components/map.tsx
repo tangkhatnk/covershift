@@ -447,15 +447,21 @@ export function ShiftExplorer({ shifts, now, view = 'khung' }: { shifts: Shift[]
   );
 }
 
-/** Tự làm mới dữ liệu trang theo chu kỳ (chỉ khi tab đang hiện) và có nút làm mới tay. */
+/** Có ô chữ nào khác giá trị lúc trang tải không. Ô ẩn, checkbox và radio không bao giờ khác. */
+const hasDraft = () =>
+  [...document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('main input, main textarea')].some((f) => f.value !== f.defaultValue);
+
+/** Tự làm mới dữ liệu trang theo chu kỳ (chỉ khi tab đang hiện và không có chữ đang gõ dở) và có nút làm mới tay. */
 export function LiveRefresh({ intervalMs = 30000 }: { intervalMs?: number }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [last, setLast] = useState<number | null>(null);
+  const [paused, setPaused] = useState(false);
   // router.refresh() không cho biết khi nào xong, nên ghi mốc ngay lúc yêu cầu làm mới.
   // Chỉ lần bấm tay mới qua `start`: tự làm mới chạy ngầm, nút không mờ và không quay.
   const run = (manual = false) => {
     setLast(Date.now());
+    setPaused(false);
     if (manual) start(() => router.refresh());
     else router.refresh();
   };
@@ -466,8 +472,10 @@ export function LiveRefresh({ intervalMs = 30000 }: { intervalMs?: number }) {
   const lastRef = useRef(0);
   lastRef.current = last ?? lastRef.current;
   useEffect(() => {
-    const tick = () => { if (document.visibilityState === 'visible') runRef.current(); };
-    const onVisible = () => { if (document.visibilityState === 'visible' && Date.now() - lastRef.current >= intervalMs) runRef.current(); };
+    // Sau một lần deploy, router.refresh() tải lại cả trang và xóa chữ đang gõ, nên còn chữ dở thì đợi chu kỳ sau.
+    const auto = () => { if (hasDraft()) setPaused(true); else runRef.current(); };
+    const tick = () => { if (document.visibilityState === 'visible') auto(); };
+    const onVisible = () => { if (document.visibilityState === 'visible' && Date.now() - lastRef.current >= intervalMs) auto(); };
     const t = setInterval(tick, intervalMs);
     document.addEventListener('visibilitychange', onVisible);
     return () => { clearInterval(t); document.removeEventListener('visibilitychange', onVisible); };
@@ -477,7 +485,7 @@ export function LiveRefresh({ intervalMs = 30000 }: { intervalMs?: number }) {
     // đổi "--:--" thành giờ thật không làm đổi chiều cao. Nút là ghost để không tranh với hành động chính của trang.
     <div className="flex h-12 items-center justify-between gap-2">
       <p aria-live="off" className="min-w-0 flex-1 text-sm leading-snug text-ink-soft">
-        <span className="whitespace-nowrap">Tự cập nhật</span> <span aria-hidden="true" className="max-sm:hidden">·</span>{' '}
+        <span className="whitespace-nowrap">{paused ? 'Tạm dừng khi đang gõ' : 'Tự cập nhật'}</span> <span aria-hidden="true" className="max-sm:hidden">·</span>{' '}
         <span className="tabular max-sm:block">{last ? fmtTime(new Date(last).toISOString()) : '--:--'}</span>
       </p>
       <button type="button" onClick={() => run(true)} disabled={pending} className={`${btn('ghost', false)} !px-2`}>
