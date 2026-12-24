@@ -368,17 +368,17 @@ Khối này thay các khối ngày 19/11 và 25/11. Cần bản cũ thì xem `gi
 | `0007_noi_luu_tru_tu_18_tuoi.sql` | 23/12/2026 | Nơi lưu trú từ 18 tuổi; thông báo `shift_backup_promoted` |
 
 **Việc còn lại, chờ chủ dự án**
-1. **#39:** chạy tay `TESTING.md` mục B trên điện thoại thật và trong Zalo. Ưu tiên B1 (luồng chính), B6 (xác nhận sau ca), B4 (số điện thoại). Dữ liệu bị đổi khi thử sẽ về như cũ sau 03:00.
+1. **#39:** chạy tay `TESTING.md` mục B trên điện thoại thật và trong Zalo. Ưu tiên B1 (luồng chính), B6 (xác nhận sau ca), B4 (số điện thoại). Làm cùng lúc phần đo tốc độ bằng 4G (danh sách trong bình luận của issue). Dữ liệu bị đổi khi thử sẽ về như cũ sau 03:00.
 2. **#38:** trả lời các câu hỏi ở cuối mục này; đọc duyệt `/terms`, `/privacy` và cho thông tin liên hệ. **Không bịa tên pháp nhân, địa chỉ, email, số điện thoại.**
 3. **#36:** giữ hay đóng PR #19 (script `apply-remote.mjs`). Nhánh này tạo ngày 19/11, muốn giữ thì phải rebase.
 
 **Việc agent làm được khi được giao**
-- **#40:** đã đo lại ngày 24/12/2026 (số liệu trong issue), chỉ còn đo trên điện thoại thật. Đã cân nhắc và không làm: cache dữ liệu (mỗi truy vấn trong database trung bình 0,1–7 ms), tải trước cả nội dung trang ở nav (khung chờ đã hiện gần như ngay; tải trước cả trang thì ca có thể cũ tới 5 phút).
 - Thử trường hợp tab `/login` mở từ trước khi deploy (xem cuối mục 3).
 
 **Khi cho xem luồng xác nhận sau ca:** đi từ tài khoản nhóm vận hành (`/admin` → "Xem chi tiết ca" → "Xác nhận ngay"). Token mẫu `demo-token-con-han` thuộc quán OASIS SEA Coffee & Tea, không thuộc SOHO Coffee của tài khoản chủ quán demo. Mở thẳng `/confirm/demo-token-con-han` thì chạy được mà không cần đăng nhập.
 
 **Lưu ý kỹ thuật**
+- Hiệu năng đã đo lại ngày 24/12/2026 (#40, đã đóng; số liệu trong issue). Đã cân nhắc và không làm: cache dữ liệu (mỗi truy vấn trong database trung bình 0,1–7 ms), tải trước cả nội dung trang ở nav (khung chờ đã hiện gần như ngay; tải trước cả trang thì ca có thể cũ tới 5 phút).
 - Đăng xuất chỉ thu hồi phiên trên máy đó (`signOut({ scope: 'local' })`, #24), vì tài khoản demo dùng chung.
 - `getClaims()` thay `getUser()`: phiên bị thu hồi ở thiết bị khác vẫn qua bước giao diện đến khi token hết hạn (tối đa 1 giờ). Quyền thật vẫn ở RLS và RPC.
 - Lịch làm mới ban đêm xóa và tạo lại 20 user demo: ai đang đăng nhập phải bấm nút demo lại.
