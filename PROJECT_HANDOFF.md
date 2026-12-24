@@ -130,7 +130,7 @@ Kiểm trình duyệt tới nay do agent làm trên máy tính (Chromium và Web
 | 6 | `admin_set_facility_status` nhận cả `pending` nhưng giao diện chỉ có nút "Gỡ cơ sở"; mở lại bằng phiếu xác minh mới | Thiếu nhỏ |
 | 7 | Nhật ký admin hiện khóa `detail` bằng tiếng Anh (`reason`, `note`, `had_backup`) | Thẩm mỹ |
 | 8 | `db-test/run.mjs` có thể in "SYNCHRONOUS TERMINATION NOTICE" khi kết thúc | Vô hại (thư viện `embedded-postgres`) |
-| 9 | Đo bằng trình duyệt tự động thì thỉnh thoảng một yêu cầu tới trang do Vercel dựng không có trả lời (nút đăng nhập đứng ở "Đang gửi…") | Ngày 24/12, đo từ một máy: trong Chromium 9 trên khoảng 4.250 lượt; ngoài trình duyệt 0 trên 3.326; chạy trên máy 0 trên hơn 12.000, kể cả khi hủy tải giữa chừng. Nhiều khả năng do kết nối của máy đo, chưa chứng minh được. Gặp thì tải lại trang |
+| 9 | Thỉnh thoảng một yêu cầu tới trang do Vercel dựng không có trả lời (nút đăng nhập đứng ở "Đang gửi…") | Ngày 24/12, đo từ một máy: tải trang trong Chromium 9 trên khoảng 4.250 lượt; đăng nhập 1 trên khoảng 130 khi middleware không chạy, 6 trên khoảng 130 khi middleware chạy ở mọi yêu cầu (nên nay nó bỏ qua lúc đăng nhập); ngoài trình duyệt 0 trên 3.326; chạy trên máy 0 trên hơn 12.000. Chưa rõ nguyên nhân gốc. Gặp thì tải lại trang |
 
 Các quan sát nhỏ khác nằm ở mục "Known gaps" của `DESIGN.md`. #37 đã đo lại toàn bộ ngày 24/12/2026.
 
@@ -244,7 +244,7 @@ Trình duyệt ─► Next.js (Server Component đọc, Server Action ghi; anon 
              └─ Trigger/constraint = chặn lần hai (kể cả service-role)
 ```
 - Web **không có** service-role key và không có biến môi trường bí mật.
-- `src/middleware.ts` chỉ làm mới cookie phiên, chạy bằng Node.js. File phải nằm trong `src/`: đặt ở gốc repo thì Next bỏ qua mà không báo (đã bị vậy tới 24/12/2026); bỏ qua `/confirm`, `/consent`. Phân quyền thật nằm ở database; `requireRole()` chỉ để điều hướng.
+- `src/middleware.ts` chỉ làm mới cookie phiên khi mở trang và chuyển trang, không chạy cho server action. File phải nằm trong `src/`: tới 24/12/2026 nó nằm ở gốc repo nên Next bỏ qua, và sau 1 giờ người dùng bị đá về `/login` khoảng 1 trên 4 lượt; bỏ qua `/confirm`, `/consent`. Phân quyền thật nằm ở database; `requireRole()` chỉ để điều hướng.
 
 ### Cấu trúc thư mục
 ```
