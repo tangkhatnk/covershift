@@ -25,8 +25,8 @@ export default {
         rule: { DEFAULT: c('rule'), strong: c('rule-strong') }, // viền hairline / viền ô nhập
       },
       fontFamily: {
-        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'], // Lexend: chữ đọc
-        display: ['var(--font-display)', 'var(--font-sans)', 'system-ui', 'sans-serif'], // Bricolage Grotesque: tiêu đề
+        sans: ['var(--font-sans-vi)', 'var(--font-sans)', 'system-ui', 'sans-serif'], // Lexend: chữ đọc
+        display: ['var(--font-display-vi)', 'var(--font-display)', 'var(--font-sans-vi)', 'var(--font-sans)', 'system-ui', 'sans-serif'], // Bricolage Grotesque: tiêu đề
         num: ['var(--font-num)', 'system-ui', 'sans-serif'], // giờ ca, số liệu (chữ số bảng cố định)
       },
       // Hai mức bo: `ui` cho nút, ô nhập, mô-đun; huy hiệu (Badge) là viên tròn `rounded-full` như nhãn dán.

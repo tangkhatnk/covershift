@@ -24,7 +24,7 @@
   --chrome-top: 3.5rem; /* thanh trên (điện thoại) */
   --chrome-bottom: calc(4.5rem + env(safe-area-inset-bottom)); /* thanh điều hướng dưới + vùng an toàn */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* cùng đường cong với `transition` mặc định của Tailwind (tailwind.config.ts) */
-  --font-num: var(--font-display); /* giờ ca: Bricolage Grotesque có chữ số bảng, Lexend thì không */
+  --font-num: var(--font-display-vi), var(--font-display); /* giờ ca: Bricolage Grotesque có chữ số bảng, Lexend thì không */
 }
 /* Bộ màu "Biển & Nắng": cùng tên token, `layout.tsx` gắn `data-theme` từ cookie `theme` (nút ở chân trang). */
 [data-theme="bien-nang"] {
