@@ -64,7 +64,7 @@ spacing:
 
 # Design System: SafeShift
 
-Tài liệu này **mô tả** hệ hình ảnh đang chạy trong mã (đọc từ `tailwind.config.ts`, `src/app/globals.css`, `src/app/layout.tsx`, `src/components/{ui,client,map}.tsx`, `src/app/page.tsx`). Quy tắc bắt buộc nằm ở `AGENTS.md` mục 18-24; hướng sản phẩm ở `PRODUCT.md`. Khi mâu thuẫn, `AGENTS.md` thắng. Sidecar `.impeccable/design.json` của hướng cũ đã bỏ; muốn có lại thì chạy `/impeccable extract` trên mã hiện tại.
+Tài liệu này **mô tả** hệ hình ảnh đang chạy trong mã (đọc từ `tailwind.config.ts`, `src/app/globals.css`, `src/app/layout.tsx`, `src/components/{ui,client,map}.tsx`, `src/app/page.tsx`). Quy tắc bắt buộc khi sửa mã nằm ở `CLAUDE.md`; hướng sản phẩm ở `PRODUCT.md`. Khi mâu thuẫn, `CLAUDE.md` thắng. Sidecar `.impeccable/design.json` của hướng cũ đã bỏ; muốn có lại thì chạy `/impeccable extract` trên mã hiện tại.
 
 ## Overview
 
