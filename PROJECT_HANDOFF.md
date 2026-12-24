@@ -134,7 +134,9 @@ Kiểm trình duyệt tới nay do agent làm trên máy tính (Chromium và Web
 
 Các quan sát nhỏ khác nằm ở mục "Known gaps" của `DESIGN.md`. #37 đã đo lại toàn bộ ngày 24/12/2026.
 
-**Không phải lỗi:** `pageerror: [object Event]` khi kiểm tự động ngay sau đăng nhập. Tái hiện được đúng thông báo này bằng cách chặn CSS của bản đồ; trang vẫn hiện đủ. Hai lần gặp trước đó đều do script mở trang khác khi web còn đang chuyển trang. Script nên đợi tới trang của vai (`/shifts`, `/employer`, `/admin`) rồi mới đi tiếp. Chưa thử: tab `/login` mở từ trước một lần deploy rồi mới bấm đăng nhập, nên tránh merge ngay trước lúc cho xem.
+**Không phải lỗi:** `pageerror: [object Event]` khi kiểm tự động ngay sau đăng nhập. Tái hiện được đúng thông báo này bằng cách chặn CSS của bản đồ; trang vẫn hiện đủ. Hai lần gặp trước đó đều do script mở trang khác khi web còn đang chuyển trang. Script nên đợi tới trang của vai (`/shifts`, `/employer`, `/admin`) rồi mới đi tiếp.
+
+**Tab `/login` mở từ trước một lần deploy:** đăng nhập được (thử 24/12/2026, tab từ ba bản build cũ bấm vào web thật, đủ ba vai: Chromium 9/9, WebKit 6/6 trên hai bản). Mã của server action không đổi giữa các bản; sau khi đăng nhập Next tự tải lại cả trang để sang bản mới. Chỉ khi `demoLogin` bị đổi tên hay chuyển file thì tab cũ ra "Trang bị lỗi", bấm "Thử lại" là đăng nhập được.
 
 ---
 
@@ -373,7 +375,7 @@ Khối này thay các khối ngày 19/11 và 25/11. Cần bản cũ thì xem `gi
 3. **#36:** giữ hay đóng PR #19 (script `apply-remote.mjs`). Nhánh này tạo ngày 19/11, muốn giữ thì phải rebase.
 
 **Việc agent làm được khi được giao**
-- Thử trường hợp tab `/login` mở từ trước khi deploy (xem cuối mục 3).
+- **#37:** thỉnh thoảng một lượt tải trang bị treo, chưa rõ nguyên nhân (bảng lỗi ở mục 3). Cần đo từ mạng khác hoặc xem log Vercel.
 
 **Khi cho xem luồng xác nhận sau ca:** đi từ tài khoản nhóm vận hành (`/admin` → "Xem chi tiết ca" → "Xác nhận ngay"). Token mẫu `demo-token-con-han` thuộc quán OASIS SEA Coffee & Tea, không thuộc SOHO Coffee của tài khoản chủ quán demo. Mở thẳng `/confirm/demo-token-con-han` thì chạy được mà không cần đăng nhập.
 
