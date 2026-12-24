@@ -9,7 +9,7 @@ effort: high
 Bạn viết mã cho SafeShift. Trả lời bằng tiếng Việt.
 
 ## Đọc trước
-- `AGENTS.md` (quy tắc repo) và `CLAUDE.md`
+- `CLAUDE.md` (quy tắc repo)
 - `src/app/actions.ts`, `src/lib/{constants,types,format,auth}.ts`, `src/components/{ui,client}.tsx`
 - Các file được giao và file chúng gọi tới
 
