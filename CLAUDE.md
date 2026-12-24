@@ -4,7 +4,7 @@ Web app kết nối ca làm ngắn hạn giữa cơ sở dịch vụ nhỏ ở V
 Bối cảnh đầy đủ, lịch sử và các quyết định: đọc `PROJECT_HANDOFF.md` trước khi làm bất cứ việc gì.
 
 ## Hiện trạng
-Các mốc deploy 20/11, đợt chạy 21–22/11 và demo 26/11/2026 đã qua; chưa có mốc mới. Ổn định vẫn quan trọng hơn tính năng mới. Việc còn lại: `PROJECT_HANDOFF.md` mục 7.
+Các mốc deploy 20/11, đợt chạy 21–22/11 và demo 26/11/2026 đã qua; mốc tiếp theo chưa được ghi lại, cần thì hỏi chủ dự án. Ổn định vẫn quan trọng hơn tính năng mới. Việc còn lại: `PROJECT_HANDOFF.md` mục 7.
 
 Theo quyết định 17/11/2026, app là **bản mô phỏng**, chỉ dùng dữ liệu mẫu, không người thật. Đã deploy production ở https://safeshift-vn.vercel.app (Vercel project `safeshift`; merge vào `main` là tự deploy). Đăng nhập chỉ bằng 3 nút demo ở `/login` (và 2 nút "Thử vai" cuối trang chủ) qua server action `demoLogin` (mật khẩu chung công khai, đặt bởi `seed.sql`); đã bỏ Google OAuth và magic link. Không đưa dữ liệu thật vào project này.
 
