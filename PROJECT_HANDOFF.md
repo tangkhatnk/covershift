@@ -221,7 +221,7 @@ Chỉ thị: "khỏi giới hạn, cứ làm hết mình"; chủ dự án đã d
 Chủ dự án yêu cầu làm lại toàn bộ giao diện theo hướng mới hẳn, bỏ "Biển & Nắng" (19/11) và các luật hình ảnh đi kèm. Hướng mới lấy từ đồ dùng học trò: giấy trắng xanh lạnh, mực tím (`brand`), bút dạ quang (`accent`, chỉ làm nền sau chữ mực), lề đỏ (`danger`), bút bi xanh (`info`); font Lexend (chữ đọc) và Bricolage Grotesque (tiêu đề, giờ ca); bo `rounded-ui` 10px, huy hiệu tròn. Hình đặc trưng: thước giờ 24 tiếng (`DayRuler`) trên mọi thẻ ca, tô sẵn khung 06:00–22:00; ô ly có dấu tick (`SlotStrip`); trang chủ mở bằng tuần thời khóa biểu mẫu. Bỏ nền WebGL của hero (`hero-fx.tsx`, `public/fx/`). Tên token giữ nguyên nên mọi trang đổi theo. Chi tiết: `DESIGN.md`; quy tắc: `AGENTS.md` mục 19–22.
 
 ### Giả định chưa được kiểm chứng [CHƯA KIỂM]
-- Migration, phân quyền và seed **đã chạy được trên Supabase thật** (mục 7). Còn một điểm chưa kiểm ở đó: `delete from auth.users` trong `delete_my_account()` giả định role `postgres` của Supabase có quyền này.
+- (Đã kiểm) Migration, phân quyền và seed chạy được trên Supabase thật (mục 7). Khóa và xóa tài khoản (`delete_my_account()`) cũng đã thử ở đó ngày 24/12/2026 trên một người làm mẫu: xóa sạch, không còn dữ liệu mồ côi.
 - Gói miễn phí Supabase tạm dừng project sau ~1 tuần không truy cập (**chưa tra cứu lại**).
 - Resend gói miễn phí cần tên miền đã xác minh mới gửi cho người nhận tùy ý (**chưa tra cứu lại**).
 
@@ -243,7 +243,7 @@ Trình duyệt ─► Next.js (Server Component đọc, Server Action ghi; anon 
              └─ Trigger/constraint = chặn lần hai (kể cả service-role)
 ```
 - Web **không có** service-role key và không có biến môi trường bí mật.
-- `middleware.ts` chỉ làm mới cookie phiên; bỏ qua `/confirm`, `/consent`. Phân quyền thật nằm ở database; `requireRole()` chỉ để điều hướng.
+- `src/middleware.ts` chỉ làm mới cookie phiên (trước 24/12/2026 file nằm ở gốc repo nên Next chưa từng chạy nó); bỏ qua `/confirm`, `/consent`. Phân quyền thật nằm ở database; `requireRole()` chỉ để điều hướng.
 
 ### Cấu trúc thư mục
 ```
@@ -372,7 +372,6 @@ Khối này thay các khối ngày 19/11 và 25/11. Cần bản cũ thì xem `gi
 3. **#36:** giữ hay đóng PR #19 (script `apply-remote.mjs`). Nhánh này tạo ngày 19/11, muốn giữ thì phải rebase.
 
 **Việc agent làm được khi được giao**
-- **#37:** chỉ còn ba phép thử phải đổi dữ liệu hoặc chờ lâu: tài khoản bị khóa, xóa tài khoản, làm mới token sau một giờ. Hai phép đầu ghi lên Supabase thật nên cần chủ dự án cho phép.
 - **#40:** đo lại hiệu năng; số trong issue là của tháng 11.
 - Thử trường hợp tab `/login` mở từ trước khi deploy (xem cuối mục 3).
 

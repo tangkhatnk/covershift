@@ -2,10 +2,10 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { ShieldCheck } from 'lucide-react';
 import { demoLogin } from '@/app/actions';
-import { ActionForm, SubmitButton } from '@/components/client';
+import { ActionForm, Flash, SubmitButton } from '@/components/client';
 import { DayStory } from '@/components/day-story';
 import { ShiftMap, type MapPoint } from '@/components/map';
-import { Alert, ShiftCard, btn } from '@/components/ui';
+import { ShiftCard, btn } from '@/components/ui';
 import { getContext, homeFor } from '@/lib/auth';
 import { APP_NAME, JOB_LABEL, NO_FEE } from '@/lib/constants';
 import { fmtTime, vnDateInput } from '@/lib/format';
@@ -143,7 +143,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       {/* Dải đầu cùng nền với thanh trên và rail của app (như PublicBand ở /f, /s). */}
       <section className="surface-dark flex min-h-[calc(100svh-3.5rem)] flex-col bg-brand-deep text-white">
         <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between gap-8 px-4 pb-8 pt-4 lg:px-8 lg:pb-12">
-          {sp['da-xoa'] ? <Alert tone="green">Đã xóa tài khoản và toàn bộ dữ liệu của bạn.</Alert> : null}
+          {sp['da-xoa'] ? <Flash param="da-xoa">Đã xóa tài khoản và toàn bộ dữ liệu của bạn.</Flash> : null}
           <div className="relative flex flex-1 flex-col pb-4 pt-10">
             <div aria-hidden="true" className="tabular absolute inset-0 font-num text-base font-semibold text-brand-tint">
               {[6, 8, 10, 12, 14, 16, 18, 20, 22].map((h) => (
