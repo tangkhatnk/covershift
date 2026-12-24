@@ -37,6 +37,12 @@ function RetryStalledNavigation() {
   return null;
 }
 
+/** Đặt tiêu đề tab cho trang "Không tìm thấy" dựng sau khung chờ (`loading.tsx`): lúc đó Next đã gửi `metadata` của trang gốc rồi. */
+export function DocTitle({ title }: { title: string }) {
+  useEffect(() => { document.title = title; }, [title]);
+  return null;
+}
+
 type Action = (prev: ActionState, formData: FormData) => Promise<ActionState>;
 
 const SKIP_TYPES = new Set(['hidden', 'file', 'submit', 'button', 'reset', 'image']);
