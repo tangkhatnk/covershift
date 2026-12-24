@@ -136,9 +136,10 @@ Các quan sát nhỏ khác nằm ở mục "Known gaps" của `DESIGN.md`. #37 �
 
 **Không phải lỗi:** `pageerror: [object Event]` khi kiểm tự động ngay sau đăng nhập. Tái hiện được đúng thông báo này bằng cách chặn CSS của bản đồ; trang vẫn hiện đủ. Hai lần gặp trước đó đều do script mở trang khác khi web còn đang chuyển trang. Script nên đợi tới trang của vai (`/shifts`, `/employer`, `/admin`) rồi mới đi tiếp.
 
-**Tab `/login` mở từ trước một lần deploy:** đăng nhập được (thử 24/12/2026, tab từ ba bản build cũ bấm vào web thật, đủ ba vai: Chromium 9/9, WebKit 6/6 trên hai bản). Mã của server action không đổi giữa các bản; sau khi đăng nhập Next tự tải lại cả trang để sang bản mới. Chỉ khi `demoLogin` bị đổi tên hay chuyển file thì tab cũ ra "Trang bị lỗi", bấm "Thử lại" là đăng nhập được.
-
-**Tab "Tìm ca" mở từ trước một lần deploy:** cũng chạy (thử 24/12/2026, cùng cách, ba bản cũ trên Chromium, hai bản trên WebKit): bấm nav, mở một ca, chuông, nút Làm mới và bản đồ đều được, web tự tải lại cả trang một lần. Để yên thì lần tự cập nhật kế tiếp (tối đa 30 giây) tự tải lại trang; ai đang xem bản đồ sẽ bị đưa về Danh sách một lần. Nếu file bản đồ của bản cũ không còn thì hiện "Chưa tải được bản đồ" cho tới lần tự tải lại đó. Chưa bấm "Nhận ca" thật từ tab cũ, chỉ so thấy mã server action ở trang ca giống nhau giữa các bản.
+**Tab mở từ trước một lần deploy** (thử 24/12/2026, tab từ các bản build cũ, mọi request sau đó đi vào web thật; Chromium và WebKit, cả ba vai):
+- **Xem và chuyển trang: chạy.** Nav, mở ca, chuông, nút Làm mới, bản đồ đều được; web tự tải lại cả trang một lần để sang bản mới. `/shifts` và `/admin` tự tải lại ở lần tự cập nhật kế tiếp (tối đa 30 giây), nên ai đang xem bản đồ ở `/shifts` bị đưa về Danh sách, và **ghi chú đang gõ dở ở "Người chính báo bận" (`/admin`) bị mất**.
+- **Gửi form: tùy mã server action.** Mã được trộn với một khóa ngẫu nhiên nằm trong cache build; Next đổi khóa sau 14 ngày hoặc khi mất cache (`encryption-utils-server.js`). Khóa chưa đổi thì nút đăng nhập ở tab cũ vẫn chạy (form khác chưa gửi thật, chỉ so mã). Khóa đã đổi thì form ở tab cũ, kể cả nút đăng nhập, ra "Trang bị lỗi"; bấm "Thử lại" thì trang tải lại và gửi được, nhưng **chữ đã gõ mất hết**. Web thật đổi khóa ở lần deploy #109 (24/12/2026), nên lần đổi kế tiếp là lần deploy đầu tiên từ khoảng 07/01/2027, sớm hơn nếu mất cache. Tránh merge sát giờ cho xem.
+- **Chưa sửa.** Cách chặn từ gốc: chủ dự án đặt biến môi trường `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` cố định trên Vercel (đã thử trên máy: mã giữ nguyên dù mất cache). Không ghi khóa vào repo.
 
 ---
 
