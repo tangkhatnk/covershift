@@ -183,7 +183,7 @@ Các quan sát nhỏ khác nằm ở mục "Known gaps" của `DESIGN.md`. #37 �
 | G20 | Tài khoản admin không tự xóa/tự khóa được trong app; tạo admin bằng SQL `make_admin()` (bản mô phỏng: `admin@demo.safeshift.test` do seed tạo, xem D2) | An toàn vận hành |
 | G21 | Khu vực: Bãi Trước, Bãi Sau, Thắng Tam, Trung tâm, **Rạch Dừa**, Khác | Đề bài ghi "…" — Rạch Dừa là agent tự thêm |
 | G22 | Khung giờ rảnh: 6 ô (ngày thường/cuối tuần × sáng/chiều/tối) | Đề bài chỉ ghi "khung giờ rảnh" |
-| G23 | Next.js **15.5.29** + Tailwind **3.4.19**, không dùng bản mới hơn | Chọn bản agent nắm chắc; ưu tiên ổn định |
+| G23 | Next.js **15.5.31** + Tailwind **3.4.19**, không dùng bản mới hơn | Chọn bản agent nắm chắc; ưu tiên ổn định |
 
 ### Giả định mới, chưa xác nhận, theo chỉ thị chủ dự án 19/11/2026 (tuyển dụng lâu dài, migration `0003`)
 Chỉ thị: thêm "tuyển dụng lâu dài" (tin + đơn ứng tuyển) và cho phép SĐT hai bên lộ qua một RPC riêng. Các điểm dưới do agent chính chốt, chủ dự án có thể đổi:
@@ -231,7 +231,7 @@ Chủ dự án yêu cầu làm lại toàn bộ giao diện theo hướng mới 
 ## 5. TECHNICAL INFORMATION
 
 ### Công nghệ (phiên bản đã cài, khóa trong `package.json`)
-Next.js 15.5.29 · React 19 · TypeScript 5.9.3 · Tailwind 3.4.19 · `@supabase/ssr` 0.12.7 · `@supabase/supabase-js` 2.119.0 · Node 24.16 trên máy (yêu cầu ≥ 20). Test DB: `embedded-postgres` (Postgres 18.6) + `pg`.
+Next.js 15.5.31 · React 19 · TypeScript 5.9.3 · Tailwind 3.4.19 · `@supabase/ssr` 0.12.7 · `@supabase/supabase-js` 2.119.0 · Node 24.16 trên máy (yêu cầu ≥ 20). Test DB: `embedded-postgres` (Postgres 18.6) + `pg`.
 
 ### Kiến trúc
 ```
