@@ -130,8 +130,7 @@ Kiểm trình duyệt tới nay do agent làm trên máy tính (Chromium và Web
 | 6 | `admin_set_facility_status` nhận cả `pending` nhưng giao diện chỉ có nút "Gỡ cơ sở"; mở lại bằng phiếu xác minh mới | Thiếu nhỏ |
 | 7 | Nhật ký admin hiện khóa `detail` bằng tiếng Anh (`reason`, `note`, `had_backup`) | Thẩm mỹ |
 | 8 | `db-test/run.mjs` có thể in "SYNCHRONOUS TERMINATION NOTICE" khi kết thúc | Vô hại (thư viện `embedded-postgres`) |
-| 9 | `middleware.ts` nằm ở gốc repo nên Next bỏ qua. Token hết hạn (sau 1 giờ) thì mỗi lượt tải trang lại xin token mới mà không lưu | Người dùng vẫn đăng nhập bình thường (thử 26 giây). Đã chuyển vào `src/` ở #101 rồi gỡ ở #102 vì lúc đó nghi nó làm treo đăng nhập (dòng 10). Bản chạy bằng Node.js nằm ở nhánh `fix/auth-session-refresh-node`, chưa merge |
-| 10 | Thỉnh thoảng một yêu cầu tới trang do máy chủ dựng trên Vercel không có trả lời (nút đăng nhập đứng ở "Đang gửi…") | Đo ngày 24/12 từ một máy: tải trang 6 trên khoảng 1.400 lượt, đăng nhập 1 trên 77 khi không có middleware; file tĩnh 0 trên khoảng 1.360; chạy trên máy 0 trên 849. Chưa rõ nguyên nhân. Gặp thì tải lại trang |
+| 9 | Đo bằng trình duyệt tự động thì thỉnh thoảng một yêu cầu tới trang do Vercel dựng không có trả lời (nút đăng nhập đứng ở "Đang gửi…") | Ngày 24/12, đo từ một máy: trong Chromium 9 trên khoảng 4.250 lượt; ngoài trình duyệt 0 trên 3.326; chạy trên máy 0 trên hơn 12.000, kể cả khi hủy tải giữa chừng. Nhiều khả năng do kết nối của máy đo, chưa chứng minh được. Gặp thì tải lại trang |
 
 Các quan sát nhỏ khác nằm ở mục "Known gaps" của `DESIGN.md`. #37 đã đo lại toàn bộ ngày 24/12/2026.
 
@@ -245,7 +244,7 @@ Trình duyệt ─► Next.js (Server Component đọc, Server Action ghi; anon 
              └─ Trigger/constraint = chặn lần hai (kể cả service-role)
 ```
 - Web **không có** service-role key và không có biến môi trường bí mật.
-- `middleware.ts` để làm mới cookie phiên, nhưng **hiện không chạy**: Next chỉ nhận file này trong `src/` (bảng lỗi ở mục 3); bỏ qua `/confirm`, `/consent`. Phân quyền thật nằm ở database; `requireRole()` chỉ để điều hướng.
+- `src/middleware.ts` chỉ làm mới cookie phiên, chạy bằng Node.js. File phải nằm trong `src/`: đặt ở gốc repo thì Next bỏ qua mà không báo (đã bị vậy tới 24/12/2026); bỏ qua `/confirm`, `/consent`. Phân quyền thật nằm ở database; `requireRole()` chỉ để điều hướng.
 
 ### Cấu trúc thư mục
 ```
