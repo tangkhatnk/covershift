@@ -419,7 +419,7 @@ export function AppShell({ role, signedIn, unread, userName, homeHref, footer, c
       {/* Rail đứng trước nội dung trong DOM để thứ tự Tab khớp với mắt nhìn; link đầu tiên cho người dùng bàn phím nhảy qua rail. */}
       {items ? (
         <>
-          <a href="#noi-dung" data-chrome className="sr-only hidden rounded-ui bg-accent px-4 text-base font-semibold text-ink focus:not-sr-only focus:!fixed focus:!left-4 focus:!top-4 focus:z-40 focus:!px-4 focus:!py-3 lg:block">
+          <a href="#noi-dung" data-chrome className="sr-only hidden rounded-ui bg-accent text-base font-semibold text-ink focus:not-sr-only focus:!fixed focus:!left-4 focus:!top-4 focus:z-40 focus:!px-4 focus:!py-3 lg:block">
             Bỏ qua điều hướng
           </a>
           <aside data-chrome data-rail className="surface-dark fixed inset-y-0 left-0 z-30 hidden w-60 flex-col overflow-y-auto bg-brand-deep text-white lg:flex">
