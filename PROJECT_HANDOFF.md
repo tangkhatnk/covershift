@@ -10,7 +10,9 @@ Tài liệu bàn giao cho AI agent tiếp theo (Claude Code). Viết ngày **16/
 - **[CHƯA KIỂM]** — đã viết mã nhưng chưa từng chạy thật.
 - **[KHÔNG CÓ DỮ LIỆU]** — không xuất hiện trong bất kỳ trao đổi nào; đừng suy đoán.
 
-Nguồn của tài liệu này chỉ là **một phiên làm việc duy nhất** (16/11/2026). Agent trước không có quyền xem các cuộc trao đổi nào khác của chủ dự án.
+Bản đầu viết từ **một phiên làm việc duy nhất** (16/11/2026). Mục 0, 3 và 7 được viết lại ngày **24/12/2026** theo mã trên `main`, danh sách PR và issue. Các mục còn lại chủ yếu là bản ghi từ tháng 11: chỗ nào mâu thuẫn thì tin `CLAUDE.md` và mã nguồn.
+
+`AGENTS.md` đã bị xóa ngày 16/12/2026 (#68). Chỗ nào dưới đây còn ghi "`AGENTS.md` mục …" là dẫn chiếu cũ; quy tắc đang dùng nằm ở `CLAUDE.md`.
 
 ---
 
@@ -19,11 +21,11 @@ Nguồn của tài liệu này chỉ là **một phiên làm việc duy nhất**
 | | |
 |---|---|
 | Thư mục dự án | `/Users/macpro/Desktop/Project/startup` |
-| Hạn chót | Deploy ổn định **trước 20/11/2026**. Chạy **21–22/11**. Demo **26/11**. Theo quyết định 17/11/2026, app là **bản mô phỏng**: đợt 21–22/11 không dùng người thật, chỉ dữ liệu mẫu. |
-| Hiện trạng | **25/11/2026: `main` = `2537cea` (#48) lúc viết dòng này; trạng thái và việc còn lại ở đầu mục 7. (Tạm dừng 19/11/2026 khi `main` = `d5eaeef`.)** **17/11: migration đã áp lên Supabase thật (85/85 test đạt trên Supabase lúc đó; nay có 86 test).** Web đã deploy production tại https://safeshift-vn.vercel.app (Vercel project `safeshift`, team `safeshift`, nối GitHub: merge vào `main` là tự deploy; biến `NEXT_PUBLIC_*` đã đặt). Đăng nhập chỉ bằng 3 nút demo ở `/login` (server action `demoLogin`, mật khẩu chung công khai đặt bởi `seed.sql`); đã bỏ Google OAuth và magic link. **19/11: `0003` và `0004` đã áp, seed mới đã chạy (xem mục 7). 18/11: đã chạy lại `seed.sql` trên Supabase thật (16/16 user demo có mật khẩu; 3 tài khoản của nút demo đăng nhập được qua Supabase Auth). Chưa chạy tay `TESTING.md` mục B trên trình duyệt.** |
-| Việc gấp nhất | Demo **26/11**: chủ dự án kiểm tay `TESTING.md` mục B trên điện thoại thật (#39), chốt #36, #38, #40; chạy lại `seed.sql` ngay trước buổi demo. Chi tiết ở khối "Cập nhật 25/11/2026" đầu mục 7. |
+| Các mốc đã qua | Deploy trước 20/11/2026 · đợt chạy 21–22/11 · demo 26/11. **[KHÔNG CÓ DỮ LIỆU]** về kết quả buổi demo và về mốc tiếp theo. |
+| Hiện trạng (24/12/2026) | `main` = `4c473dd` (#96), đã deploy tại https://safeshift-vn.vercel.app. App là **bản mô phỏng**, chỉ dùng dữ liệu mẫu. Migration `0001` đến `0007` đều đã áp lên Supabase thật. Đăng nhập chỉ bằng 3 nút demo ở `/login`. Không có mã dở dang; PR duy nhất còn mở là #19 (draft). |
+| Việc tiếp theo | Đang chờ chủ dự án: #39 (kiểm tay trên điện thoại thật và trong Zalo), #38 (câu hỏi nghiệp vụ, thông tin liên hệ), #36 (PR #19). Chi tiết ở mục 7. |
 
-Lệnh kiểm tra nhanh trạng thái (đều đã chạy đạt lúc bàn giao):
+Lệnh kiểm tra nhanh trạng thái (kết quả mong đợi ghi ở `CLAUDE.md`):
 
 ```bash
 npm run test:db
@@ -102,40 +104,36 @@ SafeShift: web app kết nối ca làm ngắn hạn giữa cơ sở dịch vụ 
 
 ## 3. CURRENT STATUS
 
-### Đã hoàn thành
+### Đã hoàn thành (24/12/2026)
 | Hạng mục | Trạng thái |
 |---|---|
-| `supabase/migrations/0001_init.sql` (15 bảng, 16 enum, trigger, 64 hàm, RLS mọi bảng, phân quyền) | **[ĐÃ KIỂM]** chạy sạch trên Postgres 18.6 nhúng |
-| `supabase/seed.sql` (1 admin, 5 quán, 10 người làm trong đó 3 người dưới 18, 12 ca đủ trạng thái) | **[ĐÃ KIỂM]** |
-| `supabase/tests/edge_cases.sql` | **[ĐÃ KIỂM]** 86/86 đạt trên Postgres nhúng; trên Supabase thật 85/85 đạt ngày 17/11 (trước khi thêm test 11b) |
-| `db-test/race.mjs` — 3 người giành 1 chỗ dự phòng trên 3 kết nối | **[ĐÃ KIỂM]** 5/5 lần: đúng 1 người được |
-| Khung Next.js: cấu hình, middleware, client Supabase, `lib/`, `components/`, `actions.ts`, layout, trang chủ, đăng nhập demo | **[ĐÃ KIỂM]** `tsc` sạch, `next build` thành công; đã deploy Vercel |
-| Trang người làm: `/register/*`, `/shifts`, `/shifts/[id]`, `/my-shifts`, `/profile`, `/account` | Build được. **[CHƯA KIỂM]** trên trình duyệt |
-| Trang admin: `/admin`, `/admin/facilities`, `/admin/workers`, `/admin/reports`, `/admin/kpi` (+CSV), `/admin/audit` | Build được. **[CHƯA KIỂM]** trên trình duyệt |
-| Trang chủ quán + công khai: `/employer`, `/employer/new-shift`, `/employer/shifts/[id]`, `/confirm/[token]`, `/consent/[token]`, `/p/[slug]` | Build được; đã rà 6 file này. **[CHƯA KIỂM]** trên trình duyệt |
-| `/terms`, `/privacy` | Agent chính viết lúc ~21:15. Build được. **[CHƯA KIỂM]** trên trình duyệt. **Chưa có thông tin liên hệ/tên đơn vị** — đang ghi "liên hệ nhóm vận hành qua kênh đã thông báo khi đăng ký" |
-| `README.md`, `TESTING.md` | Xong |
-| `supabase/functions/shift-reminders/index.ts` (nhắc ca qua email) | Viết xong. **[CHƯA KIỂM]** — chưa deploy, chưa chạy lần nào. Mặc định tắt |
+| Database: migration `0001` đến `0007`, `seed.sql`, `tests/edge_cases.sql`, `db-test/` | **[ĐÃ KIỂM]** 24/12/2026: `npm run test:db` ra 375/375, `privileges_check` 0 dòng SAI/KIỂM, tái chạy ĐẠT, 5/5 lượt chạy đua, dọn demo ĐẠT. Cả bảy migration đã áp lên Supabase thật (bảng ở mục 7) |
+| Dữ liệu mẫu tự làm mới | Hàm `_reset_demo()`; pg_cron đặt lịch chạy lúc 03:00 giờ Việt Nam mỗi đêm (`0005`, dữ liệu hiện khai ở `0006`). **[ĐÃ KIỂM]** chạy thành công cả 9 đêm từ 16/12 đến 24/12/2026. Không cần chạy `seed.sql` bằng tay trước mỗi lần cho xem |
+| Người làm: tìm ca, nhận ca, ca của tôi, hồ sơ dạng portfolio, việc làm lâu dài, đơn ứng tuyển, thông báo | Đang chạy trên production |
+| Chủ quán: trang quán, đăng ca, chi tiết ca, tin tuyển dụng, xác nhận sau ca | Đang chạy trên production |
+| Nhóm vận hành: điều phối, cơ sở, người làm, báo cáo, đánh giá, tin tuyển dụng, KPI (+CSV), nhật ký | Đang chạy trên production |
+| Trang công khai: `/confirm`, `/consent`, `/p`, `/f`, `/s` | Đang chạy trên production; chưa thử trong Zalo/Facebook thật |
+| Giao diện "Thời khóa biểu", mỗi vai một màu, hai bộ màu, cảnh pixel góc xiên, chuyển động GSAP ở `/` và `/login` | Mô tả đầy đủ ở `DESIGN.md` |
+| `/terms`, `/privacy` | Có trên production. **Chủ dự án chưa đọc duyệt**, chưa có thông tin liên hệ; không phải văn bản do luật sư soạn |
+| `supabase/functions/shift-reminders` (nhắc ca qua email) | Viết xong, mặc định tắt. **[CHƯA KIỂM]**: chưa deploy, chưa chạy lần nào |
 
-### Chưa thực hiện
-1. ~~Hai trang `/terms`, `/privacy`~~ — **đã viết** (xem bảng trên). Nội dung do agent soạn theo hành vi thật của hệ thống; **chủ dự án chưa đọc duyệt** và đây không phải văn bản do luật sư soạn.
-2. ~~Tạo Supabase project, deploy Vercel~~ — đã xong (17/11). Không còn cấu hình Google OAuth (đã bỏ). `seed.sql` đã chạy lại trên Supabase thật (18/11), user demo có mật khẩu.
-3. Chưa chạy bất kỳ luồng nào trên trình duyệt (kịch bản tay ở `TESTING.md` mục B chưa ai chạy).
-4. ~~`git init`~~ — đã xong; repo `tangkhatnk/covershift`, làm việc theo `AGENTS.md` mục 6.
-5. ~~Giao diện cho action `hideComment`~~ — đã có nút ẩn/hiện nhận xét ở `/employer/shifts/[id]` cho nhóm vận hành.
-6. ~~Rà soát mã 6 file của subagent thứ ba~~ — đã rà.
+Kiểm trình duyệt tới nay do agent làm trên máy tính (Chromium và WebKit, bề rộng điện thoại đến desktop), theo từng PR. Chưa có ai ghi lại kết quả chạy trọn `TESTING.md` mục B.
 
 ### Lỗi và vấn đề tồn đọng đã biết
 | # | Vấn đề | Mức độ |
 |---|---|---|
-| 1 | Nội dung hai trang pháp lý chưa được chủ dự án duyệt; thiếu thông tin liên hệ | Cần duyệt trước demo |
-| 2 | (đã hết) README liệt kê hai trang pháp lý — nay đã khớp | — |
-| 3 | Người làm chưa được duyệt vẫn thấy nút "Nhận ca này" ở `/shifts/[id]`; bấm thì database từ chối bằng thông báo tiếng Việt | Thẩm mỹ; an toàn |
-| 4 | `primaryBusy` trả về dạng "lỗi" (khung đỏ) khi ca không có người dự phòng, dù sự cố đã được ghi thành công | Chủ ý: đây là cảnh báo cần hành động |
-| 5 | Ca đã hết giờ mà không ai nhận sẽ nằm mãi ở trạng thái `open` trong database (giao diện hiện "Không có người nhận") | Không ảnh hưởng đợt chạy; KPI vẫn đúng |
-| 6 | `admin_set_facility_status` nhận cả `pending` nhưng giao diện chỉ có nút "Gỡ" | Thiếu nhỏ |
-| 7 | `db-test/run.mjs` in dòng "SYNCHRONOUS TERMINATION NOTICE" khi kết thúc | Vô hại (thư viện `embedded-postgres`) |
-| 8 | Chân trang nhật ký admin hiện khóa `detail` bằng tiếng Anh (`reason`, `note`, `had_backup`) | Thẩm mỹ |
+| 1 | Hai trang pháp lý chưa được chủ dự án duyệt; thiếu thông tin liên hệ | Chờ chủ dự án (#38) |
+| 2 | Next 15.5 / React đôi khi nhận xong dữ liệu mà không vẽ lại trang sau khi bấm lọc hoặc chuyển trang. `AppShell` đang vá bằng cách nhắc React mỗi 500ms trong 20 giây (#86) | Đã vá tạm; phản hồi chậm hơn 20 giây thì chưa xử lý. Bỏ khi bản Next mới hết lỗi |
+| 3 | `/shifts/<id lạ>` trả HTTP 200 thay vì 404, vì `loading.tsx` gửi khung chờ trước khi `notFound()` chạy | Chấp nhận: trang vẫn hiện đúng "Không tìm thấy" và đứng sau đăng nhập |
+| 4 | Lỗi hydration React #418 thỉnh thoảng xuất hiện (thấy ở `/p` ngày 25/11, một lần khi làm #71), chưa tìm ra nguyên nhân | Theo dõi (#37) |
+| 5 | Ca hết giờ mà không ai nhận nằm mãi ở trạng thái `open` trong database (giao diện hiện "Không có người nhận") | Không ảnh hưởng người dùng |
+| 6 | `admin_set_facility_status` nhận cả `pending` nhưng giao diện chỉ có nút "Gỡ cơ sở"; mở lại bằng phiếu xác minh mới | Thiếu nhỏ |
+| 7 | Nhật ký admin hiện khóa `detail` bằng tiếng Anh (`reason`, `note`, `had_backup`) | Thẩm mỹ |
+| 8 | `db-test/run.mjs` có thể in "SYNCHRONOUS TERMINATION NOTICE" khi kết thúc | Vô hại (thư viện `embedded-postgres`) |
+
+Các quan sát nhỏ khác nằm ở #37 và mục "Known gaps" của `DESIGN.md`; nhiều dòng trong #37 đo trước đợt làm lại giao diện 09/12 và 22/12 nên phải đo lại trước khi sửa.
+
+**Không phải lỗi:** `pageerror: [object Event]` khi kiểm tự động ngay sau đăng nhập. Tái hiện được đúng thông báo này bằng cách chặn CSS của bản đồ; trang vẫn hiện đủ. Hai lần gặp trước đó đều do script mở trang khác khi web còn đang chuyển trang. Script nên đợi tới trang của vai (`/shifts`, `/employer`, `/admin`) rồi mới đi tiếp. Chưa thử: tab `/login` mở từ trước một lần deploy rồi mới bấm đăng nhập, nên tránh merge ngay trước lúc cho xem.
 
 ---
 
@@ -223,12 +221,7 @@ Chỉ thị: "khỏi giới hạn, cứ làm hết mình"; chủ dự án đã d
 Chủ dự án yêu cầu làm lại toàn bộ giao diện theo hướng mới hẳn, bỏ "Biển & Nắng" (19/11) và các luật hình ảnh đi kèm. Hướng mới lấy từ đồ dùng học trò: giấy trắng xanh lạnh, mực tím (`brand`), bút dạ quang (`accent`, chỉ làm nền sau chữ mực), lề đỏ (`danger`), bút bi xanh (`info`); font Lexend (chữ đọc) và Bricolage Grotesque (tiêu đề, giờ ca); bo `rounded-ui` 10px, huy hiệu tròn. Hình đặc trưng: thước giờ 24 tiếng (`DayRuler`) trên mọi thẻ ca, tô sẵn khung 06:00–22:00; ô ly có dấu tick (`SlotStrip`); trang chủ mở bằng tuần thời khóa biểu mẫu. Bỏ nền WebGL của hero (`hero-fx.tsx`, `public/fx/`). Tên token giữ nguyên nên mọi trang đổi theo. Chi tiết: `DESIGN.md`; quy tắc: `AGENTS.md` mục 19–22.
 
 ### Giả định chưa được kiểm chứng [CHƯA KIỂM]
-- Migration chạy được trên **Supabase thật**. Mới chỉ chạy trên Postgres 18 nhúng với schema `auth` giả lập. Điểm rủi ro cụ thể:
-  - `delete from auth.users` trong `delete_my_account()` — giả định role `postgres` của Supabase có quyền này.
-  - `revoke ... from anon, authenticated` có thắng được default privileges của Supabase không.
-  - Seed chèn thẳng `auth.users` / `auth.identities` với danh sách cột do agent nhớ; và `extensions.crypt()` / `gen_salt()` tồn tại.
-  - `_bypass()` dựa vào `session_user in ('postgres','supabase_admin')` khi chạy seed trong SQL Editor.
-- PostgREST nhận đúng kiểu tham số RPC (enum dạng chuỗi, `text[]`, `time`, `jsonb`).
+- Migration, phân quyền và seed **đã chạy được trên Supabase thật** (mục 7). Còn một điểm chưa kiểm ở đó: `delete from auth.users` trong `delete_my_account()` giả định role `postgres` của Supabase có quyền này.
 - Gói miễn phí Supabase tạm dừng project sau ~1 tuần không truy cập (**chưa tra cứu lại**).
 - Resend gói miễn phí cần tên miền đã xác minh mới gửi cho người nhận tùy ý (**chưa tra cứu lại**).
 
@@ -293,7 +286,7 @@ TESTING.md                        A: test tự động · B: kịch bản tay tr
 ### Tích hợp
 | Tích hợp | Trạng thái |
 |---|---|
-| Supabase Auth (mật khẩu demo qua `demoLogin`; đã bỏ Google OAuth và magic link) | Seed đã chạy lại (18/11); 3 tài khoản demo đăng nhập được qua API Supabase Auth. **[CHƯA KIỂM]** bấm nút trên trình duyệt |
+| Supabase Auth (mật khẩu demo qua `demoLogin`; đã bỏ Google OAuth và magic link) | Chạy trên production: cả 3 nút đăng nhập được trên trình duyệt; nút người làm kiểm lại ngày 24/12/2026 |
 | Vercel | Đã deploy: https://safeshift-vn.vercel.app (đổi ngày 23/12/2026; địa chỉ cũ `safeshift-beta.vercel.app` tự chuyển hướng sang) |
 | Resend (email nhắc ca) | Tùy chọn, chưa cấu hình |
 | Zalo | **Không tích hợp API** — admin bấm "sao chép tin nhắn" rồi dán tay [ĐỀ BÀI] |
@@ -309,7 +302,7 @@ TESTING.md                        A: test tự động · B: kịch bản tay tr
 - Server chạy UTC: mọi hiển thị giờ phải qua `src/lib/format.ts`.
 - Next 15: `params` / `searchParams` là `Promise`.
 - `_bypass()` (bỏ qua trigger khi seed) chỉ bật khi `app.seed_mode = 'on'` **và** `session_user` là `postgres`/`supabase_admin`. Không nới điều kiện này.
-- **`0001_init.sql` (17/11/2026), `0002_toa_do_co_so.sql` (18/11/2026), `0003_viec_lam_dai_han.sql` và `0004_thong_bao_quan_cong_khai.sql` (19/11/2026) đã áp lên Supabase thật → không sửa bốn file này nữa.** Mọi thay đổi schema là file migration mới (`0005_...sql`) kèm test.
+- **Migration `0001` đến `0007` đã áp lên Supabase thật → không sửa file nào trong bảy file này nữa.** Mọi thay đổi schema hoặc dữ liệu mẫu là file migration mới (`0008_...sql`) kèm test.
 - `next build` và `next dev` dùng chung `.next/` — đừng chạy song song.
 
 ---
@@ -352,91 +345,44 @@ Chức năng: đăng ca / nhân bản / đổi thứ tự chính–dự phòng �
 
 ## 7. NEXT STEPS
 
-### Cập nhật 25/11/2026: trạng thái và việc còn lại
+### Cập nhật 24/12/2026: trạng thái và việc còn lại
+Khối này thay các khối ngày 19/11 và 25/11. Cần bản cũ thì xem `git show 4c473dd:PROJECT_HANDOFF.md`.
 
-**Trạng thái**
-- `main` lúc viết = `2537cea` (#48); merge vào `main` là tự deploy lên https://safeshift-vn.vercel.app. Phiên viết khối này chưa mở lại production sau #48.
-- PR đã merge sau khối 19/11 (theo `gh pr list`): #42 tắt agent `safeshift-lead` mặc định khi mở phiên; #43 giao diện tuyển dụng lâu dài cho người làm, chủ quán, nhóm vận hành; #44 trang thông báo, trang quán công khai, chia sẻ ca và đánh giá quán; #45 nav việc làm và tuyển dụng, chuông thông báo, dải đầu trang quán và ca chia sẻ; #46 trang chủ mới (hero ánh nước WebGL, vé ca minh họa); #47 giao diện chủ quán và nhóm vận hành, tìm kiếm người làm, manifest PWA (`src/app/manifest.ts`); #48 giao diện người làm gọn hơn ở tìm ca, chi tiết ca, ca của tôi và hồ sơ. #25 (hệ thiết kế Biển & Nắng) đã merge ngày 19/11; #28 (WIP trang chủ) đã đóng; #19 (script `apply-remote.mjs`) còn mở.
-- Issue #29 đến #35 đã đóng. Còn mở: #36, #37, #38, #39, #40.
-- Không có thay đổi nào trong `supabase/` và `db-test/` kể từ 19/11: vẫn 358/358 test, schema dừng ở `0004`.
-- Dữ liệu demo trên Supabase thật: ngày 25/11/2026 chủ dự án cho phép **một lần** chạy lại `seed.sql` qua MCP; kết quả là 5 ca mở trong các ngày 26 đến 28/11. Đây là ngoại lệ một lần, không đổi quy tắc "agent không tự ghi lên Supabase thật" (`AGENTS.md` mục 12). Ca mẫu và token `demo-token-con-han` (hết hạn 70 giờ sau lúc chạy seed) tính theo `now()` lúc chạy; hết hạn hoặc bị test làm đổi thì cần chạy lại seed (chủ dự án chạy hoặc cho phép).
-- #37 (lỗi và quan sát còn mở): nhánh `fix/loi-quan-sat-37` sửa phần sửa được (logo thanh trên lệch lề nội dung ở desktop, đệm ô ghi nguồn của bản đồ). `/shifts/<id lạ>` trả 200 thay vì 404 **chưa sửa**: nguyên nhân là `src/app/shifts/loading.tsx` (và `[id]/loading.tsx`) làm Next gửi khung chờ, tức status 200, trước khi `notFound()` chạy; chỉ bỏ cả hai `loading.tsx` mới ra 404, mà `AGENTS.md` mục 18 yêu cầu trang có dữ liệu giữ khung chờ. Trang hiển thị đúng "Không tìm thấy" và đứng sau đăng nhập nên chấp nhận.
+**Đã làm từ 25/11 (PR #49 đến #96, đều đã merge)**
+- 25–26/11 (#49 đến #57): sửa lỗi và tinh chỉnh tìm ca, chi tiết ca, trang chủ quán, khung chờ, chuyển động CSS.
+- 08–09/12 (#58 đến #65): làm lại giao diện theo hướng "Thời khóa biểu", thêm nút đổi giữa hai bộ màu, sửa bố cục ở 360px và 1024px.
+- 15–16/12 (#66 đến #68): dữ liệu mẫu tự làm mới mỗi đêm (`0005`); xóa `AGENTS.md`.
+- 22–23/12 (#69 đến #85): giao diện màu đậm theo vai, viết lại câu chữ, hồ sơ dạng portfolio, hình pixel và avatar, đổi kiểu xem danh sách, cảnh cuộn trang chủ bằng GSAP, ba ca mẫu đã xác nhận (`0006`), nơi lưu trú chỉ nhận người từ 18 tuổi và báo chủ quán khi người dự phòng lên thay (`0007`).
+- 23/12 (#86 đến #96): vá lỗi trang không vẽ lại, sửa trang báo lỗi, cảnh góc xiên ở `/login`, `/jobs`, `/account` và trang lỗi, đổi địa chỉ web sang `safeshift-vn.vercel.app`, chỉnh `/jobs` trên điện thoại.
+
+**Migration trên Supabase thật**
+| File | Ngày áp | Nội dung |
+|---|---|---|
+| `0001_init.sql` | 17/11/2026 | Lược đồ gốc, trigger, RLS, RPC |
+| `0002_toa_do_co_so.sql` | 18/11/2026 | Tọa độ cơ sở |
+| `0003_viec_lam_dai_han.sql` | 19/11/2026 | Tuyển dụng lâu dài |
+| `0004_thong_bao_quan_cong_khai.sql` | 19/11/2026 | Thông báo, trang quán công khai, đánh giá quán, chia sẻ ca |
+| `0005_tu_reset_demo.sql` | 15/12/2026 | `_reset_demo()` và lịch pg_cron |
+| `0006_ca_mau_da_xac_nhan.sql` | 22/12/2026 | Ba ca mẫu đã xác nhận cho Minh Anh |
+| `0007_noi_luu_tru_tu_18_tuoi.sql` | 23/12/2026 | Nơi lưu trú từ 18 tuổi; thông báo `shift_backup_promoted` |
 
 **Việc còn lại, chờ chủ dự án**
-1. #36: giữ hay đóng PR #19.
-2. #38: các câu hỏi G4, G5, G8, G10, H1 đến H6, I1 đến I7, thông tin liên hệ cho `/terms` và `/privacy`.
-3. #39: kiểm tay `TESTING.md` mục B trên điện thoại thật và trong Zalo (mục B12 mới cho `/jobs`, thông báo, `/f`, `/s`).
-4. #40: số đo hiệu năng tham chiếu.
-5. Ngay trước demo 26/11: chạy lại `seed.sql`, mở web một lần để chắc Supabase không bị tạm dừng.
+1. **#39:** chạy tay `TESTING.md` mục B trên điện thoại thật và trong Zalo. Ưu tiên B1 (luồng chính), B6 (xác nhận sau ca), B4 (số điện thoại). Dữ liệu bị đổi khi thử sẽ về như cũ sau 03:00.
+2. **#38:** trả lời các câu hỏi ở cuối mục này; đọc duyệt `/terms`, `/privacy` và cho thông tin liên hệ. **Không bịa tên pháp nhân, địa chỉ, email, số điện thoại.**
+3. **#36:** giữ hay đóng PR #19 (script `apply-remote.mjs`). Nhánh này tạo ngày 19/11, muốn giữ thì phải rebase.
 
-**Khi demo luồng xác nhận sau ca**: đi từ tài khoản nhóm vận hành (`/admin` → "Xem chi tiết ca" → "Xác nhận ngay"). Token mẫu `demo-token-con-han` thuộc quán OASIS SEA Coffee & Tea, không thuộc SOHO Coffee của tài khoản chủ quán demo, nên nút "Xác nhận ngay" không hiện ở `/employer` của tài khoản chủ quán demo. Mở thẳng `/confirm/demo-token-con-han` thì chạy được mà không cần đăng nhập.
+**Việc agent làm được khi được giao**
+- **#37:** đo lại các quan sát nhỏ trên giao diện hiện tại, đóng những dòng đã hết.
+- **#40:** đo lại hiệu năng; số trong issue là của tháng 11.
+- Thử trường hợp tab `/login` mở từ trước khi deploy (xem cuối mục 3).
 
-### Tạm dừng 19/11/2026: trạng thái và việc tiếp theo (bản ghi lịch sử, một phần đã cũ)
-Ngày 19/11/2026 chủ dự án tạm dừng toàn bộ công việc để sao lưu. Từ đó #25 đến #35 đã xong và merge (xem khối 25/11 ở trên); các mục dưới đây giữ lại để biết quy trình và lý do.
-
-**Trạng thái**
-- Production đang ở `main` = `d5eaeef`.
-- PR đã merge trong phiên 19/11: #16, #17, #18, #20, #21, #22, #23, #24, #26, #27. Nội dung: đường dẫn web tiếng Anh (link cũ redirect 308); tăng tốc (`getClaims`, `Promise.all`, `loading.tsx`, vùng `sin1`); 9 quán thật Vũng Tàu làm dữ liệu mẫu và dòng nhắc "Dữ liệu mô phỏng" cạnh SĐT quán; đăng xuất cục bộ (`signOut({ scope: 'local' })`); server action và nhãn cho tuyển dụng lâu dài, thông báo, đánh giá quán; migration `0003` và `0004` đã áp lên Supabase thật ngày 19/11 (chủ dự án dán SQL Editor, `privileges_check` 0 SAI/KIỂM theo chủ dự án, đã chạy lại seed).
-- Test tự động trên Postgres nhúng: 358/358.
-
-**PR đang mở (đều draft)**
-- #25: hệ thiết kế "Biển & Nắng", nhánh `feat/he-thiet-ke-bien-nang`. Commit cuối là `wip:`, chưa kiểm lại sau lượt sửa critique. **Không merge khi chưa kiểm lại.**
-- #28: trang chủ mới, nhánh `feat/trang-chu-moi`; mới có tài nguyên effect và ảnh.
-- #19: script `apply-remote.mjs`, chờ chủ dự án quyết.
-
-**Issue, theo thứ tự làm**
-1. #29: hoàn tất #25.
-2. #30: P3b-2, giao diện người làm.
-3. #31: P3b-3, giao diện chủ quán và nhóm vận hành.
-4. #33: P4, tuyển dụng lâu dài (giao diện).
-5. #34: P6, thông báo, trang quán công khai, chia sẻ ca, đánh giá.
-6. #35: PR-Nav, làm sau #33 và #34.
-7. #32: P3b-4, trang chủ WebGL; chạy khi có người rảnh (nhánh WIP là #28).
-8. #36: quyết định về #19.
-9. #37: lỗi và quan sát còn mở.
-10. #38: câu hỏi chờ chủ dự án quyết.
-11. #39: kiểm tay trên điện thoại thật và Zalo (chủ dự án làm).
-12. #40: số đo hiệu năng tham chiếu.
-
-**Lịch đã chốt**
-- Không merge PR giao diện hoặc đường dẫn trong 21–22/11 (đợt chạy), trừ sửa lỗi.
-- PR giao diện nào agent chính đã `APPROVE`, đã merge và deploy xong trước 20/11 18:00 thì lên production trước đợt chạy.
-- PR chỉ phía server merge được lúc nào cũng được.
-- 23–25/11: merge các tính năng còn lại. 25/11: chỉ kiểm production và sửa lỗi. 26/11: demo.
-
-**Quy trình phiên sau**
-- Agent chính `safeshift-lead` → `execution-manager` → tối đa 2 `worker` (`AGENTS.md` mục 5). Mỗi worker một git worktree riêng; hai worker không sửa chung file.
-- Mỗi PR giao diện có Playwright chạy trên preview Vercel (công cụ ở `/Users/macpro/safeshift-tools`, ngoài repo, có `READY`; Vercel Authentication của preview đã tắt). Chỉ đọc và dùng nút demo.
-- Không bấm Đăng xuất bằng tài khoản demo khi kiểm (đã sửa thành đăng xuất cục bộ, vẫn tránh).
-- Không ai chạy SQL lên Supabase thật ngoài chủ dự án.
-- Tách file: chỉ một PR sửa `actions.ts` (đã xong, #27) và chỉ một PR sửa nav trong `client.tsx` (PR-Nav, #35).
+**Khi cho xem luồng xác nhận sau ca:** đi từ tài khoản nhóm vận hành (`/admin` → "Xem chi tiết ca" → "Xác nhận ngay"). Token mẫu `demo-token-con-han` thuộc quán OASIS SEA Coffee & Tea, không thuộc SOHO Coffee của tài khoản chủ quán demo. Mở thẳng `/confirm/demo-token-con-han` thì chạy được mà không cần đăng nhập.
 
 **Lưu ý kỹ thuật**
-- Nút Đăng xuất từng thu hồi phiên toàn cục, làm hỏng phiên demo dùng chung; đã sửa ở #24.
+- Đăng xuất chỉ thu hồi phiên trên máy đó (`signOut({ scope: 'local' })`, #24), vì tài khoản demo dùng chung.
 - `getClaims()` thay `getUser()`: phiên bị thu hồi ở thiết bị khác vẫn qua bước giao diện đến khi token hết hạn (tối đa 1 giờ). Quyền thật vẫn ở RLS và RPC.
-- Hotline 9 quán thật nằm trong seed theo duyệt của chủ dự án (`AGENTS.md` mục 14).
-- `design-taste-frontend` chỉ dùng cho trang chủ; trang chủ được phép dùng WebGL/3D.
-
-### Đã xong
-- Migration `0001_init.sql` đã áp lên Supabase thật (17/11).
-- Migration `0002_toa_do_co_so.sql` (cột `lat`/`lng` của cơ sở, RPC `set_facility_location`) đã áp lên Supabase thật ngày 18/11: chủ dự án tự dán bằng SQL Editor, chạy `privileges_check.sql` (theo chủ dự án không có dòng SAI/KIỂM; chưa có agent nào tự kiểm trực tiếp) và chạy lại `seed.sql`. Kiểm công khai sau khi áp (chỉ đọc): anon gọi `set_facility_location` → 401 `42501`; anon đọc `private_contacts`, `parental_consents` (cột `parent_phone`), `facilities` (cột `lat`,`lng`) → đều 401 `42501`; anon đọc `app_config` → 200. Trên production chỉ bấm 3 nút đăng nhập: cả 3 vai trò vào được; `/shifts` có 3 ca; ca `…0002` của `nguoilam1` không còn "Bạn là người chính"; `/confirm/demo-token-con-han` hiện lại form; `/employer`, `/admin/facilities`, `/admin` mở không có thông báo lỗi.
-- Đã rà 6 file trang chủ quán và trang công khai do subagent thứ ba viết.
-- Nút ẩn/hiện nhận xét cho nhóm vận hành ở `/employer/shifts/[id]`.
-- Deploy Vercel (https://safeshift-vn.vercel.app).
-- Giao diện đã làm lại theo hướng "Phố cửa chớp" (`PRODUCT.md`, `DESIGN.md`): PR #10 (khung trang, thành phần, trang công khai), #12 (người làm, hồ sơ ca làm, phiếu phụ huynh), #13 (chủ quán, xác nhận sau ca, nhóm vận hành), #14 (bản đồ ca và cơ sở, ghim vị trí quán; cần migration 0002, đã áp) và PR hoàn thiện (dọn lớp màu cũ và bí danh `brand`, link trong đoạn văn, biểu tượng trình duyệt `src/app/icon.svg`, thẻ vị trí quán ở `/employer` thu gọn).
-- Bản đồ: MapLibre + OpenFreeMap (`src/components/map.tsx`): `/` (minh họa, dữ liệu mẫu), `/shifts`, `/shifts/[id]`, `/employer` (ghim vị trí), `/admin`, `/admin/facilities`. Kịch bản kiểm tay: `TESTING.md` B11.
-
-- Migration `0004_thong_bao_quan_cong_khai.sql` (thông báo, trang quán công khai, đánh giá quán, chia sẻ ca, nới SĐT chủ quán) viết xong kèm 128 test (nay 358/358 trên Postgres nhúng), **đã áp lên Supabase thật ngày 19/11/2026** (xem dòng dưới). Giao diện cho các tính năng này chưa có.
-- Migration `0003_viec_lam_dai_han.sql` (tin tuyển dụng lâu dài, đơn ứng tuyển) viết xong kèm 125 test, **đã áp lên Supabase thật ngày 19/11/2026**.
-- **19/11/2026: `0003` rồi `0004` đã được áp lên Supabase thật** (chủ dự án dán bằng SQL Editor). `privileges_check.sql` ra 0 dòng SAI/KIỂM (theo chủ dự án), rồi chạy lại `seed.sql` (seed mới: 9 quán thật Vũng Tàu, 20 user demo, hotline 9 quán, slug `demo-quan-1…9`, thông báo và đánh giá mẫu, tin tuyển dụng mẫu). Kiểm production sau đó: ba nút demo đều đăng nhập được (nút chủ quán trước đó lỗi `invalid_credentials` vì tài khoản `quan1@` mất; seed đã khôi phục), `/admin/facilities` có đúng 9 quán thật kèm dòng nhắc dữ liệu mô phỏng, không còn "Quán Demo". Chưa có số test chạy trên Supabase thật ngoài `privileges_check`. Từ nay `0003` và `0004` không sửa nữa; thay đổi schema là `0005_...sql` trở đi.
-- Từ 19/11 mã web gọi RPC của `0003`/`0004` hết bị chặn bởi cổng 5 (`AGENTS.md` mục 6): giao diện tuyển dụng lâu dài, thông báo, đánh giá quán, trang quán công khai và chia sẻ ca được merge thẳng thay vì để PR draft; làm thật sau các PR đang mở.
-
-### Còn lại, theo thứ tự
-1. ~~Chạy lại `supabase/seed.sql` trên Supabase thật~~ — đã xong (18/11). Còn lại: thử bấm 3 nút ở `/login` trên bản deploy.
-2. **Chạy tay toàn bộ `TESTING.md` mục B** (gồm B10 giao diện và B11 bản đồ; giao diện mới chưa được kiểm trên điện thoại thật và trong Zalo) trên điện thoại thật, đăng nhập bằng nút demo. Ưu tiên B1 (luồng chính), B6 (xác nhận sau ca), B4 (số điện thoại). Chạy lại `seed.sql` sau mỗi lượt test để khôi phục dữ liệu.
-3. Nhờ chủ dự án đọc duyệt hai trang `/terms`, `/privacy` và cung cấp thông tin liên hệ. **Không bịa tên pháp nhân, địa chỉ, email, số điện thoại.** Nếu đổi quy tắc nghiệp vụ (bảng G ở mục 4) thì sửa câu chữ tương ứng trong hai trang này.
-4. Demo **26/11**: chạy lại `seed.sql` ngay trước buổi demo để dữ liệu mẫu về trạng thái ban đầu. Gói miễn phí Supabase tự tạm dừng sau khoảng 1 tuần không truy cập: mở web mỗi vài ngày.
-5. Gửi chủ dự án bản tổng kết (giả định + rủi ro).
+- Lịch làm mới ban đêm xóa và tạo lại 20 user demo: ai đang đăng nhập phải bấm nút demo lại.
+- Không tự ghi lên Supabase thật khi chưa được chủ dự án cho phép cho đúng lần đó.
 
 Không làm nữa: cấu hình SMTP, Google OAuth, Redirect URL; chạy `xoa_du_lieu_demo.sql`.
 
@@ -445,9 +391,11 @@ Không làm nữa: cấu hình SMTP, Google OAuth, Redirect URL; chạy `xoa_du_
 - **G5:** hiểu "số người cần" là N người chính + 1 dự phòng có đúng không?
 - **G8:** giấy phép kinh doanh có bắt buộc không?
 - **G10:** hủy sát giờ có nên tự đưa người dự phòng lên không?
+- **H1–H6, I1–I7** (mục 4): các giả định về tuyển dụng lâu dài, thông báo và trang quán công khai có đúng ý không?
+- **`0007`:** coi homestay giống khách sạn, nhà nghỉ (Điều 147 Bộ luật Lao động 2019) là giả định của dự án, không phải tư vấn pháp lý. Có đúng ý không?
 - Thông tin liên hệ / tên đơn vị để ghi vào Điều khoản và Chính sách dữ liệu.
+- Có cho Google lập chỉ mục `/f/[slug]` và `/s/[id]` không? Hiện là `noindex`.
 - Có tên miền riêng không (quyết định email nhắc ca, nếu muốn bật)?
-- ~~Demo 26/11 dùng dữ liệu thật hay nạp lại seed?~~ — đã trả lời: dữ liệu mẫu, chạy lại seed (D1, D4).
 
 ---
 
