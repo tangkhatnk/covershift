@@ -3,10 +3,10 @@
 Web app kết nối ca làm ngắn hạn giữa cơ sở dịch vụ nhỏ ở Vũng Tàu và học sinh (từ 15 tuổi) / sinh viên.
 Bối cảnh đầy đủ, lịch sử và các quyết định: đọc `PROJECT_HANDOFF.md` trước khi làm bất cứ việc gì.
 
-## Hạn chót
-Deploy ổn định trước **20/11/2026** · chạy **21–22/11** · demo **26/11**. Ổn định quan trọng hơn tính năng mới.
+## Hiện trạng
+Các mốc deploy 20/11, đợt chạy 21–22/11 và demo 26/11/2026 đã qua; mốc tiếp theo chưa được ghi lại, cần thì hỏi chủ dự án. Ổn định vẫn quan trọng hơn tính năng mới. Việc còn lại: `PROJECT_HANDOFF.md` mục 7.
 
-Hiện trạng (quyết định 17/11/2026): app là **bản mô phỏng**, chỉ dùng dữ liệu mẫu, không người thật. Đã deploy production ở https://safeshift-vn.vercel.app (Vercel project `safeshift`; merge vào `main` là tự deploy). Đăng nhập chỉ bằng 3 nút demo ở `/login` (và 2 nút "Thử vai" cuối trang chủ) qua server action `demoLogin` (mật khẩu chung công khai, đặt bởi `seed.sql`); đã bỏ Google OAuth và magic link. Không đưa dữ liệu thật vào project này.
+Theo quyết định 17/11/2026, app là **bản mô phỏng**, chỉ dùng dữ liệu mẫu, không người thật. Đã deploy production ở https://safeshift-vn.vercel.app (Vercel project `safeshift`; merge vào `main` là tự deploy). Đăng nhập chỉ bằng 3 nút demo ở `/login` (và 2 nút "Thử vai" cuối trang chủ) qua server action `demoLogin` (mật khẩu chung công khai, đặt bởi `seed.sql`); đã bỏ Google OAuth và magic link. Không đưa dữ liệu thật vào project này.
 
 ## Luật không được phá
 - Quy tắc nghiệp vụ chặn ở **database** (trigger, constraint, RLS, RPC), không chỉ ở giao diện.
@@ -55,10 +55,10 @@ npm run dev                     # cần .env.local trỏ tới Supabase thật
 ```
 
 ## Bản đồ nhanh
-- `supabase/migrations/0001_init.sql`, `0002_toa_do_co_so.sql`, `0003_viec_lam_dai_han.sql`, `0004_thong_bao_quan_cong_khai.sql` — nguồn sự thật của mọi quy tắc
+- `supabase/migrations/` (`0001` đến `0007`) — nguồn sự thật của mọi quy tắc; dữ liệu mẫu khai ở `_reset_demo()` trong `0006_ca_mau_da_xac_nhan.sql`
 - `supabase/seed.sql` · `supabase/tests/edge_cases.sql` · `db-test/`
 - `supabase/tests/check_before_migration.sql` (trước migration) · `supabase/tests/privileges_check.sql` (sau migration) — chỉ đọc, dán vào SQL Editor
 - `supabase/xoa_du_lieu_demo.sql` — xóa dữ liệu demo theo đúng thứ tự. **Không chạy** khi app còn là bản mô phỏng: xóa user demo thì nút đăng nhập hỏng (khôi phục bằng chạy lại `seed.sql`). Không xóa user demo hàng loạt bằng tay: lỗi khóa ngoại 23503
 - `src/app/actions.ts` — mọi server action (1 action = 1 RPC; ngoại lệ duy nhất là `demoLogin`); đã có sẵn action cho tuyển dụng lâu dài (0003) và thông báo/đánh giá quán (0004)
-- `src/lib/{constants,types,format,auth}.ts` · `src/components/{ui,client}.tsx` · `src/components/views.tsx` + `src/lib/view.ts` (kiểu xem danh sách) · `src/components/pixel.tsx` (hình pixel, avatar) · `src/components/iso.tsx` (cảnh góc xiên của ba vai trò và quán đóng cửa) · `tailwind.config.ts` (bảng màu, font) · `PRODUCT.md` (hướng giao diện) · `DESIGN.md` (hệ hình ảnh đang chạy) · `src/app/icon.svg` (biểu tượng trình duyệt)
+- `src/lib/{constants,types,format,auth}.ts` · `src/components/{ui,client}.tsx` · `src/components/views.tsx` + `src/lib/view.ts` (kiểu xem danh sách) · `src/components/portfolio.tsx` (thân chung của `/profile` và `/p/[slug]`) · `src/components/pixel.tsx` (hình pixel, avatar) · `src/components/iso.tsx` (cảnh góc xiên của ba vai trò và quán đóng cửa) · `tailwind.config.ts` (bảng màu, font) · `PRODUCT.md` (hướng giao diện) · `DESIGN.md` (hệ hình ảnh đang chạy) · `src/app/icon.svg` (biểu tượng trình duyệt)
 - `README.md` (cài đặt, deploy) · `TESTING.md` (A: tự động, B: kịch bản tay)
