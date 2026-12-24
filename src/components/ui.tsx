@@ -87,11 +87,13 @@ export function Card({ children, className = '', tab, head }: { children: ReactN
   return <section className={`rounded-ui border border-rule bg-white p-4 ${className}`}>{children}</section>;
 }
 
-// 0, 1, 2, 3 dòng chữ phụ (khớp `PageTitle`: h1 một dòng 2.875rem ở điện thoại, 4.6rem từ `lg`; mỗi dòng phụ 1.5rem (`lg` 1.75rem) + mt-2).
-// 2 và 3 dòng chỉ ở điện thoại; từ `sm` coi như 1 dòng.
+// 0, 1, 2 dòng chữ phụ (khớp `PageTitle`: h1 một dòng 2.875rem ở điện thoại, 4.6rem từ `lg`; mỗi dòng phụ 1.5rem (`lg` 1.75rem) + mt-2).
+// 2 dòng chỉ ở điện thoại; từ `sm` coi như 1 dòng.
 const SKELETON_TITLE = [
-  'h-[2.875rem] lg:h-[4.6rem]', 'h-[4.875rem] lg:h-[6.85rem]', 'h-[6.375rem] sm:h-[4.875rem] lg:h-[6.85rem]', 'h-[7.875rem] sm:h-[4.875rem] lg:h-[6.85rem]',
+  'h-[2.875rem] lg:h-[4.6rem]', 'h-[4.875rem] lg:h-[6.85rem]', 'h-[6.375rem] sm:h-[4.875rem] lg:h-[6.85rem]',
+  'h-[9.25rem] sm:h-[4.875rem] lg:h-[6.85rem]', // ở điện thoại tiêu đề và chữ phụ đều 2 dòng
   'h-[6.375rem] lg:h-[8.6rem]', // có `art`
+  'h-[9.25rem] sm:h-[7rem] lg:h-[10.25rem]', // có `avatar`
 ] as const;
 
 /**
@@ -99,13 +101,13 @@ const SKELETON_TITLE = [
  * `ShiftCard`...) để khi dữ liệu về nội dung không nhảy (CLS); cả khung cao tối thiểu một màn hình nên chân trang
  * không chui vào tầm nhìn rồi bị đẩy xuống. Cấu hình theo trang thật, không có khối thừa "để dành".
  * - `gap`: `space-y-4` hay `space-y-6` của trang thật. `lead`: `back` = link quay lại trong dải tiêu đề, `refresh` = dòng LiveRefresh dưới dải.
- * - `sub`: số dòng chữ phụ của tiêu đề. `action`: nút chính to. `form`: ô lọc. `filter`: thanh "Bộ lọc" thu gọn, hàng chip ngày và (điện thoại) thanh Danh sách/Bản đồ của /shifts. `map`: bản đồ.
+ * - `sub`: dáng dải tiêu đề, theo thứ tự trong `SKELETON_TITLE`. `action`: nút chính to. `form`: ô lọc. `filter`: thanh "Bộ lọc" thu gọn, hàng chip ngày và (điện thoại) thanh Danh sách/Bản đồ của /shifts. `map`: bản đồ.
  * - `boxes`: chiều cao (lớp Tailwind) của từng mô-đun; `side`: mô-đun cột phải từ `lg` (xếp dưới cùng trên điện thoại).
  *   `equal`: từ `lg` hai cột bằng nhau thay vì cột phải rộng `20rem` (khớp `/shifts/[id]`); chiều cao riêng cho `lg` viết thêm `lg:h-...` vào lớp của khối.
  * Nhấp nháy từng khối chờ, không nhấp nháy dải màu; chỉ khi người dùng không chọn giảm chuyển động.
  */
 export function PageSkeleton({ gap = 4, lead, sub = 1, action = false, form = false, filter = false, map = false, boxes = [], side, equal = false }: {
-  gap?: 4 | 6; lead?: 'back' | 'refresh'; sub?: 0 | 1 | 2 | 3 | 4; action?: boolean; form?: boolean; filter?: boolean; map?: boolean; boxes?: string[]; side?: string; equal?: boolean;
+  gap?: 4 | 6; lead?: 'back' | 'refresh'; sub?: 0 | 1 | 2 | 3 | 4 | 5; action?: boolean; form?: boolean; filter?: boolean; map?: boolean; boxes?: string[]; side?: string; equal?: boolean;
 }) {
   const box = (h: string, key: string | number) => (
     <div key={key} className={`${h} space-y-4 rounded-ui border border-rule bg-white p-4`}>
