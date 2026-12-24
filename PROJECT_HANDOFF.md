@@ -137,9 +137,9 @@ Các quan sát nhỏ khác nằm ở mục "Known gaps" của `DESIGN.md`. #37 �
 **Không phải lỗi:** `pageerror: [object Event]` khi kiểm tự động ngay sau đăng nhập. Tái hiện được đúng thông báo này bằng cách chặn CSS của bản đồ; trang vẫn hiện đủ. Hai lần gặp trước đó đều do script mở trang khác khi web còn đang chuyển trang. Script nên đợi tới trang của vai (`/shifts`, `/employer`, `/admin`) rồi mới đi tiếp.
 
 **Tab mở từ trước một lần deploy** (thử 24/12/2026, tab từ các bản build cũ, mọi request sau đó đi vào web thật; Chromium và WebKit, cả ba vai):
-- **Xem và chuyển trang: chạy.** Nav, mở ca, chuông, nút Làm mới, bản đồ đều được; web tự tải lại cả trang một lần để sang bản mới. `/shifts` và `/admin` tự tải lại ở lần tự cập nhật kế tiếp (tối đa 30 giây), nên ai đang xem bản đồ ở `/shifts` bị đưa về Danh sách, và **ghi chú đang gõ dở ở "Người chính báo bận" (`/admin`) bị mất**.
+- **Xem và chuyển trang: chạy.** Nav, mở ca, chuông, nút Làm mới, bản đồ đều được; web tự tải lại cả trang một lần để sang bản mới. `/shifts` và `/admin` tự tải lại ở lần tự cập nhật kế tiếp (tối đa 30 giây), nên ai đang xem bản đồ ở `/shifts` bị đưa về Danh sách. Đang gõ dở (ghi chú "Người chính báo bận", ô ngày của bộ lọc) thì tự cập nhật tạm dừng, chữ không mất (sửa 25/12/2026); bấm "Làm mới" hoặc chuyển trang thì vẫn tải lại.
 - **Gửi form: tùy mã server action.** Mã được trộn với một khóa ngẫu nhiên nằm trong cache build; Next đổi khóa sau 14 ngày hoặc khi mất cache (`encryption-utils-server.js`). Khóa chưa đổi thì nút đăng nhập ở tab cũ vẫn chạy (form khác chưa gửi thật, chỉ so mã). Khóa đã đổi thì form ở tab cũ, kể cả nút đăng nhập, ra "Trang bị lỗi"; bấm "Thử lại" thì trang tải lại và gửi được, nhưng **chữ đã gõ mất hết**. Web thật đổi khóa ở lần deploy #109 (24/12/2026), nên lần đổi kế tiếp là lần deploy đầu tiên từ khoảng 07/01/2027, sớm hơn nếu mất cache. Tránh merge sát giờ cho xem.
-- **Chưa sửa.** Cách chặn từ gốc: chủ dự án đặt biến môi trường `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` cố định trên Vercel (đã thử trên máy: mã giữ nguyên dù mất cache). Không ghi khóa vào repo.
+- **Phần gửi form chưa sửa.** Cách chặn từ gốc: chủ dự án đặt biến môi trường `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` cố định trên Vercel (đã thử trên máy: mã giữ nguyên dù mất cache). Không ghi khóa vào repo.
 
 ---
 
