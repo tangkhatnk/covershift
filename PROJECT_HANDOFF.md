@@ -138,6 +138,8 @@ Các quan sát nhỏ khác nằm ở mục "Known gaps" của `DESIGN.md`. #37 �
 
 **Tab `/login` mở từ trước một lần deploy:** đăng nhập được (thử 24/12/2026, tab từ ba bản build cũ bấm vào web thật, đủ ba vai: Chromium 9/9, WebKit 6/6 trên hai bản). Mã của server action không đổi giữa các bản; sau khi đăng nhập Next tự tải lại cả trang để sang bản mới. Chỉ khi `demoLogin` bị đổi tên hay chuyển file thì tab cũ ra "Trang bị lỗi", bấm "Thử lại" là đăng nhập được.
 
+**Tab "Tìm ca" mở từ trước một lần deploy:** cũng chạy (thử 24/12/2026, cùng cách, ba bản cũ trên Chromium, hai bản trên WebKit): bấm nav, mở một ca, chuông, nút Làm mới và bản đồ đều được, web tự tải lại cả trang một lần. Để yên thì lần tự cập nhật kế tiếp (tối đa 30 giây) tự tải lại trang; ai đang xem bản đồ sẽ bị đưa về Danh sách một lần. Nếu file bản đồ của bản cũ không còn thì hiện "Chưa tải được bản đồ" cho tới lần tự tải lại đó. Chưa bấm "Nhận ca" thật từ tab cũ, chỉ so thấy mã server action ở trang ca giống nhau giữa các bản.
+
 ---
 
 ## 4. IMPORTANT DECISIONS
