@@ -88,6 +88,8 @@ export const AUDIT_ACTION_LABEL: Record<string, string> = {
   set_config: 'Đổi cấu hình',
   cancel_shift: 'Hủy ca',
   swap_roles: 'Đổi thứ tự chính/dự phòng',
+  close_job_post: 'Đóng tin tuyển dụng',
+  hide_facility_review: 'Ẩn/hiện đánh giá quán',
 };
 
 // Kiểu xem danh sách (`ViewSwitch`, `ItemView`). `khung` là thẻ đầy đủ, luôn là mặc định.
