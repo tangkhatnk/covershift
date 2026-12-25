@@ -1,8 +1,8 @@
 import { Alert, Empty, PageTitle } from '@/components/ui';
 import { requireRole } from '@/lib/auth';
 import { friendlyError } from '@/lib/errors';
-import { AUDIT_ACTION_LABEL } from '@/lib/constants';
-import { fmtDateTime } from '@/lib/format';
+import { AUDIT_ACTION_LABEL, FACILITY_STATUS_LABEL } from '@/lib/constants';
+import { fmtDateTime, fmtPlainDate } from '@/lib/format';
 import type { AuditRow } from '@/lib/types';
 
 export const metadata = { title: 'Nhật ký' };
@@ -15,12 +15,45 @@ const TABLE_LABEL: Record<string, string> = {
   reports: 'Báo cáo',
   shift_results: 'Nhận xét',
   app_config: 'Cấu hình',
+  job_posts: 'Tin tuyển dụng',
+  facility_reviews: 'Đánh giá quán',
 };
+
+// Khóa của `detail` do các RPC admin_* ghi (tìm `_audit(` trong supabase/migrations). Khóa lạ thì hiện nguyên.
+const DETAIL_LABEL: Record<string, string> = {
+  reason: 'Lý do',
+  note: 'Ghi chú',
+  status: 'Trạng thái',
+  had_backup: 'Có người dự phòng',
+  has_business_license: 'Giấy phép kinh doanh',
+  verified_on: 'Ngày xác minh',
+  hidden: 'Ẩn',
+  key: 'Mục',
+  value: 'Giá trị mới',
+  lat: 'Vĩ độ',
+  lng: 'Kinh độ',
+};
+
+const CONFIG_LABEL: Record<string, string> = {
+  min_hourly_wage: 'Lương/giờ tối thiểu (đ)',
+  min_monthly_wage: 'Lương/tháng tối thiểu (đ)',
+  weekly_hours_cap: 'Giới hạn giờ/tuần',
+};
+
+function detailValue(k: string, v: unknown) {
+  if (typeof v === 'boolean') return v ? 'Có' : 'Không';
+  if (typeof v === 'object') return JSON.stringify(v);
+  const t = String(v);
+  if (k === 'status') return (FACILITY_STATUS_LABEL as Record<string, string>)[t] ?? t;
+  if (k === 'key') return CONFIG_LABEL[t] ?? t;
+  if (k === 'verified_on') return fmtPlainDate(t);
+  return t;
+}
 
 function detailPairs(detail: AuditRow['detail']) {
   return Object.entries(detail ?? {})
     .filter(([, v]) => v !== null && v !== undefined && v !== '')
-    .map(([k, v]) => `${k}: ${typeof v === 'object' ? JSON.stringify(v) : String(v)}`);
+    .map(([k, v]) => `${DETAIL_LABEL[k] ?? k}: ${detailValue(k, v)}`);
 }
 
 export default async function AuditPage() {

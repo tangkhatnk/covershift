@@ -348,6 +348,5 @@ Ghi nhận hiện trạng, không phải quy tắc cho trang mới. Mục (a)-(e
 
 - (a) Ô số liệu lớn ở `/admin/workers` còn là hạng mục chưa làm lại (theo người rà soát; chưa tự kiểm).
 - (b) Nhãn nav dưới của nhóm vận hành (4 mục + "Thêm") vừa vặn ở 360px nhưng sát lề trái/phải; không còn xuống 2 dòng.
-- (d) Pin dạng số ở bản đồ cơ sở (`/admin/facilities`) chưa có chú giải.
 - (e) Chưa thử trong trình duyệt nhúng thật của Zalo/Facebook.
 - Chưa có kiểm trực quan tự động (không có CI) cho các cặp màu hay bề rộng; bảng tỉ lệ ở trên chỉ tính từ hex, chưa đo trên màn hình thật.

@@ -128,7 +128,6 @@ Kiểm trình duyệt tới nay do agent làm trên máy tính (Chromium và Web
 | 4 | Lỗi hydration React #418 thỉnh thoảng xuất hiện (thấy ở `/p` ngày 25/11, một lần khi làm #71), chưa tìm ra nguyên nhân | Theo dõi: ngày 24/12 không gặp lần nào trong 357 lượt tải |
 | 5 | Ca hết giờ mà không ai nhận nằm mãi ở trạng thái `open` trong database (giao diện hiện "Không có người nhận") | Không ảnh hưởng người dùng |
 | 6 | `admin_set_facility_status` nhận cả `pending` nhưng giao diện chỉ có nút "Gỡ cơ sở"; mở lại bằng phiếu xác minh mới | Thiếu nhỏ |
-| 7 | Nhật ký admin hiện khóa `detail` bằng tiếng Anh (`reason`, `note`, `had_backup`) | Thẩm mỹ |
 | 8 | `db-test/run.mjs` có thể in "SYNCHRONOUS TERMINATION NOTICE" khi kết thúc | Vô hại (thư viện `embedded-postgres`) |
 | 9 | Thỉnh thoảng một yêu cầu tới trang do Vercel dựng không có trả lời (nút đăng nhập đứng ở "Đang gửi…") | Ngày 24/12, đo từ một máy: tải trang trong Chromium 9 trên khoảng 4.250 lượt; đăng nhập 1 trên khoảng 130 khi middleware không chạy, 6 trên khoảng 130 khi middleware chạy ở mọi yêu cầu (nên nay nó bỏ qua lúc đăng nhập); ngoài trình duyệt 0 trên 3.326; chạy trên máy 0 trên hơn 12.000. Chưa rõ nguyên nhân gốc. Gặp thì tải lại trang |
 
@@ -378,7 +377,7 @@ Khối này thay các khối ngày 19/11 và 25/11. Cần bản cũ thì xem `gi
 3. **#36:** giữ hay đóng PR #19 (script `apply-remote.mjs`). Nhánh này tạo ngày 19/11, muốn giữ thì phải rebase.
 
 **Việc agent làm được khi được giao**
-- **#37:** thỉnh thoảng một lượt tải trang bị treo, chưa rõ nguyên nhân (bảng lỗi ở mục 3). Cần đo từ mạng khác hoặc xem log Vercel.
+- **#37:** thỉnh thoảng một lượt tải trang bị treo, chưa rõ nguyên nhân (bảng lỗi ở mục 3). Cần đo từ mạng khác hoặc xem log Vercel. Kết nối Vercel của Claude thấy team `khaproj` nhưng chưa được cấp project `safeshift` (thử 25/12/2026); chủ dự án cấp thêm project này thì đọc được log.
 
 **Khi cho xem luồng xác nhận sau ca:** đi từ tài khoản nhóm vận hành (`/admin` → "Xem chi tiết ca" → "Xác nhận ngay"). Token mẫu `demo-token-con-han` thuộc quán OASIS SEA Coffee & Tea, không thuộc SOHO Coffee của tài khoản chủ quán demo. Mở thẳng `/confirm/demo-token-con-han` thì chạy được mà không cần đăng nhập.
 
