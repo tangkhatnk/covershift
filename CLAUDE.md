@@ -61,3 +61,6 @@ npm run dev                     # cần .env.local trỏ tới Supabase thật
 - `src/app/actions.ts` — mọi server action (1 action = 1 RPC; ngoại lệ duy nhất là `demoLogin`); đã có sẵn action cho tuyển dụng lâu dài (0003) và thông báo/đánh giá quán (0004)
 - `src/lib/{constants,types,format,auth}.ts` · `src/components/{ui,client}.tsx` · `tailwind.config.ts` (bảng màu, font) · `PRODUCT.md` (hướng giao diện) · `DESIGN.md` (hệ hình ảnh đang chạy) · `src/app/icon.svg` (biểu tượng trình duyệt)
 - `README.md` (cài đặt, deploy) · `TESTING.md` (A: tự động, B: kịch bản tay)
+
+## Model and effort
+When you receive a task, first decide which model and effort level it needs and state that in one line. Use them for any subagent you start. If the main session should change, ask me to switch with `/model` or `/effort`.
