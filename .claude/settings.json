@@ -7,5 +7,18 @@
     "github@anthropic-plugin-directory": true,
     "playwright@anthropic-plugin-directory": true,
     "supabase@anthropic-plugin-directory": true
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-migrations.sh\""
+          }
+        ]
+      }
+    ]
   }
 }
